@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-30 04:34 UTC",
+  "updated_at": "2026-11-30 05:34 UTC",
   "current_gw": 12,
   "next_gw": 13,
   "next_deadline": "2026-12-01T18:30:00Z",
@@ -1159,7 +1159,7 @@
             "form": 5.5,
             "xgi_90": 0.59,
             "ict": 73.9,
-            "selected_by": 9.7,
+            "selected_by": 9.8,
             "pos": "MID",
             "is_captain": false,
             "is_vc": false,
@@ -5689,21 +5689,21 @@
         "name": "Wirtz",
         "team": "LIV",
         "cost": 7.6,
-        "net_transfers": "+342,857",
+        "net_transfers": "+347,486",
         "pts": 67
       },
       {
         "name": "Gibbs-White",
         "team": "NFO",
         "cost": 7.8,
-        "net_transfers": "+119,490",
+        "net_transfers": "+120,868",
         "pts": 54
       },
       {
         "name": "Van Hecke",
         "team": "TOT",
         "cost": 5.3,
-        "net_transfers": "+116,286",
+        "net_transfers": "+118,584",
         "pts": 70
       }
     ],
@@ -5712,21 +5712,21 @@
         "name": "Cherki",
         "team": "MCI",
         "cost": 7.7,
-        "net_transfers": "-125,147",
+        "net_transfers": "-127,410",
         "pts": 55
       },
       {
         "name": "Palmer",
         "team": "CHE",
         "cost": 9.7,
-        "net_transfers": "-114,329",
+        "net_transfers": "-115,462",
         "pts": 51
       },
       {
         "name": "Mbeumo",
         "team": "MUN",
         "cost": 7.7,
-        "net_transfers": "-113,859",
+        "net_transfers": "-115,246",
         "pts": 48
       }
     ]
@@ -6000,7 +6000,7 @@
     "team_name": "Cận VIP",
     "manager": "Trung TíT",
     "total_points": 664,
-    "overall_rank": 3749398,
+    "overall_rank": 3749396,
     "gap_to_leader": -25,
     "leader_name": "Bao Bui",
     "leader_pts": 689,
