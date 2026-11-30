@@ -2,8 +2,8 @@ name: FPL Live Data Auto-Sync
 
 on:
   schedule:
-    # Chạy tự động mỗi 6 tiếng
-    - cron: '0 */6 * * *'
+    # Chạy tự động mỗi 1 tiếng ở phút :17 (né phút :00 cao điểm của GitHub tránh bị delay 8-10 tiếng)
+    - cron: '17 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -24,7 +24,7 @@ jobs:
       - name: Install requests
         run: pip install requests
 
-      - name: Run FPL API Sync
+      - name: Run FPL API Sync (with Live Auto-Sub Engine)
         run: python sync.py
 
       - name: Commit and push updated data.json
@@ -32,4 +32,8 @@ jobs:
           git config --local user.email "action@github.com"
           git config --local user.name "FPL Sync Bot"
           git add data.json
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Auto-sync live FPL data [skip ci]" && git push)
+          if ! git diff --cached --quiet; then
+            git commit -m "Auto-sync live FPL data [skip ci]"
+            git pull --rebase origin master
+            git push origin master
+          fi
