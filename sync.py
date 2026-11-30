@@ -28,16 +28,76 @@ def main():
 
     # Determine current and next GW
     events = bs['events']
-    current_gw = next((e['id'] for e in events if e.get('is_current')), 10)
+    cur_ev_obj = next((e for e in events if e.get('is_current')), None)
+    current_gw = cur_ev_obj['id'] if cur_ev_obj else 10
+    is_gw_finalized = bool(cur_ev_obj.get('data_checked')) if cur_ev_obj else True
     next_gw_obj = next((e for e in events if e.get('is_next')), None)
     next_gw = next_gw_obj['id'] if next_gw_obj else current_gw + 1
     next_deadline = next_gw_obj.get('deadline_time', '2026-11-21T11:00:00Z') if next_gw_obj else '2026-11-21T11:00:00Z'
     gw_range = list(range(next_gw, min(next_gw + 5, 39)))
 
-    # 1.5 Fetch GW live points for current_gw
+    # 1.5 Fetch GW live points & fixtures for current_gw (for accurate Auto-Sub resolution)
     print(f"Fetching event/{current_gw}/live/...")
     live_res = fetch_json(f"event/{current_gw}/live/")
-    live_pts_map = {e['id']: e['stats']['total_points'] for e in live_res.get('elements', [])}
+    live_stats_map = {e['id']: e['stats'] for e in live_res.get('elements', [])}
+    live_pts_map = {eid: st.get('total_points', 0) for eid, st in live_stats_map.items()}
+
+    cur_gw_fixtures = fetch_json(f"fixtures/?event={current_gw}")
+    team_played_map = {}
+    for fx in cur_gw_fixtures:
+        played_flag = bool(fx.get('started') or fx.get('finished') or fx.get('finished_provisional'))
+        team_played_map[fx['team_h']] = team_played_map.get(fx['team_h'], False) or played_flag
+        team_played_map[fx['team_a']] = team_played_map.get(fx['team_a'], False) or played_flag
+
+    def compute_autosub_gross(raw_picks, active_chip):
+        items = []
+        for pk in sorted(raw_picks, key=lambda x: x['position']):
+            eid = pk['element']
+            el = el_map[eid]
+            st = live_stats_map.get(eid, {})
+            mins = st.get('minutes', 0)
+            pts = st.get('total_points', 0)
+            played = team_played_map.get(el['team'], True)
+            items.append({
+                'id': eid,
+                'pos': el['element_type'],
+                'mins': mins,
+                'pts': pts,
+                'dnp': (played and mins == 0),
+                'is_cap': pk.get('is_captain', False),
+                'is_vc': pk.get('is_vice_captain', False),
+            })
+        cap = next((x for x in items if x['is_cap']), None)
+        vc = next((x for x in items if x['is_vc']), None)
+        eff_cap = vc if (cap and cap['dnp'] and vc and not vc['dnp']) else (None if (cap and cap['dnp']) else cap)
+        if active_chip == 'bboost':
+            tot = sum(x['pts'] for x in items)
+            if eff_cap:
+                tot += eff_cap['pts']
+            return tot
+        xi = items[:11]
+        bench = items[11:]
+        if xi[0]['dnp'] and bench and not bench[0]['dnp']:
+            xi[0] = bench[0]
+        for b in bench[1:]:
+            if b['dnp']:
+                continue
+            for idx in range(1, 11):
+                if not xi[idx]['dnp']:
+                    continue
+                test_xi = xi[:idx] + [b] + xi[idx + 1:]
+                if (
+                    sum(1 for x in test_xi if x['pos'] == 2) >= 3
+                    and sum(1 for x in test_xi if x['pos'] == 3) >= 2
+                    and sum(1 for x in test_xi if x['pos'] == 4) >= 1
+                ):
+                    xi[idx] = b
+                    break
+        cap_mult = 3 if active_chip == '3xc' else 2
+        tot = sum(x['pts'] for x in xi)
+        if eff_cap and any(x['id'] == eff_cap['id'] for x in xi):
+            tot += eff_cap['pts'] * (cap_mult - 1)
+        return tot
 
     def fmt_dt(p):
         xg = float(p.get('expected_goals') or 0)
@@ -244,11 +304,28 @@ def main():
         cur_list = hist.get('current', [])
         gw_totals = {h['event']: h['total_points'] for h in cur_list}
         gw_nets = {h['event']: h['points'] - h['event_transfers_cost'] for h in cur_list}
+
+        eh_cur = picks_res.get('entry_history', {})
+        cur_hit = eh_cur.get('event_transfers_cost', 0)
+        if not is_gw_finalized:
+            live_gross = compute_autosub_gross(raw_picks, active_chip)
+            live_net = live_gross - cur_hit
+            prev_list = [h for h in cur_list if h['event'] < current_gw]
+            prev_total = prev_list[-1]['total_points'] if prev_list else 0
+            eff_gw_pts = live_net
+            eff_total = prev_total + live_net
+            gw_totals[current_gw] = eff_total
+            gw_nets[current_gw] = live_net
+            t2_pts = sum((h['points'] - h['event_transfers_cost']) for h in prev_list if 11 <= h['event'] <= 19) + (live_net if 11 <= current_gw <= 19 else 0)
+        else:
+            eff_gw_pts = gw_nets.get(current_gw, s['event_total'])
+            eff_total = s['total']
+            t2_pts = sum((h['points'] - h['event_transfers_cost']) for h in cur_list if 11 <= h['event'] <= 19)
+
+        l124_squads[s['entry_name']]['gw_pts'] = eff_gw_pts
         histories[eid] = gw_totals
         gw_histories[eid] = gw_nets
 
-        # Calculate Turn 2 points (GW11 - GW19)
-        t2_pts = sum((h['points'] - h['event_transfers_cost']) for h in cur_list if 11 <= h['event'] <= 19)
         # Turn 1 stats (GW1 - GW10)
         t1_list = [h for h in cur_list if h['event'] <= 10]
         best_gw_item = max(t1_list, key=lambda x: x['points'] - x['event_transfers_cost']) if t1_list else {'points': 0, 'event': 0, 'event_transfers_cost': 0}
@@ -262,8 +339,8 @@ def main():
             "rank": s['rank'],
             "team": s['entry_name'],
             "manager": s['player_name'],
-            "gw_pts": s['event_total'],
-            "total": s['total'],
+            "gw_pts": eff_gw_pts,
+            "total": eff_total,
             "turn2_pts": t2_pts,
             "chips": chips,
             "chips_map": {
@@ -280,6 +357,10 @@ def main():
             "total_hits": total_hits,
             "team_value": last_val
         })
+
+    l124_standings.sort(key=lambda x: x['total'], reverse=True)
+    for idx_r, item in enumerate(l124_standings, 1):
+        item['rank'] = idx_r
 
     leader_pts = l124_standings[0]['total'] if l124_standings else 0
     last_pts = min(x['total'] for x in l124_standings) if l124_standings else 0
@@ -361,10 +442,28 @@ def main():
         cur_list = hist.get('current', [])
         gw_totals = {h['event']: h['total_points'] for h in cur_list}
         gw_nets = {h['event']: h['points'] - h['event_transfers_cost'] for h in cur_list}
+
+        eh_cur = picks_res.get('entry_history', {})
+        cur_hit = eh_cur.get('event_transfers_cost', 0)
+        if not is_gw_finalized:
+            live_gross = compute_autosub_gross(raw_picks, active_chip)
+            live_net = live_gross - cur_hit
+            prev_list = [h for h in cur_list if h['event'] < current_gw]
+            prev_total = prev_list[-1]['total_points'] if prev_list else 0
+            eff_gw_pts = live_net
+            eff_total = prev_total + live_net
+            gw_totals[current_gw] = eff_total
+            gw_nets[current_gw] = live_net
+            t2_pts = sum((h['points'] - h['event_transfers_cost']) for h in prev_list if 11 <= h['event'] <= 19) + (live_net if 11 <= current_gw <= 19 else 0)
+        else:
+            eff_gw_pts = gw_nets.get(current_gw, s['event_total'])
+            eff_total = s['total']
+            t2_pts = sum((h['points'] - h['event_transfers_cost']) for h in cur_list if 11 <= h['event'] <= 19)
+
+        ioc_squads[s['entry_name']]['gw_pts'] = eff_gw_pts
         ioc_histories[eid] = gw_totals
         ioc_gw_histories[eid] = gw_nets
 
-        t2_pts = sum((h['points'] - h['event_transfers_cost']) for h in cur_list if 11 <= h['event'] <= 19)
         t1_list = [h for h in cur_list if h['event'] <= 10]
         best_gw_item = max(t1_list, key=lambda x: x['points'] - x['event_transfers_cost']) if t1_list else {'points': 0, 'event': 0, 'event_transfers_cost': 0}
         worst_gw_item = min(t1_list, key=lambda x: x['points'] - x['event_transfers_cost']) if t1_list else {'points': 0, 'event': 0, 'event_transfers_cost': 0}
@@ -377,8 +476,8 @@ def main():
             "rank": s['rank'],
             "team": s['entry_name'],
             "manager": s['player_name'],
-            "gw_pts": s['event_total'],
-            "total": s['total'],
+            "gw_pts": eff_gw_pts,
+            "total": eff_total,
             "turn2_pts": t2_pts,
             "chips": chips,
             "chips_map": {
@@ -395,6 +494,10 @@ def main():
             "total_hits": total_hits,
             "team_value": last_val
         })
+
+    ioc_standings.sort(key=lambda x: x['total'], reverse=True)
+    for idx_r, item in enumerate(ioc_standings, 1):
+        item['rank'] = idx_r
 
     ioc_leader_pts = ioc_standings[0]['total'] if ioc_standings else 0
     ioc_last_pts = min(x['total'] for x in ioc_standings) if ioc_standings else 0

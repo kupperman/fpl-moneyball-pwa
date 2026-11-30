@@ -548,39 +548,56 @@
       if (standingMode === 'turn2') {
         thead.innerHTML = `
           <tr>
-            <th class="p-2.5 text-center w-14 whitespace-nowrap">Hạng</th>
-            <th class="p-2.5 whitespace-nowrap">Đội Bóng & HLV</th>
-            <th class="p-2.5 text-right font-black text-cyan-400 whitespace-nowrap">Điểm Turn 2</th>
-            <th class="p-2.5 text-right whitespace-nowrap">Điểm Turn 1</th>
-            <th class="p-2.5 text-center whitespace-nowrap">Trạng Thái Chặng 2</th>
+            <th class="px-1.5 py-2 text-center w-12 whitespace-nowrap">Hạng</th>
+            <th class="px-1.5 py-2 whitespace-nowrap">Đội Bóng & HLV</th>
+            <th class="px-1.5 py-2 text-right whitespace-nowrap">GW${DATA.current_gw}</th>
+            <th class="px-1.5 py-2 text-right font-black text-cyan-400 whitespace-nowrap">Chặng 2</th>
+            <th class="px-1.5 py-2 text-right whitespace-nowrap">Cả Mùa</th>
+            <th class="px-1.5 py-2 text-center whitespace-nowrap">Trạng Thái Chặng 2</th>
           </tr>
         `;
-        const sortedT2 = [...DATA.league_124].sort((a, b) => b.turn2_pts - a.turn2_pts);
-        tbody.innerHTML = sortedT2.map((s, idx) => `
-          <tr class="hover:bg-slate-800/30 transition">
-            <td class="p-2.5 text-center font-black text-cyan-400 whitespace-nowrap">#${idx + 1}</td>
-            <td class="p-2.5 whitespace-nowrap">
-              <div class="font-extrabold text-white">${s.team} <span class="text-[11px] font-semibold text-cyan-300/90">(${getHlvLabel(s.team, s.manager)})</span></div>
+        const sortedT2 = [...DATA.league_124].sort((a, b) => (b.turn2_pts - a.turn2_pts) || (b.total - a.total));
+        const t2Lead = sortedT2.length ? sortedT2[0].turn2_pts : 0;
+        const t2Min = sortedT2.length ? sortedT2[sortedT2.length - 1].turn2_pts : 0;
+        tbody.innerHTML = sortedT2.map((s, idx) => {
+          const rnk = idx + 1;
+          const isNinh = s.team === 'Ninh SS';
+          const nameCls = isNinh ? 'text-blue-400' : 'text-white';
+          const gapT2 = s.turn2_pts - t2Lead;
+          let tagT2 = `<span class="px-2 py-0.5 rounded-full text-[10px] bg-slate-800 text-slate-300 border border-slate-700 inline-block whitespace-nowrap">${gapT2 === 0 ? 'MỐC #1' : gapT2 + 'đ'}</span>`;
+          if (rnk === 1) {
+            tagT2 = '<span class="px-2 py-0.5 rounded-full text-[10px] bg-amber-500/20 text-amber-300 font-extrabold border border-amber-500/40 inline-block whitespace-nowrap">🔥 Đỉnh Chặng 2</span>';
+          } else if (idx >= sortedT2.length - 2) {
+            tagT2 = '<span onclick="event.stopPropagation(); openHaoTamModal()" class="cursor-pointer px-2 py-0.5 rounded-full text-[10px] bg-rose-500/25 text-rose-300 font-black border border-rose-500/50 inline-block whitespace-nowrap">🎖️ Vùng Hảo Tâm</span>';
+          }
+          if (isNinh) {
+            tagT2 = `<span onclick="event.stopPropagation(); openSamsungModal()" class="cursor-pointer px-2 py-0.5 rounded-full text-[10px] bg-slate-900 text-blue-300/90 border border-blue-500/30 hover:border-blue-400 transition inline-block whitespace-nowrap">#${rnk} • +${Math.max(0, s.turn2_pts - t2Min)}đ đáy</span>`;
+          }
+          return `
+          <tr onclick="focusSpotlightTeam('${s.team}', true)" class="hover:bg-slate-800/30 cursor-pointer transition">
+            <td class="px-1.5 py-2 text-center font-black ${rnk <= 2 ? 'text-cyan-400' : 'text-slate-400'} whitespace-nowrap">#${rnk}</td>
+            <td class="px-1.5 py-2 whitespace-nowrap">
+              <div class="font-extrabold ${nameCls}">${s.team} <span class="text-[10px] font-semibold text-slate-300">(${getHlvLabel(s.team, s.manager)})</span></div>
             </td>
-            <td class="p-2.5 text-right font-mono-numbers font-black text-cyan-400 text-sm whitespace-nowrap">${s.turn2_pts}đ</td>
-            <td class="p-2.5 text-right font-mono-numbers text-slate-400 whitespace-nowrap">${s.total}đ</td>
-            <td class="p-2.5 text-center whitespace-nowrap">
-              <span class="px-2.5 py-0.5 rounded-full text-[10px] bg-cyan-950/60 text-cyan-300 border border-cyan-800/60 font-bold inline-block whitespace-nowrap">⚡ Xuất Phát 0 – 0</span>
-            </td>
+            <td class="px-1.5 py-2 text-right font-mono-numbers font-bold text-slate-300 whitespace-nowrap">${s.gw_pts}</td>
+            <td class="px-1.5 py-2 text-right font-mono-numbers font-black text-cyan-400 text-sm whitespace-nowrap">${s.turn2_pts}đ</td>
+            <td class="px-1.5 py-2 text-right font-mono-numbers text-slate-400 whitespace-nowrap">${s.total}đ</td>
+            <td class="px-1.5 py-2 text-center whitespace-nowrap">${tagT2}</td>
           </tr>
-        `).join('');
+        `;
+        }).join('');
         return;
       }
 
       thead.innerHTML = `
         <tr>
-          <th class="p-2.5 text-center w-14 whitespace-nowrap">Hạng</th>
-          <th class="p-2.5 whitespace-nowrap">Đội Bóng & HLV</th>
-          <th class="p-2.5 text-center hidden sm:table-cell whitespace-nowrap">Phong Độ 3 Vòng</th>
-          <th class="p-2.5 text-right whitespace-nowrap">GW10</th>
-          <th class="p-2.5 text-right font-black text-white whitespace-nowrap">Tổng Điểm</th>
-          <th class="p-2.5 text-right whitespace-nowrap">Cách Top 1</th>
-          <th class="p-2.5 text-center whitespace-nowrap">Trạng Thái Chặng 1</th>
+          <th class="px-1.5 py-2 text-center w-12 whitespace-nowrap">Hạng</th>
+          <th class="px-1.5 py-2 whitespace-nowrap">Đội Bóng & HLV</th>
+          <th class="px-1.5 py-2 text-center hidden sm:table-cell whitespace-nowrap">Phong Độ 3 Vòng</th>
+          <th class="px-1.5 py-2 text-right whitespace-nowrap">GW${DATA.current_gw}</th>
+          <th class="px-1.5 py-2 text-right font-black text-white whitespace-nowrap">Tổng Điểm</th>
+          <th class="px-1.5 py-2 text-right whitespace-nowrap">Cách Top 1</th>
+          <th class="px-1.5 py-2 text-center whitespace-nowrap">Trạng Thái</th>
         </tr>
       `;
 
