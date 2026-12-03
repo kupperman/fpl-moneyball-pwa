@@ -440,9 +440,35 @@
       }
     }
 
+    function getStageInfo(gw) {
+      if (gw <= 10) return { num: 1, start: 1, end: 10, phase: 'Phase 1', chipEnd: 19 };
+      if (gw <= 19) return { num: 2, start: 11, end: 19, phase: 'Phase 1', chipEnd: 19 };
+      if (gw <= 29) return { num: 3, start: 20, end: 29, phase: 'Phase 2', chipEnd: 38 };
+      return { num: 4, start: 30, end: 38, phase: 'Phase 2', chipEnd: 38 };
+    }
+
     function startCountdown() {
       if (countdownInterval) clearInterval(countdownInterval);
-      const targetTime = new Date(DATA.next_deadline || '2026-11-21T11:00:00Z').getTime();
+      const gw = DATA.current_gw || 11;
+      const nextGw = DATA.next_gw || (gw + 1);
+      const stg = getStageInfo(gw);
+      const targetDate = new Date(DATA.next_deadline || '2026-12-05T11:00:00Z');
+      const targetTime = targetDate.getTime();
+
+      // Tự động cập nhật tiêu đề Chặng & nhãn Deadline theo dữ liệu live
+      const elTitle = document.getElementById('banner-stage-title');
+      const elBadge = document.getElementById('banner-stage-badge');
+      const elDesc = document.getElementById('banner-stage-desc');
+      const elDl = document.getElementById('banner-deadline-label');
+      if (elTitle) elTitle.textContent = `CHẶNG ${stg.num} (TURN ${stg.num}: GW${stg.start} – GW${stg.end}) • ĐANG Ở VÒNG GW${gw}`;
+      if (elBadge) elBadge.textContent = `LIVE GW${gw}`;
+      if (elDesc) elDesc.textContent = `Còn ${Math.max(0, stg.end - gw)} vòng kết thúc Chặng ${stg.num}. Hạn chót xả hết 4 Chip ${stg.phase} trước Deadline GW${stg.chipEnd}!`;
+      if (elDl && !isNaN(targetTime)) {
+        const dd = String(targetDate.getDate()).padStart(2, '0');
+        const mm = String(targetDate.getMonth() + 1).padStart(2, '0');
+        elDl.textContent = `Deadline GW${nextGw} (${dd}/${mm})`;
+      }
+
       const update = () => {
         const now = Date.now();
         const diff = targetTime - now;
@@ -505,34 +531,38 @@
 
     function renderHeroCards() {
       const l124 = DATA.league_124;
+      const gw = DATA.current_gw || 11;
+      const stg = getStageInfo(gw);
       const leader = l124[0];
       const runnerUp = l124[1];
       const lastGroup = l124.filter(x => x.is_last).map(x => `${x.team} (${getHlvLabel(x.team, x.manager)})`).join(' & ');
       const lastPts = l124.find(x => x.is_last)?.total || 0;
+      const t2Sorted = [...l124].sort((a, b) => (b.turn2_pts || 0) - (a.turn2_pts || 0));
+      const t2Leader = t2Sorted[0];
 
       document.getElementById('hero-cards-container').innerHTML = `
         <div class="vip-card rounded-2xl p-4 relative overflow-hidden">
           <div class="absolute -right-2 -bottom-2 opacity-10 text-5xl text-cyan-400"><i class="fa-solid fa-flag-checkered"></i></div>
-          <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Chặng 1 (Turn 1)</p>
-          <p class="text-2xl font-black text-emerald-400 mt-1">CHỐT SỔ</p>
-          <span class="text-[11px] text-slate-400 font-mono-numbers">Chuẩn bị Reset Turn 2 (GW11)</span>
+          <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Chặng ${stg.num} (GW${stg.start}–GW${stg.end})</p>
+          <p class="text-2xl font-black text-emerald-400 mt-1">VÒNG GW${gw}</p>
+          <span class="text-[11px] text-slate-400 font-mono-numbers">Đỉnh Chặng ${stg.num}: ${t2Leader ? t2Leader.team + ' (' + t2Leader.turn2_pts + 'đ)' : '-'}</span>
         </div>
         <div class="vip-card rounded-2xl p-4 vip-gold-glow relative overflow-hidden">
           <div class="absolute -right-2 -bottom-2 opacity-10 text-5xl text-amber-400"><i class="fa-solid fa-crown"></i></div>
-          <p class="text-[10px] font-bold uppercase tracking-wider text-amber-400">Quán Quân Turn 1</p>
+          <p class="text-[10px] font-bold uppercase tracking-wider text-amber-400">Dẫn Đầu Toàn Mùa</p>
           <p class="text-xl sm:text-2xl font-black text-gold-gradient mt-1 truncate">${leader.team} <span class="text-xs font-bold text-amber-200/90">(${getHlvLabel(leader.team, leader.manager)})</span></p>
-          <span class="text-[11px] text-amber-300 font-mono-numbers">${leader.total} điểm (GW10: ${leader.gw_pts}đ)</span>
+          <span class="text-[11px] text-amber-300 font-mono-numbers">${leader.total} điểm (GW${gw}: ${leader.gw_pts}đ)</span>
         </div>
         <div class="vip-card rounded-2xl p-4 vip-cyan-glow relative overflow-hidden">
           <div class="absolute -right-2 -bottom-2 opacity-10 text-5xl text-cyan-400"><i class="fa-solid fa-shield"></i></div>
-          <p class="text-[10px] font-bold uppercase tracking-wider text-cyan-400">Á Quân Chặng 1</p>
+          <p class="text-[10px] font-bold uppercase tracking-wider text-cyan-400">Á Quân Toàn Mùa</p>
           <p class="text-xl sm:text-2xl font-black text-cyan-gradient mt-1 truncate">${runnerUp.team} <span class="text-xs font-bold text-cyan-200/90">(${getHlvLabel(runnerUp.team, runnerUp.manager)})</span></p>
           <span class="text-[11px] text-cyan-300 font-mono-numbers">${runnerUp.total} điểm (Kém ${Math.abs(runnerUp.gap_leader)}đ)</span>
         </div>
         <div class="vip-card rounded-2xl p-4 vip-rose-glow relative overflow-hidden cursor-pointer" onclick="openHaoTamModal()">
           <div class="absolute -right-2 -bottom-2 opacity-10 text-5xl text-rose-400"><i class="fa-solid fa-medal"></i></div>
           <div class="flex justify-between items-start">
-            <p class="text-[10px] font-bold uppercase tracking-wider text-rose-400">Nhà Hảo Tâm Turn 1</p>
+            <p class="text-[10px] font-bold uppercase tracking-wider text-rose-400">Vùng Nhà Hảo Tâm</p>
             <i class="fa-solid fa-circle-info text-rose-400 text-xs"></i>
           </div>
           <p class="text-2xl font-black text-rose-400 mt-1">${lastPts} Điểm</p>
