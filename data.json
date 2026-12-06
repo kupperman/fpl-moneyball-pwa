@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-06 11:58 UTC",
+  "updated_at": "2026-12-06 20:35 UTC",
   "current_gw": 14,
   "next_gw": 15,
   "next_deadline": "2026-12-12T13:30:00Z",
@@ -16,9 +16,9 @@
       "rank": 1,
       "team": "Bao Bui",
       "manager": "Bao Bui",
-      "gw_pts": 29,
-      "total": 764,
-      "turn2_pts": 159,
+      "gw_pts": 36,
+      "total": 771,
+      "turn2_pts": 166,
       "chips": [
         "WILDCARD(GW6)",
         "BBOOST(GW10)"
@@ -33,7 +33,7 @@
       "best_gw_num": 2,
       "worst_gw": 29,
       "worst_gw_num": 5,
-      "bench_wasted": 168,
+      "bench_wasted": 170,
       "total_hits": 4,
       "team_value": 104.1,
       "gap_leader": 0,
@@ -44,9 +44,9 @@
       "rank": 2,
       "team": "SNAL",
       "manager": "paper man",
-      "gw_pts": 26,
-      "total": 753,
-      "turn2_pts": 185,
+      "gw_pts": 42,
+      "total": 769,
+      "turn2_pts": 201,
       "chips": [
         "WILDCARD(GW6)"
       ],
@@ -60,10 +60,10 @@
       "best_gw_num": 2,
       "worst_gw": 27,
       "worst_gw_num": 3,
-      "bench_wasted": 177,
+      "bench_wasted": 178,
       "total_hits": 4,
       "team_value": 103.2,
-      "gap_leader": -11,
+      "gap_leader": -2,
       "is_last": false
     },
     {
@@ -71,9 +71,9 @@
       "rank": 3,
       "team": "Cận VIP",
       "manager": "Trung TíT",
-      "gw_pts": 24,
-      "total": 749,
-      "turn2_pts": 171,
+      "gw_pts": 33,
+      "total": 758,
+      "turn2_pts": 180,
       "chips": [
         "WILDCARD(GW6)"
       ],
@@ -87,10 +87,10 @@
       "best_gw_num": 2,
       "worst_gw": 42,
       "worst_gw_num": 5,
-      "bench_wasted": 140,
+      "bench_wasted": 145,
       "total_hits": 12,
       "team_value": 103.1,
-      "gap_leader": -15,
+      "gap_leader": -13,
       "is_last": false
     },
     {
@@ -98,9 +98,9 @@
       "rank": 4,
       "team": "Ninh SS",
       "manager": "Ninh Dang",
-      "gw_pts": 35,
-      "total": 733,
-      "turn2_pts": 179,
+      "gw_pts": 41,
+      "total": 739,
+      "turn2_pts": 185,
       "chips": [
         "WILDCARD(GW5)"
       ],
@@ -114,10 +114,10 @@
       "best_gw_num": 2,
       "worst_gw": 35,
       "worst_gw_num": 9,
-      "bench_wasted": 81,
+      "bench_wasted": 83,
       "total_hits": 0,
       "team_value": 101.1,
-      "gap_leader": -31,
+      "gap_leader": -32,
       "is_last": false
     },
     {
@@ -125,9 +125,9 @@
       "rank": 5,
       "team": "FC K",
       "manager": "iKen Dang",
-      "gw_pts": 23,
-      "total": 710,
-      "turn2_pts": 146,
+      "gw_pts": 35,
+      "total": 722,
+      "turn2_pts": 158,
       "chips": [
         "3XC(GW9)",
         "BBOOST(GW10)"
@@ -142,10 +142,10 @@
       "best_gw_num": 2,
       "worst_gw": 30,
       "worst_gw_num": 1,
-      "bench_wasted": 66,
+      "bench_wasted": 71,
       "total_hits": 0,
       "team_value": 99.9,
-      "gap_leader": -54,
+      "gap_leader": -49,
       "is_last": false
     },
     {
@@ -153,9 +153,9 @@
       "rank": 6,
       "team": "Ngocdao",
       "manager": "Ngoc Dao",
-      "gw_pts": 42,
-      "total": 686,
-      "turn2_pts": 151,
+      "gw_pts": 57,
+      "total": 701,
+      "turn2_pts": 166,
       "chips": [
         "3XC(GW10)"
       ],
@@ -169,10 +169,10 @@
       "best_gw_num": 4,
       "worst_gw": 33,
       "worst_gw_num": 5,
-      "bench_wasted": 88,
+      "bench_wasted": 93,
       "total_hits": 4,
       "team_value": 100.6,
-      "gap_leader": -78,
+      "gap_leader": -70,
       "is_last": false
     },
     {
@@ -180,9 +180,9 @@
       "rank": 7,
       "team": "XOẠC-UNITED",
       "manager": "Cường Tệ",
-      "gw_pts": 35,
-      "total": 685,
-      "turn2_pts": 150,
+      "gw_pts": 44,
+      "total": 694,
+      "turn2_pts": 159,
       "chips": [
         "3XC(GW10)"
       ],
@@ -196,17 +196,17 @@
       "best_gw_num": 6,
       "worst_gw": 40,
       "worst_gw_num": 5,
-      "bench_wasted": 122,
+      "bench_wasted": 124,
       "total_hits": 4,
       "team_value": 99.9,
-      "gap_leader": -79,
+      "gap_leader": -77,
       "is_last": true
     }
   ],
   "league_124_squads": {
     "SNAL": {
       "manager": "paper man",
-      "gw_pts": 26,
+      "gw_pts": 42,
       "active_chip": null,
       "starting": {
         "GKP": [
@@ -220,7 +220,7 @@
             "form": 5.8,
             "xgi_90": 0.02,
             "ict": 33.4,
-            "selected_by": 26.5,
+            "selected_by": 26.6,
             "pos": "GKP",
             "is_captain": false,
             "is_vc": false,
@@ -251,17 +251,17 @@
             "name": "Calafiori",
             "team": "ARS",
             "cost": 5.7,
-            "pts": 58,
-            "gw_pts": 0,
-            "form": 1.4,
-            "xgi_90": 0.23,
+            "pts": 60,
+            "gw_pts": 2,
+            "form": 1.8,
+            "xgi_90": 0.22,
             "ict": 45.0,
-            "selected_by": 42.3,
+            "selected_by": 42.1,
             "pos": "DEF",
             "is_captain": false,
             "is_vc": false,
             "multiplier": 1,
-            "eff_gw_pts": 0
+            "eff_gw_pts": 2
           },
           {
             "id": 115,
@@ -292,7 +292,7 @@
             "form": 9.2,
             "xgi_90": 0.44,
             "ict": 124.6,
-            "selected_by": 32.6,
+            "selected_by": 32.9,
             "pos": "MID",
             "is_captain": false,
             "is_vc": false,
@@ -304,34 +304,34 @@
             "name": "Dewsbury-Hall",
             "team": "EVE",
             "cost": 6.7,
-            "pts": 59,
-            "gw_pts": 0,
-            "form": 3.6,
-            "xgi_90": 0.28,
+            "pts": 69,
+            "gw_pts": 10,
+            "form": 4.8,
+            "xgi_90": 0.35,
             "ict": 92.5,
-            "selected_by": 6.8,
+            "selected_by": 6.9,
             "pos": "MID",
             "is_captain": false,
             "is_vc": false,
             "multiplier": 1,
-            "eff_gw_pts": 0
+            "eff_gw_pts": 10
           },
           {
             "id": 453,
             "name": "Barnes",
             "team": "NEW",
             "cost": 6.4,
-            "pts": 75,
-            "gw_pts": 0,
-            "form": 6.6,
+            "pts": 77,
+            "gw_pts": 2,
+            "form": 7.0,
             "xgi_90": 0.45,
             "ict": 90.8,
-            "selected_by": 20.5,
+            "selected_by": 20.9,
             "pos": "MID",
             "is_captain": true,
             "is_vc": false,
             "multiplier": 2,
-            "eff_gw_pts": 0
+            "eff_gw_pts": 4
           },
           {
             "id": 53,
@@ -343,7 +343,7 @@
             "form": 3.0,
             "xgi_90": 0.46,
             "ict": 64.8,
-            "selected_by": 9.4,
+            "selected_by": 9.3,
             "pos": "MID",
             "is_captain": false,
             "is_vc": true,
@@ -360,7 +360,7 @@
             "form": 4.4,
             "xgi_90": 0.53,
             "ict": 116.7,
-            "selected_by": 48.3,
+            "selected_by": 48.2,
             "pos": "MID",
             "is_captain": false,
             "is_vc": false,
@@ -379,7 +379,7 @@
             "form": 3.6,
             "xgi_90": 0.48,
             "ict": 79.8,
-            "selected_by": 34.0,
+            "selected_by": 33.7,
             "pos": "FWD",
             "is_captain": false,
             "is_vc": false,
@@ -396,7 +396,7 @@
             "form": 5.2,
             "xgi_90": 0.56,
             "ict": 89.9,
-            "selected_by": 32.1,
+            "selected_by": 32.0,
             "pos": "FWD",
             "is_captain": false,
             "is_vc": false,
@@ -416,7 +416,7 @@
           "form": 6.2,
           "xgi_90": 0.0,
           "ict": 43.4,
-          "selected_by": 14.1,
+          "selected_by": 14.2,
           "pos": "GKP",
           "is_captain": false,
           "is_vc": false,
@@ -462,23 +462,23 @@
           "name": "Van Hecke",
           "team": "TOT",
           "cost": 5.3,
-          "pts": 70,
-          "gw_pts": 0,
-          "form": 3.4,
-          "xgi_90": 0.22,
+          "pts": 72,
+          "gw_pts": 2,
+          "form": 3.8,
+          "xgi_90": 0.2,
           "ict": 78.0,
           "selected_by": 24.1,
           "pos": "DEF",
           "is_captain": false,
           "is_vc": false,
           "multiplier": 0,
-          "eff_gw_pts": 0
+          "eff_gw_pts": 2
         }
       ]
     },
     "Ninh SS": {
       "manager": "Ninh Dang",
-      "gw_pts": 35,
+      "gw_pts": 41,
       "active_chip": null,
       "starting": {
         "GKP": [
@@ -492,7 +492,7 @@
             "form": 6.2,
             "xgi_90": 0.0,
             "ict": 43.4,
-            "selected_by": 14.1,
+            "selected_by": 14.2,
             "pos": "GKP",
             "is_captain": false,
             "is_vc": false,
@@ -506,17 +506,17 @@
             "name": "Hall",
             "team": "NEW",
             "cost": 5.2,
-            "pts": 60,
-            "gw_pts": 0,
-            "form": 3.6,
-            "xgi_90": 0.14,
+            "pts": 62,
+            "gw_pts": 2,
+            "form": 4.0,
+            "xgi_90": 0.15,
             "ict": 63.6,
             "selected_by": 17.1,
             "pos": "DEF",
             "is_captain": false,
             "is_vc": false,
             "multiplier": 1,
-            "eff_gw_pts": 0
+            "eff_gw_pts": 2
           },
           {
             "id": 173,
@@ -525,7 +525,7 @@
             "cost": 4.0,
             "pts": 45,
             "gw_pts": 1,
-            "form": 2.6,
+            "form": 3.2,
             "xgi_90": 0.13,
             "ict": 38.4,
             "selected_by": 6.5,
@@ -540,17 +540,17 @@
             "name": "Van Hecke",
             "team": "TOT",
             "cost": 5.3,
-            "pts": 70,
-            "gw_pts": 0,
-            "form": 3.4,
-            "xgi_90": 0.22,
+            "pts": 72,
+            "gw_pts": 2,
+            "form": 3.8,
+            "xgi_90": 0.2,
             "ict": 78.0,
             "selected_by": 24.1,
             "pos": "DEF",
             "is_captain": false,
             "is_vc": false,
             "multiplier": 1,
-            "eff_gw_pts": 0
+            "eff_gw_pts": 2
           }
         ],
         "MID": [
@@ -564,7 +564,7 @@
             "form": 2.2,
             "xgi_90": 0.59,
             "ict": 82.8,
-            "selected_by": 22.0,
+            "selected_by": 21.8,
             "pos": "MID",
             "is_captain": false,
             "is_vc": false,
@@ -581,7 +581,7 @@
             "form": 2.8,
             "xgi_90": 0.43,
             "ict": 100.3,
-            "selected_by": 44.3,
+            "selected_by": 44.0,
             "pos": "MID",
             "is_captain": false,
             "is_vc": false,
@@ -593,17 +593,17 @@
             "name": "Ødegaard",
             "team": "ARS",
             "cost": 6.6,
-            "pts": 58,
-            "gw_pts": 0,
-            "form": 3.8,
-            "xgi_90": 0.5,
+            "pts": 60,
+            "gw_pts": 2,
+            "form": 4.2,
+            "xgi_90": 0.48,
             "ict": 92.8,
             "selected_by": 15.0,
             "pos": "MID",
             "is_captain": false,
             "is_vc": false,
             "multiplier": 1,
-            "eff_gw_pts": 0
+            "eff_gw_pts": 2
           },
           {
             "id": 480,
@@ -615,7 +615,7 @@
             "form": 6.2,
             "xgi_90": 0.61,
             "ict": 99.8,
-            "selected_by": 13.7,
+            "selected_by": 13.8,
             "pos": "MID",
             "is_captain": false,
             "is_vc": false,
@@ -632,7 +632,7 @@
             "form": 9.2,
             "xgi_90": 0.44,
             "ict": 124.6,
-            "selected_by": 32.6,
+            "selected_by": 32.9,
             "pos": "MID",
             "is_captain": false,
             "is_vc": false,
@@ -668,7 +668,7 @@
             "form": 5.2,
             "xgi_90": 0.56,
             "ict": 89.9,
-            "selected_by": 32.1,
+            "selected_by": 32.0,
             "pos": "FWD",
             "is_captain": false,
             "is_vc": true,
@@ -688,7 +688,7 @@
           "form": 5.8,
           "xgi_90": 0.02,
           "ict": 33.4,
-          "selected_by": 26.5,
+          "selected_by": 26.6,
           "pos": "GKP",
           "is_captain": false,
           "is_vc": false,
@@ -717,17 +717,17 @@
           "name": "Calafiori",
           "team": "ARS",
           "cost": 5.7,
-          "pts": 58,
-          "gw_pts": 0,
-          "form": 1.4,
-          "xgi_90": 0.23,
+          "pts": 60,
+          "gw_pts": 2,
+          "form": 1.8,
+          "xgi_90": 0.22,
           "ict": 45.0,
-          "selected_by": 42.3,
+          "selected_by": 42.1,
           "pos": "DEF",
           "is_captain": false,
           "is_vc": false,
           "multiplier": 0,
-          "eff_gw_pts": 0
+          "eff_gw_pts": 2
         },
         {
           "id": 330,
@@ -750,7 +750,7 @@
     },
     "Cận VIP": {
       "manager": "Trung TíT",
-      "gw_pts": 24,
+      "gw_pts": 33,
       "active_chip": null,
       "starting": {
         "GKP": [
@@ -759,9 +759,9 @@
             "name": "Kinsky",
             "team": "TOT",
             "cost": 4.5,
-            "pts": 56,
-            "gw_pts": 0,
-            "form": 3.6,
+            "pts": 59,
+            "gw_pts": 3,
+            "form": 4.2,
             "xgi_90": 0.0,
             "ict": 28.2,
             "selected_by": 17.4,
@@ -769,7 +769,7 @@
             "is_captain": false,
             "is_vc": false,
             "multiplier": 1,
-            "eff_gw_pts": 0
+            "eff_gw_pts": 3
           }
         ],
         "DEF": [
@@ -795,17 +795,17 @@
             "name": "Hall",
             "team": "NEW",
             "cost": 5.2,
-            "pts": 60,
-            "gw_pts": 0,
-            "form": 3.6,
-            "xgi_90": 0.14,
+            "pts": 62,
+            "gw_pts": 2,
+            "form": 4.0,
+            "xgi_90": 0.15,
             "ict": 63.6,
             "selected_by": 17.1,
             "pos": "DEF",
             "is_captain": false,
             "is_vc": false,
             "multiplier": 1,
-            "eff_gw_pts": 0
+            "eff_gw_pts": 2
           },
           {
             "id": 115,
@@ -836,7 +836,7 @@
             "form": 4.8,
             "xgi_90": 0.61,
             "ict": 104.6,
-            "selected_by": 38.4,
+            "selected_by": 38.2,
             "pos": "MID",
             "is_captain": false,
             "is_vc": false,
@@ -848,17 +848,17 @@
             "name": "Barnes",
             "team": "NEW",
             "cost": 6.4,
-            "pts": 75,
-            "gw_pts": 0,
-            "form": 6.6,
+            "pts": 77,
+            "gw_pts": 2,
+            "form": 7.0,
             "xgi_90": 0.45,
             "ict": 90.8,
-            "selected_by": 20.5,
+            "selected_by": 20.9,
             "pos": "MID",
             "is_captain": true,
             "is_vc": false,
             "multiplier": 2,
-            "eff_gw_pts": 0
+            "eff_gw_pts": 4
           },
           {
             "id": 366,
@@ -870,7 +870,7 @@
             "form": 9.2,
             "xgi_90": 0.44,
             "ict": 124.6,
-            "selected_by": 32.6,
+            "selected_by": 32.9,
             "pos": "MID",
             "is_captain": false,
             "is_vc": true,
@@ -887,7 +887,7 @@
             "form": 4.4,
             "xgi_90": 0.53,
             "ict": 116.7,
-            "selected_by": 48.3,
+            "selected_by": 48.2,
             "pos": "MID",
             "is_captain": false,
             "is_vc": false,
@@ -906,7 +906,7 @@
             "form": 3.6,
             "xgi_90": 0.48,
             "ict": 79.8,
-            "selected_by": 34.0,
+            "selected_by": 33.7,
             "pos": "FWD",
             "is_captain": false,
             "is_vc": false,
@@ -923,7 +923,7 @@
             "form": 5.2,
             "xgi_90": 0.56,
             "ict": 89.9,
-            "selected_by": 32.1,
+            "selected_by": 32.0,
             "pos": "FWD",
             "is_captain": false,
             "is_vc": false,
@@ -955,9 +955,9 @@
           "name": "Leno",
           "team": "FUL",
           "cost": 4.5,
-          "pts": 44,
-          "gw_pts": 0,
-          "form": 1.6,
+          "pts": 46,
+          "gw_pts": 2,
+          "form": 2.0,
           "xgi_90": 0.0,
           "ict": 29.3,
           "selected_by": 4.0,
@@ -965,41 +965,41 @@
           "is_captain": false,
           "is_vc": false,
           "multiplier": 0,
-          "eff_gw_pts": 0
+          "eff_gw_pts": 2
         },
         {
           "id": 8,
           "name": "Calafiori",
           "team": "ARS",
           "cost": 5.7,
-          "pts": 58,
-          "gw_pts": 0,
-          "form": 1.4,
-          "xgi_90": 0.23,
+          "pts": 60,
+          "gw_pts": 2,
+          "form": 1.8,
+          "xgi_90": 0.22,
           "ict": 45.0,
-          "selected_by": 42.3,
+          "selected_by": 42.1,
           "pos": "DEF",
           "is_captain": false,
           "is_vc": false,
           "multiplier": 0,
-          "eff_gw_pts": 0
+          "eff_gw_pts": 2
         },
         {
           "id": 650,
           "name": "Affengruber",
           "team": "FUL",
           "cost": 4.4,
-          "pts": 38,
-          "gw_pts": 0,
-          "form": 1.6,
-          "xgi_90": 0.07,
+          "pts": 39,
+          "gw_pts": 1,
+          "form": 1.8,
+          "xgi_90": 0.08,
           "ict": 29.7,
           "selected_by": 0.4,
           "pos": "DEF",
           "is_captain": false,
           "is_vc": false,
           "multiplier": 0,
-          "eff_gw_pts": 0
+          "eff_gw_pts": 1
         },
         {
           "id": 40,
@@ -1011,7 +1011,7 @@
           "form": 2.8,
           "xgi_90": 0.43,
           "ict": 100.3,
-          "selected_by": 44.3,
+          "selected_by": 44.0,
           "pos": "MID",
           "is_captain": false,
           "is_vc": false,
@@ -1022,7 +1022,7 @@
     },
     "Bao Bui": {
       "manager": "Bao Bui",
-      "gw_pts": 29,
+      "gw_pts": 36,
       "active_chip": null,
       "starting": {
         "GKP": [
@@ -1031,9 +1031,9 @@
             "name": "Raya",
             "team": "ARS",
             "cost": 6.2,
-            "pts": 65,
-            "gw_pts": 0,
-            "form": 2.2,
+            "pts": 68,
+            "gw_pts": 3,
+            "form": 2.8,
             "xgi_90": 0.0,
             "ict": 25.7,
             "selected_by": 42.8,
@@ -1041,7 +1041,7 @@
             "is_captain": false,
             "is_vc": false,
             "multiplier": 1,
-            "eff_gw_pts": 0
+            "eff_gw_pts": 3
           }
         ],
         "DEF": [
@@ -1067,17 +1067,17 @@
             "name": "Hall",
             "team": "NEW",
             "cost": 5.2,
-            "pts": 60,
-            "gw_pts": 0,
-            "form": 3.6,
-            "xgi_90": 0.14,
+            "pts": 62,
+            "gw_pts": 2,
+            "form": 4.0,
+            "xgi_90": 0.15,
             "ict": 63.6,
             "selected_by": 17.1,
             "pos": "DEF",
             "is_captain": false,
             "is_vc": false,
             "multiplier": 1,
-            "eff_gw_pts": 0
+            "eff_gw_pts": 2
           },
           {
             "id": 115,
@@ -1108,7 +1108,7 @@
             "form": 4.4,
             "xgi_90": 0.53,
             "ict": 116.7,
-            "selected_by": 48.3,
+            "selected_by": 48.2,
             "pos": "MID",
             "is_captain": false,
             "is_vc": false,
@@ -1125,7 +1125,7 @@
             "form": 4.8,
             "xgi_90": 0.61,
             "ict": 104.6,
-            "selected_by": 38.4,
+            "selected_by": 38.2,
             "pos": "MID",
             "is_captain": false,
             "is_vc": false,
@@ -1137,17 +1137,17 @@
             "name": "Barnes",
             "team": "NEW",
             "cost": 6.4,
-            "pts": 75,
-            "gw_pts": 0,
-            "form": 6.6,
+            "pts": 77,
+            "gw_pts": 2,
+            "form": 7.0,
             "xgi_90": 0.45,
             "ict": 90.8,
-            "selected_by": 20.5,
+            "selected_by": 20.9,
             "pos": "MID",
             "is_captain": false,
             "is_vc": false,
             "multiplier": 1,
-            "eff_gw_pts": 0
+            "eff_gw_pts": 2
           },
           {
             "id": 366,
@@ -1159,7 +1159,7 @@
             "form": 9.2,
             "xgi_90": 0.44,
             "ict": 124.6,
-            "selected_by": 32.6,
+            "selected_by": 32.9,
             "pos": "MID",
             "is_captain": false,
             "is_vc": false,
@@ -1178,7 +1178,7 @@
             "form": 3.6,
             "xgi_90": 0.48,
             "ict": 79.8,
-            "selected_by": 34.0,
+            "selected_by": 33.7,
             "pos": "FWD",
             "is_captain": false,
             "is_vc": false,
@@ -1195,7 +1195,7 @@
             "form": 5.2,
             "xgi_90": 0.56,
             "ict": 89.9,
-            "selected_by": 32.1,
+            "selected_by": 32.0,
             "pos": "FWD",
             "is_captain": false,
             "is_vc": true,
@@ -1232,7 +1232,7 @@
           "form": 6.2,
           "xgi_90": 0.0,
           "ict": 43.4,
-          "selected_by": 14.1,
+          "selected_by": 14.2,
           "pos": "GKP",
           "is_captain": false,
           "is_vc": false,
@@ -1261,17 +1261,17 @@
           "name": "Van Hecke",
           "team": "TOT",
           "cost": 5.3,
-          "pts": 70,
-          "gw_pts": 0,
-          "form": 3.4,
-          "xgi_90": 0.22,
+          "pts": 72,
+          "gw_pts": 2,
+          "form": 3.8,
+          "xgi_90": 0.2,
           "ict": 78.0,
           "selected_by": 24.1,
           "pos": "DEF",
           "is_captain": false,
           "is_vc": false,
           "multiplier": 0,
-          "eff_gw_pts": 0
+          "eff_gw_pts": 2
         },
         {
           "id": 229,
@@ -1280,10 +1280,10 @@
           "cost": 6.1,
           "pts": 52,
           "gw_pts": 0,
-          "form": -0.4,
+          "form": -1.0,
           "xgi_90": 0.03,
           "ict": 36.6,
-          "selected_by": 11.4,
+          "selected_by": 11.3,
           "pos": "DEF",
           "is_captain": false,
           "is_vc": false,
@@ -1294,7 +1294,7 @@
     },
     "Ngocdao": {
       "manager": "Ngoc Dao",
-      "gw_pts": 42,
+      "gw_pts": 57,
       "active_chip": null,
       "starting": {
         "GKP": [
@@ -1308,7 +1308,7 @@
             "form": 5.8,
             "xgi_90": 0.02,
             "ict": 33.4,
-            "selected_by": 26.5,
+            "selected_by": 26.6,
             "pos": "GKP",
             "is_captain": false,
             "is_vc": false,
@@ -1322,17 +1322,17 @@
             "name": "Gabriel",
             "team": "ARS",
             "cost": 8.2,
-            "pts": 70,
-            "gw_pts": 0,
-            "form": 2.4,
-            "xgi_90": 0.18,
+            "pts": 80,
+            "gw_pts": 10,
+            "form": 4.4,
+            "xgi_90": 0.17,
             "ict": 57.7,
-            "selected_by": 28.0,
+            "selected_by": 28.1,
             "pos": "DEF",
             "is_captain": false,
             "is_vc": false,
             "multiplier": 1,
-            "eff_gw_pts": 0
+            "eff_gw_pts": 10
           },
           {
             "id": 388,
@@ -1414,7 +1414,7 @@
             "form": 4.8,
             "xgi_90": 0.61,
             "ict": 104.6,
-            "selected_by": 38.4,
+            "selected_by": 38.2,
             "pos": "MID",
             "is_captain": false,
             "is_vc": true,
@@ -1445,9 +1445,9 @@
             "name": "Muniz",
             "team": "FUL",
             "cost": 5.3,
-            "pts": 36,
-            "gw_pts": 0,
-            "form": 6.0,
+            "pts": 40,
+            "gw_pts": 4,
+            "form": 6.8,
             "xgi_90": 0.58,
             "ict": 34.9,
             "selected_by": 0.8,
@@ -1455,7 +1455,7 @@
             "is_captain": false,
             "is_vc": false,
             "multiplier": 1,
-            "eff_gw_pts": 0
+            "eff_gw_pts": 4
           },
           {
             "id": 166,
@@ -1467,7 +1467,7 @@
             "form": 3.6,
             "xgi_90": 0.48,
             "ict": 79.8,
-            "selected_by": 34.0,
+            "selected_by": 33.7,
             "pos": "FWD",
             "is_captain": false,
             "is_vc": false,
@@ -1499,9 +1499,9 @@
           "name": "Raya",
           "team": "ARS",
           "cost": 6.2,
-          "pts": 65,
-          "gw_pts": 0,
-          "form": 2.2,
+          "pts": 68,
+          "gw_pts": 3,
+          "form": 2.8,
           "xgi_90": 0.0,
           "ict": 25.7,
           "selected_by": 42.8,
@@ -1509,7 +1509,7 @@
           "is_captain": false,
           "is_vc": false,
           "multiplier": 0,
-          "eff_gw_pts": 0
+          "eff_gw_pts": 3
         },
         {
           "id": 101,
@@ -1521,7 +1521,7 @@
           "form": 1.4,
           "xgi_90": 0.15,
           "ict": 35.7,
-          "selected_by": 1.0,
+          "selected_by": 0.9,
           "pos": "MID",
           "is_captain": false,
           "is_vc": false,
@@ -1550,23 +1550,23 @@
           "name": "Van Hecke",
           "team": "TOT",
           "cost": 5.3,
-          "pts": 70,
-          "gw_pts": 0,
-          "form": 3.4,
-          "xgi_90": 0.22,
+          "pts": 72,
+          "gw_pts": 2,
+          "form": 3.8,
+          "xgi_90": 0.2,
           "ict": 78.0,
           "selected_by": 24.1,
           "pos": "DEF",
           "is_captain": false,
           "is_vc": false,
           "multiplier": 0,
-          "eff_gw_pts": 0
+          "eff_gw_pts": 2
         }
       ]
     },
     "XOẠC-UNITED": {
       "manager": "Cường Tệ",
-      "gw_pts": 35,
+      "gw_pts": 44,
       "active_chip": null,
       "starting": {
         "GKP": [
@@ -1580,7 +1580,7 @@
             "form": 5.8,
             "xgi_90": 0.02,
             "ict": 33.4,
-            "selected_by": 26.5,
+            "selected_by": 26.6,
             "pos": "GKP",
             "is_captain": false,
             "is_vc": false,
@@ -1594,17 +1594,17 @@
             "name": "Konsa",
             "team": "ARS",
             "cost": 4.8,
-            "pts": 59,
-            "gw_pts": 0,
-            "form": 2.0,
-            "xgi_90": 0.07,
+            "pts": 62,
+            "gw_pts": 3,
+            "form": 2.6,
+            "xgi_90": 0.06,
             "ict": 32.1,
-            "selected_by": 22.0,
+            "selected_by": 21.9,
             "pos": "DEF",
             "is_captain": false,
             "is_vc": false,
             "multiplier": 1,
-            "eff_gw_pts": 0
+            "eff_gw_pts": 3
           },
           {
             "id": 115,
@@ -1628,17 +1628,17 @@
             "name": "Calafiori",
             "team": "ARS",
             "cost": 5.7,
-            "pts": 58,
-            "gw_pts": 0,
-            "form": 1.4,
-            "xgi_90": 0.23,
+            "pts": 60,
+            "gw_pts": 2,
+            "form": 1.8,
+            "xgi_90": 0.22,
             "ict": 45.0,
-            "selected_by": 42.3,
+            "selected_by": 42.1,
             "pos": "DEF",
             "is_captain": false,
             "is_vc": false,
             "multiplier": 1,
-            "eff_gw_pts": 0
+            "eff_gw_pts": 2
           }
         ],
         "MID": [
@@ -1647,17 +1647,17 @@
             "name": "Ødegaard",
             "team": "ARS",
             "cost": 6.6,
-            "pts": 58,
-            "gw_pts": 0,
-            "form": 3.8,
-            "xgi_90": 0.5,
+            "pts": 60,
+            "gw_pts": 2,
+            "form": 4.2,
+            "xgi_90": 0.48,
             "ict": 92.8,
             "selected_by": 15.0,
             "pos": "MID",
             "is_captain": false,
             "is_vc": false,
             "multiplier": 1,
-            "eff_gw_pts": 0
+            "eff_gw_pts": 2
           },
           {
             "id": 366,
@@ -1669,7 +1669,7 @@
             "form": 9.2,
             "xgi_90": 0.44,
             "ict": 124.6,
-            "selected_by": 32.6,
+            "selected_by": 32.9,
             "pos": "MID",
             "is_captain": false,
             "is_vc": true,
@@ -1681,17 +1681,17 @@
             "name": "Barnes",
             "team": "NEW",
             "cost": 6.4,
-            "pts": 75,
-            "gw_pts": 0,
-            "form": 6.6,
+            "pts": 77,
+            "gw_pts": 2,
+            "form": 7.0,
             "xgi_90": 0.45,
             "ict": 90.8,
-            "selected_by": 20.5,
+            "selected_by": 20.9,
             "pos": "MID",
             "is_captain": false,
             "is_vc": false,
             "multiplier": 1,
-            "eff_gw_pts": 0
+            "eff_gw_pts": 2
           },
           {
             "id": 40,
@@ -1703,7 +1703,7 @@
             "form": 2.8,
             "xgi_90": 0.43,
             "ict": 100.3,
-            "selected_by": 44.3,
+            "selected_by": 44.0,
             "pos": "MID",
             "is_captain": false,
             "is_vc": false,
@@ -1739,7 +1739,7 @@
             "form": 5.2,
             "xgi_90": 0.56,
             "ict": 89.9,
-            "selected_by": 32.1,
+            "selected_by": 32.0,
             "pos": "FWD",
             "is_captain": false,
             "is_vc": false,
@@ -1756,7 +1756,7 @@
             "form": 3.6,
             "xgi_90": 0.48,
             "ict": 79.8,
-            "selected_by": 34.0,
+            "selected_by": 33.7,
             "pos": "FWD",
             "is_captain": false,
             "is_vc": false,
@@ -1771,9 +1771,9 @@
           "name": "Leno",
           "team": "FUL",
           "cost": 4.5,
-          "pts": 44,
-          "gw_pts": 0,
-          "form": 1.6,
+          "pts": 46,
+          "gw_pts": 2,
+          "form": 2.0,
           "xgi_90": 0.0,
           "ict": 29.3,
           "selected_by": 4.0,
@@ -1781,7 +1781,7 @@
           "is_captain": false,
           "is_vc": false,
           "multiplier": 0,
-          "eff_gw_pts": 0
+          "eff_gw_pts": 2
         },
         {
           "id": 279,
@@ -1805,17 +1805,17 @@
           "name": "Castagne",
           "team": "FUL",
           "cost": 4.5,
-          "pts": 45,
-          "gw_pts": 0,
-          "form": 1.6,
-          "xgi_90": 0.21,
+          "pts": 46,
+          "gw_pts": 1,
+          "form": 1.8,
+          "xgi_90": 0.19,
           "ict": 36.3,
           "selected_by": 1.0,
           "pos": "DEF",
           "is_captain": false,
           "is_vc": false,
           "multiplier": 0,
-          "eff_gw_pts": 0
+          "eff_gw_pts": 1
         },
         {
           "id": 565,
@@ -1838,7 +1838,7 @@
     },
     "FC K": {
       "manager": "iKen Dang",
-      "gw_pts": 23,
+      "gw_pts": 35,
       "active_chip": null,
       "starting": {
         "GKP": [
@@ -1847,9 +1847,9 @@
             "name": "Raya",
             "team": "ARS",
             "cost": 6.2,
-            "pts": 65,
-            "gw_pts": 0,
-            "form": 2.2,
+            "pts": 68,
+            "gw_pts": 3,
+            "form": 2.8,
             "xgi_90": 0.0,
             "ict": 25.7,
             "selected_by": 42.8,
@@ -1857,7 +1857,7 @@
             "is_captain": false,
             "is_vc": false,
             "multiplier": 1,
-            "eff_gw_pts": 0
+            "eff_gw_pts": 3
           }
         ],
         "DEF": [
@@ -1866,9 +1866,9 @@
             "name": "Van de Ven",
             "team": "TOT",
             "cost": 5.0,
-            "pts": 38,
-            "gw_pts": 0,
-            "form": 1.6,
+            "pts": 40,
+            "gw_pts": 2,
+            "form": 2.0,
             "xgi_90": 0.09,
             "ict": 30.4,
             "selected_by": 3.7,
@@ -1876,41 +1876,41 @@
             "is_captain": false,
             "is_vc": false,
             "multiplier": 1,
-            "eff_gw_pts": 0
+            "eff_gw_pts": 2
           },
           {
             "id": 31,
             "name": "Konsa",
             "team": "ARS",
             "cost": 4.8,
-            "pts": 59,
-            "gw_pts": 0,
-            "form": 2.0,
-            "xgi_90": 0.07,
+            "pts": 62,
+            "gw_pts": 3,
+            "form": 2.6,
+            "xgi_90": 0.06,
             "ict": 32.1,
-            "selected_by": 22.0,
+            "selected_by": 21.9,
             "pos": "DEF",
             "is_captain": false,
             "is_vc": false,
             "multiplier": 1,
-            "eff_gw_pts": 0
+            "eff_gw_pts": 3
           },
           {
             "id": 8,
             "name": "Calafiori",
             "team": "ARS",
             "cost": 5.7,
-            "pts": 58,
-            "gw_pts": 0,
-            "form": 1.4,
-            "xgi_90": 0.23,
+            "pts": 60,
+            "gw_pts": 2,
+            "form": 1.8,
+            "xgi_90": 0.22,
             "ict": 45.0,
-            "selected_by": 42.3,
+            "selected_by": 42.1,
             "pos": "DEF",
             "is_captain": false,
             "is_vc": false,
             "multiplier": 1,
-            "eff_gw_pts": 0
+            "eff_gw_pts": 2
           }
         ],
         "MID": [
@@ -1924,7 +1924,7 @@
             "form": 6.2,
             "xgi_90": 0.61,
             "ict": 99.8,
-            "selected_by": 13.7,
+            "selected_by": 13.8,
             "pos": "MID",
             "is_captain": false,
             "is_vc": false,
@@ -1941,7 +1941,7 @@
             "form": 9.2,
             "xgi_90": 0.44,
             "ict": 124.6,
-            "selected_by": 32.6,
+            "selected_by": 32.9,
             "pos": "MID",
             "is_captain": false,
             "is_vc": false,
@@ -1953,17 +1953,17 @@
             "name": "Barnes",
             "team": "NEW",
             "cost": 6.4,
-            "pts": 75,
-            "gw_pts": 0,
-            "form": 6.6,
+            "pts": 77,
+            "gw_pts": 2,
+            "form": 7.0,
             "xgi_90": 0.45,
             "ict": 90.8,
-            "selected_by": 20.5,
+            "selected_by": 20.9,
             "pos": "MID",
             "is_captain": false,
             "is_vc": false,
             "multiplier": 1,
-            "eff_gw_pts": 0
+            "eff_gw_pts": 2
           },
           {
             "id": 45,
@@ -1994,7 +1994,7 @@
             "form": 3.8,
             "xgi_90": 0.68,
             "ict": 87.8,
-            "selected_by": 29.2,
+            "selected_by": 29.1,
             "pos": "FWD",
             "is_captain": false,
             "is_vc": true,
@@ -2028,7 +2028,7 @@
             "form": 5.2,
             "xgi_90": 0.56,
             "ict": 89.9,
-            "selected_by": 32.1,
+            "selected_by": 32.0,
             "pos": "FWD",
             "is_captain": false,
             "is_vc": false,
@@ -2077,17 +2077,17 @@
           "name": "Robertson",
           "team": "TOT",
           "cost": 4.3,
-          "pts": 51,
-          "gw_pts": 0,
-          "form": 3.0,
+          "pts": 56,
+          "gw_pts": 5,
+          "form": 4.0,
           "xgi_90": 0.26,
           "ict": 55.5,
-          "selected_by": 2.9,
+          "selected_by": 3.0,
           "pos": "DEF",
           "is_captain": false,
           "is_vc": false,
           "multiplier": 0,
-          "eff_gw_pts": 0
+          "eff_gw_pts": 5
         },
         {
           "id": 116,
@@ -2099,7 +2099,7 @@
           "form": 1.2,
           "xgi_90": 0.03,
           "ict": 30.9,
-          "selected_by": 1.2,
+          "selected_by": 1.1,
           "pos": "DEF",
           "is_captain": false,
           "is_vc": false,
@@ -2123,7 +2123,7 @@
     "bench_king": {
       "team": "SNAL",
       "manager": "paper man",
-      "val": "177đ"
+      "val": "178đ"
     },
     "hit_king": {
       "team": "Cận VIP",
@@ -2142,9 +2142,9 @@
       "rank": 1,
       "team": "HELL_BOY Ψ (☆ ｗ ☆) Ψ",
       "manager": "Toc Maz",
-      "gw_pts": 28,
-      "total": 762,
-      "turn2_pts": 148,
+      "gw_pts": 35,
+      "total": 769,
+      "turn2_pts": 155,
       "chips": [
         "FREEHIT(GW4)",
         "WILDCARD(GW5)"
@@ -2159,7 +2159,7 @@
       "best_gw_num": 2,
       "worst_gw": 34,
       "worst_gw_num": 8,
-      "bench_wasted": 106,
+      "bench_wasted": 111,
       "total_hits": 8,
       "team_value": 103.0,
       "gap_leader": 0,
@@ -2170,9 +2170,9 @@
       "rank": 2,
       "team": "hoheheho",
       "manager": "Tung Lam",
-      "gw_pts": 38,
-      "total": 750,
-      "turn2_pts": 200,
+      "gw_pts": 57,
+      "total": 769,
+      "turn2_pts": 219,
       "chips": [
         "3XC(GW2)"
       ],
@@ -2186,10 +2186,10 @@
       "best_gw_num": 2,
       "worst_gw": 33,
       "worst_gw_num": 9,
-      "bench_wasted": 61,
+      "bench_wasted": 66,
       "total_hits": 4,
       "team_value": 100.2,
-      "gap_leader": -12,
+      "gap_leader": 0,
       "is_last": false
     },
     {
@@ -2197,9 +2197,9 @@
       "rank": 3,
       "team": "Cận VIP",
       "manager": "Trung TíT",
-      "gw_pts": 24,
-      "total": 749,
-      "turn2_pts": 171,
+      "gw_pts": 33,
+      "total": 758,
+      "turn2_pts": 180,
       "chips": [
         "WILDCARD(GW6)"
       ],
@@ -2213,10 +2213,10 @@
       "best_gw_num": 2,
       "worst_gw": 42,
       "worst_gw_num": 5,
-      "bench_wasted": 140,
+      "bench_wasted": 145,
       "total_hits": 12,
       "team_value": 103.1,
-      "gap_leader": -13,
+      "gap_leader": -11,
       "is_last": false
     },
     {
@@ -2224,9 +2224,9 @@
       "rank": 4,
       "team": "Phấn Đào",
       "manager": "Huy Anh",
-      "gw_pts": 24,
-      "total": 726,
-      "turn2_pts": 141,
+      "gw_pts": 49,
+      "total": 751,
+      "turn2_pts": 166,
       "chips": [],
       "chips_map": {
         "wc": false,
@@ -2238,10 +2238,10 @@
       "best_gw_num": 4,
       "worst_gw": 34,
       "worst_gw_num": 8,
-      "bench_wasted": 123,
+      "bench_wasted": 124,
       "total_hits": 8,
       "team_value": 101.0,
-      "gap_leader": -36,
+      "gap_leader": -18,
       "is_last": false
     },
     {
@@ -2249,9 +2249,9 @@
       "rank": 5,
       "team": "Hoàng Ti's Team",
       "manager": "Phạm Hoàng",
-      "gw_pts": 35,
-      "total": 721,
-      "turn2_pts": 170,
+      "gw_pts": 42,
+      "total": 728,
+      "turn2_pts": 177,
       "chips": [
         "3XC(GW1)"
       ],
@@ -2265,7 +2265,7 @@
       "best_gw_num": 2,
       "worst_gw": 28,
       "worst_gw_num": 3,
-      "bench_wasted": 162,
+      "bench_wasted": 164,
       "total_hits": 12,
       "team_value": 101.2,
       "gap_leader": -41,
@@ -2276,9 +2276,9 @@
       "rank": 6,
       "team": "Dương's Team",
       "manager": "Dương Đắc",
-      "gw_pts": 44,
-      "total": 580,
-      "turn2_pts": 143,
+      "gw_pts": 56,
+      "total": 592,
+      "turn2_pts": 155,
       "chips": [
         "FREEHIT(GW6)"
       ],
@@ -2292,17 +2292,17 @@
       "best_gw_num": 6,
       "worst_gw": 23,
       "worst_gw_num": 4,
-      "bench_wasted": 98,
+      "bench_wasted": 99,
       "total_hits": 32,
       "team_value": 98.6,
-      "gap_leader": -182,
+      "gap_leader": -177,
       "is_last": true
     }
   ],
   "league_ioc_squads": {
     "HELL_BOY Ψ (☆ ｗ ☆) Ψ": {
       "manager": "Toc Maz",
-      "gw_pts": 28,
+      "gw_pts": 35,
       "active_chip": null,
       "starting": {
         "GKP": [
@@ -2311,9 +2311,9 @@
             "name": "Raya",
             "team": "ARS",
             "cost": 6.2,
-            "pts": 65,
-            "gw_pts": 0,
-            "form": 2.2,
+            "pts": 68,
+            "gw_pts": 3,
+            "form": 2.8,
             "xgi_90": 0.0,
             "ict": 25.7,
             "selected_by": 42.8,
@@ -2321,7 +2321,7 @@
             "is_captain": false,
             "is_vc": false,
             "multiplier": 1,
-            "eff_gw_pts": 0
+            "eff_gw_pts": 3
           }
         ],
         "DEF": [
@@ -2330,17 +2330,17 @@
             "name": "Van Hecke",
             "team": "TOT",
             "cost": 5.3,
-            "pts": 70,
-            "gw_pts": 0,
-            "form": 3.4,
-            "xgi_90": 0.22,
+            "pts": 72,
+            "gw_pts": 2,
+            "form": 3.8,
+            "xgi_90": 0.2,
             "ict": 78.0,
             "selected_by": 24.1,
             "pos": "DEF",
             "is_captain": false,
             "is_vc": false,
             "multiplier": 1,
-            "eff_gw_pts": 0
+            "eff_gw_pts": 2
           },
           {
             "id": 115,
@@ -2364,17 +2364,17 @@
             "name": "Hall",
             "team": "NEW",
             "cost": 5.2,
-            "pts": 60,
-            "gw_pts": 0,
-            "form": 3.6,
-            "xgi_90": 0.14,
+            "pts": 62,
+            "gw_pts": 2,
+            "form": 4.0,
+            "xgi_90": 0.15,
             "ict": 63.6,
             "selected_by": 17.1,
             "pos": "DEF",
             "is_captain": false,
             "is_vc": false,
             "multiplier": 1,
-            "eff_gw_pts": 0
+            "eff_gw_pts": 2
           }
         ],
         "MID": [
@@ -2405,7 +2405,7 @@
             "form": 5.2,
             "xgi_90": 0.26,
             "ict": 49.0,
-            "selected_by": 2.7,
+            "selected_by": 2.6,
             "pos": "MID",
             "is_captain": false,
             "is_vc": true,
@@ -2422,7 +2422,7 @@
             "form": 4.8,
             "xgi_90": 0.61,
             "ict": 104.6,
-            "selected_by": 38.4,
+            "selected_by": 38.2,
             "pos": "MID",
             "is_captain": false,
             "is_vc": false,
@@ -2439,7 +2439,7 @@
             "form": 4.4,
             "xgi_90": 0.53,
             "ict": 116.7,
-            "selected_by": 48.3,
+            "selected_by": 48.2,
             "pos": "MID",
             "is_captain": false,
             "is_vc": false,
@@ -2475,7 +2475,7 @@
             "form": 3.6,
             "xgi_90": 0.48,
             "ict": 79.8,
-            "selected_by": 34.0,
+            "selected_by": 33.7,
             "pos": "FWD",
             "is_captain": false,
             "is_vc": false,
@@ -2492,7 +2492,7 @@
             "form": 5.2,
             "xgi_90": 0.56,
             "ict": 89.9,
-            "selected_by": 32.1,
+            "selected_by": 32.0,
             "pos": "FWD",
             "is_captain": false,
             "is_vc": false,
@@ -2512,7 +2512,7 @@
           "form": 6.2,
           "xgi_90": 0.0,
           "ict": 43.4,
-          "selected_by": 14.1,
+          "selected_by": 14.2,
           "pos": "GKP",
           "is_captain": false,
           "is_vc": false,
@@ -2529,7 +2529,7 @@
           "form": 2.8,
           "xgi_90": 0.43,
           "ict": 100.3,
-          "selected_by": 44.3,
+          "selected_by": 44.0,
           "pos": "MID",
           "is_captain": false,
           "is_vc": false,
@@ -2541,312 +2541,40 @@
           "name": "Calafiori",
           "team": "ARS",
           "cost": 5.7,
-          "pts": 58,
-          "gw_pts": 0,
-          "form": 1.4,
-          "xgi_90": 0.23,
+          "pts": 60,
+          "gw_pts": 2,
+          "form": 1.8,
+          "xgi_90": 0.22,
           "ict": 45.0,
-          "selected_by": 42.3,
+          "selected_by": 42.1,
           "pos": "DEF",
           "is_captain": false,
           "is_vc": false,
           "multiplier": 0,
-          "eff_gw_pts": 0
+          "eff_gw_pts": 2
         },
         {
           "id": 31,
           "name": "Konsa",
           "team": "ARS",
           "cost": 4.8,
-          "pts": 59,
-          "gw_pts": 0,
-          "form": 2.0,
-          "xgi_90": 0.07,
+          "pts": 62,
+          "gw_pts": 3,
+          "form": 2.6,
+          "xgi_90": 0.06,
           "ict": 32.1,
-          "selected_by": 22.0,
+          "selected_by": 21.9,
           "pos": "DEF",
           "is_captain": false,
           "is_vc": false,
           "multiplier": 0,
-          "eff_gw_pts": 0
-        }
-      ]
-    },
-    "hoheheho": {
-      "manager": "Tung Lam",
-      "gw_pts": 38,
-      "active_chip": null,
-      "starting": {
-        "GKP": [
-          {
-            "id": 171,
-            "name": "Dovin",
-            "team": "COV",
-            "cost": 4.0,
-            "pts": 0,
-            "gw_pts": 0,
-            "form": 0.0,
-            "xgi_90": 0.0,
-            "ict": 0.0,
-            "selected_by": 0.7,
-            "pos": "GKP",
-            "is_captain": false,
-            "is_vc": true,
-            "multiplier": 1,
-            "eff_gw_pts": 0
-          }
-        ],
-        "DEF": [
-          {
-            "id": 34,
-            "name": "Pau",
-            "team": "AVL",
-            "cost": 4.4,
-            "pts": 23,
-            "gw_pts": 1,
-            "form": 3.0,
-            "xgi_90": 0.19,
-            "ict": 23.0,
-            "selected_by": 0.4,
-            "pos": "DEF",
-            "is_captain": false,
-            "is_vc": false,
-            "multiplier": 1,
-            "eff_gw_pts": 1
-          },
-          {
-            "id": 391,
-            "name": "Gvardiol",
-            "team": "MCI",
-            "cost": 5.5,
-            "pts": 58,
-            "gw_pts": 1,
-            "form": 2.8,
-            "xgi_90": 0.2,
-            "ict": 53.6,
-            "selected_by": 17.9,
-            "pos": "DEF",
-            "is_captain": false,
-            "is_vc": false,
-            "multiplier": 1,
-            "eff_gw_pts": 1
-          },
-          {
-            "id": 356,
-            "name": "Virgil",
-            "team": "LIV",
-            "cost": 6.5,
-            "pts": 56,
-            "gw_pts": 1,
-            "form": 3.4,
-            "xgi_90": 0.09,
-            "ict": 53.3,
-            "selected_by": 15.9,
-            "pos": "DEF",
-            "is_captain": false,
-            "is_vc": false,
-            "multiplier": 1,
-            "eff_gw_pts": 1
-          },
-          {
-            "id": 33,
-            "name": "Mings",
-            "team": "AVL",
-            "cost": 4.5,
-            "pts": 18,
-            "gw_pts": 0,
-            "form": 0.0,
-            "xgi_90": 0.05,
-            "ict": 12.9,
-            "selected_by": 0.3,
-            "pos": "DEF",
-            "is_captain": false,
-            "is_vc": false,
-            "multiplier": 1,
-            "eff_gw_pts": 0
-          }
-        ],
-        "MID": [
-          {
-            "id": 426,
-            "name": "B.Fernandes",
-            "team": "MUN",
-            "cost": 11.6,
-            "pts": 68,
-            "gw_pts": 16,
-            "form": 6.6,
-            "xgi_90": 0.64,
-            "ict": 106.7,
-            "selected_by": 19.9,
-            "pos": "MID",
-            "is_captain": false,
-            "is_vc": false,
-            "multiplier": 1,
-            "eff_gw_pts": 16
-          },
-          {
-            "id": 68,
-            "name": "Tavernier",
-            "team": "BOU",
-            "cost": 7.0,
-            "pts": 79,
-            "gw_pts": 2,
-            "form": 4.8,
-            "xgi_90": 0.61,
-            "ict": 104.6,
-            "selected_by": 38.4,
-            "pos": "MID",
-            "is_captain": false,
-            "is_vc": false,
-            "multiplier": 1,
-            "eff_gw_pts": 2
-          },
-          {
-            "id": 210,
-            "name": "Wharton",
-            "team": "CRY",
-            "cost": 5.3,
-            "pts": 43,
-            "gw_pts": 2,
-            "form": 3.2,
-            "xgi_90": 0.15,
-            "ict": 52.4,
-            "selected_by": 0.6,
-            "pos": "MID",
-            "is_captain": false,
-            "is_vc": false,
-            "multiplier": 1,
-            "eff_gw_pts": 2
-          },
-          {
-            "id": 544,
-            "name": "Xhaka",
-            "team": "SUN",
-            "cost": 5.2,
-            "pts": 33,
-            "gw_pts": 0,
-            "form": 0.2,
-            "xgi_90": 0.22,
-            "ict": 48.9,
-            "selected_by": 1.7,
-            "pos": "MID",
-            "is_captain": false,
-            "is_vc": false,
-            "multiplier": 1,
-            "eff_gw_pts": 0
-          }
-        ],
-        "FWD": [
-          {
-            "id": 379,
-            "name": "Isak",
-            "team": "LIV",
-            "cost": 9.5,
-            "pts": 72,
-            "gw_pts": 2,
-            "form": 3.8,
-            "xgi_90": 0.68,
-            "ict": 87.8,
-            "selected_by": 29.2,
-            "pos": "FWD",
-            "is_captain": false,
-            "is_vc": false,
-            "multiplier": 1,
-            "eff_gw_pts": 2
-          },
-          {
-            "id": 411,
-            "name": "Haaland",
-            "team": "MCI",
-            "cost": 15.7,
-            "pts": 95,
-            "gw_pts": 6,
-            "form": 5.4,
-            "xgi_90": 0.78,
-            "ict": 112.4,
-            "selected_by": 76.9,
-            "pos": "FWD",
-            "is_captain": true,
-            "is_vc": false,
-            "multiplier": 2,
-            "eff_gw_pts": 12
-          }
-        ]
-      },
-      "bench": [
-        {
-          "id": 496,
-          "name": "Kinsky",
-          "team": "TOT",
-          "cost": 4.5,
-          "pts": 56,
-          "gw_pts": 0,
-          "form": 3.6,
-          "xgi_90": 0.0,
-          "ict": 28.2,
-          "selected_by": 17.4,
-          "pos": "GKP",
-          "is_captain": false,
-          "is_vc": false,
-          "multiplier": 0,
-          "eff_gw_pts": 0
-        },
-        {
-          "id": 222,
-          "name": "Strand Larsen",
-          "team": "CRY",
-          "cost": 5.9,
-          "pts": 40,
-          "gw_pts": 1,
-          "form": 3.8,
-          "xgi_90": 0.4,
-          "ict": 42.3,
-          "selected_by": 0.5,
-          "pos": "FWD",
-          "is_captain": false,
-          "is_vc": false,
-          "multiplier": 0,
-          "eff_gw_pts": 1
-        },
-        {
-          "id": 159,
-          "name": "Caicedo",
-          "team": "CHE",
-          "cost": 5.3,
-          "pts": 38,
-          "gw_pts": 16,
-          "form": 5.4,
-          "xgi_90": 0.1,
-          "ict": 20.1,
-          "selected_by": 1.1,
-          "pos": "MID",
-          "is_captain": false,
-          "is_vc": false,
-          "multiplier": 0,
-          "eff_gw_pts": 16
-        },
-        {
-          "id": 499,
-          "name": "Pedro Porro",
-          "team": "TOT",
-          "cost": 5.3,
-          "pts": 28,
-          "gw_pts": 0,
-          "form": 3.4,
-          "xgi_90": 0.24,
-          "ict": 27.2,
-          "selected_by": 5.3,
-          "pos": "DEF",
-          "is_captain": false,
-          "is_vc": false,
-          "multiplier": 0,
-          "eff_gw_pts": 0
+          "eff_gw_pts": 3
         }
       ]
     },
     "Cận VIP": {
       "manager": "Trung TíT",
-      "gw_pts": 24,
+      "gw_pts": 33,
       "active_chip": null,
       "starting": {
         "GKP": [
@@ -2855,9 +2583,9 @@
             "name": "Kinsky",
             "team": "TOT",
             "cost": 4.5,
-            "pts": 56,
-            "gw_pts": 0,
-            "form": 3.6,
+            "pts": 59,
+            "gw_pts": 3,
+            "form": 4.2,
             "xgi_90": 0.0,
             "ict": 28.2,
             "selected_by": 17.4,
@@ -2865,7 +2593,7 @@
             "is_captain": false,
             "is_vc": false,
             "multiplier": 1,
-            "eff_gw_pts": 0
+            "eff_gw_pts": 3
           }
         ],
         "DEF": [
@@ -2891,17 +2619,17 @@
             "name": "Hall",
             "team": "NEW",
             "cost": 5.2,
-            "pts": 60,
-            "gw_pts": 0,
-            "form": 3.6,
-            "xgi_90": 0.14,
+            "pts": 62,
+            "gw_pts": 2,
+            "form": 4.0,
+            "xgi_90": 0.15,
             "ict": 63.6,
             "selected_by": 17.1,
             "pos": "DEF",
             "is_captain": false,
             "is_vc": false,
             "multiplier": 1,
-            "eff_gw_pts": 0
+            "eff_gw_pts": 2
           },
           {
             "id": 115,
@@ -2932,7 +2660,7 @@
             "form": 4.8,
             "xgi_90": 0.61,
             "ict": 104.6,
-            "selected_by": 38.4,
+            "selected_by": 38.2,
             "pos": "MID",
             "is_captain": false,
             "is_vc": false,
@@ -2944,17 +2672,17 @@
             "name": "Barnes",
             "team": "NEW",
             "cost": 6.4,
-            "pts": 75,
-            "gw_pts": 0,
-            "form": 6.6,
+            "pts": 77,
+            "gw_pts": 2,
+            "form": 7.0,
             "xgi_90": 0.45,
             "ict": 90.8,
-            "selected_by": 20.5,
+            "selected_by": 20.9,
             "pos": "MID",
             "is_captain": true,
             "is_vc": false,
             "multiplier": 2,
-            "eff_gw_pts": 0
+            "eff_gw_pts": 4
           },
           {
             "id": 366,
@@ -2966,7 +2694,7 @@
             "form": 9.2,
             "xgi_90": 0.44,
             "ict": 124.6,
-            "selected_by": 32.6,
+            "selected_by": 32.9,
             "pos": "MID",
             "is_captain": false,
             "is_vc": true,
@@ -2983,7 +2711,7 @@
             "form": 4.4,
             "xgi_90": 0.53,
             "ict": 116.7,
-            "selected_by": 48.3,
+            "selected_by": 48.2,
             "pos": "MID",
             "is_captain": false,
             "is_vc": false,
@@ -3002,7 +2730,7 @@
             "form": 3.6,
             "xgi_90": 0.48,
             "ict": 79.8,
-            "selected_by": 34.0,
+            "selected_by": 33.7,
             "pos": "FWD",
             "is_captain": false,
             "is_vc": false,
@@ -3019,7 +2747,7 @@
             "form": 5.2,
             "xgi_90": 0.56,
             "ict": 89.9,
-            "selected_by": 32.1,
+            "selected_by": 32.0,
             "pos": "FWD",
             "is_captain": false,
             "is_vc": false,
@@ -3051,9 +2779,9 @@
           "name": "Leno",
           "team": "FUL",
           "cost": 4.5,
-          "pts": 44,
-          "gw_pts": 0,
-          "form": 1.6,
+          "pts": 46,
+          "gw_pts": 2,
+          "form": 2.0,
           "xgi_90": 0.0,
           "ict": 29.3,
           "selected_by": 4.0,
@@ -3061,41 +2789,41 @@
           "is_captain": false,
           "is_vc": false,
           "multiplier": 0,
-          "eff_gw_pts": 0
+          "eff_gw_pts": 2
         },
         {
           "id": 8,
           "name": "Calafiori",
           "team": "ARS",
           "cost": 5.7,
-          "pts": 58,
-          "gw_pts": 0,
-          "form": 1.4,
-          "xgi_90": 0.23,
+          "pts": 60,
+          "gw_pts": 2,
+          "form": 1.8,
+          "xgi_90": 0.22,
           "ict": 45.0,
-          "selected_by": 42.3,
+          "selected_by": 42.1,
           "pos": "DEF",
           "is_captain": false,
           "is_vc": false,
           "multiplier": 0,
-          "eff_gw_pts": 0
+          "eff_gw_pts": 2
         },
         {
           "id": 650,
           "name": "Affengruber",
           "team": "FUL",
           "cost": 4.4,
-          "pts": 38,
-          "gw_pts": 0,
-          "form": 1.6,
-          "xgi_90": 0.07,
+          "pts": 39,
+          "gw_pts": 1,
+          "form": 1.8,
+          "xgi_90": 0.08,
           "ict": 29.7,
           "selected_by": 0.4,
           "pos": "DEF",
           "is_captain": false,
           "is_vc": false,
           "multiplier": 0,
-          "eff_gw_pts": 0
+          "eff_gw_pts": 1
         },
         {
           "id": 40,
@@ -3107,7 +2835,7 @@
           "form": 2.8,
           "xgi_90": 0.43,
           "ict": 100.3,
-          "selected_by": 44.3,
+          "selected_by": 44.0,
           "pos": "MID",
           "is_captain": false,
           "is_vc": false,
@@ -3118,7 +2846,7 @@
     },
     "Phấn Đào": {
       "manager": "Huy Anh",
-      "gw_pts": 24,
+      "gw_pts": 49,
       "active_chip": null,
       "starting": {
         "GKP": [
@@ -3127,9 +2855,9 @@
             "name": "Raya",
             "team": "ARS",
             "cost": 6.2,
-            "pts": 65,
-            "gw_pts": 0,
-            "form": 2.2,
+            "pts": 68,
+            "gw_pts": 3,
+            "form": 2.8,
             "xgi_90": 0.0,
             "ict": 25.7,
             "selected_by": 42.8,
@@ -3137,7 +2865,7 @@
             "is_captain": false,
             "is_vc": false,
             "multiplier": 1,
-            "eff_gw_pts": 0
+            "eff_gw_pts": 3
           }
         ],
         "DEF": [
@@ -3146,17 +2874,17 @@
             "name": "Konsa",
             "team": "ARS",
             "cost": 4.8,
-            "pts": 59,
-            "gw_pts": 0,
-            "form": 2.0,
-            "xgi_90": 0.07,
+            "pts": 62,
+            "gw_pts": 3,
+            "form": 2.6,
+            "xgi_90": 0.06,
             "ict": 32.1,
-            "selected_by": 22.0,
+            "selected_by": 21.9,
             "pos": "DEF",
             "is_captain": false,
             "is_vc": false,
             "multiplier": 1,
-            "eff_gw_pts": 0
+            "eff_gw_pts": 3
           },
           {
             "id": 60,
@@ -3180,17 +2908,17 @@
             "name": "Hall",
             "team": "NEW",
             "cost": 5.2,
-            "pts": 60,
-            "gw_pts": 0,
-            "form": 3.6,
-            "xgi_90": 0.14,
+            "pts": 62,
+            "gw_pts": 2,
+            "form": 4.0,
+            "xgi_90": 0.15,
             "ict": 63.6,
             "selected_by": 17.1,
             "pos": "DEF",
             "is_captain": false,
             "is_vc": false,
             "multiplier": 1,
-            "eff_gw_pts": 0
+            "eff_gw_pts": 2
           },
           {
             "id": 115,
@@ -3216,17 +2944,17 @@
             "name": "Rice",
             "team": "ARS",
             "cost": 7.4,
-            "pts": 54,
-            "gw_pts": 0,
-            "form": 1.4,
-            "xgi_90": 0.3,
+            "pts": 61,
+            "gw_pts": 7,
+            "form": 2.8,
+            "xgi_90": 0.29,
             "ict": 62.4,
             "selected_by": 11.7,
             "pos": "MID",
             "is_captain": false,
             "is_vc": true,
             "multiplier": 1,
-            "eff_gw_pts": 0
+            "eff_gw_pts": 7
           },
           {
             "id": 40,
@@ -3238,7 +2966,7 @@
             "form": 2.8,
             "xgi_90": 0.43,
             "ict": 100.3,
-            "selected_by": 44.3,
+            "selected_by": 44.0,
             "pos": "MID",
             "is_captain": false,
             "is_vc": false,
@@ -3250,17 +2978,17 @@
             "name": "Barnes",
             "team": "NEW",
             "cost": 6.4,
-            "pts": 75,
-            "gw_pts": 0,
-            "form": 6.6,
+            "pts": 77,
+            "gw_pts": 2,
+            "form": 7.0,
             "xgi_90": 0.45,
             "ict": 90.8,
-            "selected_by": 20.5,
+            "selected_by": 20.9,
             "pos": "MID",
             "is_captain": false,
             "is_vc": false,
             "multiplier": 1,
-            "eff_gw_pts": 0
+            "eff_gw_pts": 2
           }
         ],
         "FWD": [
@@ -3269,17 +2997,17 @@
             "name": "Barry",
             "team": "EVE",
             "cost": 5.7,
-            "pts": 64,
-            "gw_pts": 0,
-            "form": 5.0,
+            "pts": 72,
+            "gw_pts": 8,
+            "form": 4.2,
             "xgi_90": 0.74,
             "ict": 98.6,
-            "selected_by": 10.8,
+            "selected_by": 10.9,
             "pos": "FWD",
             "is_captain": false,
             "is_vc": false,
             "multiplier": 1,
-            "eff_gw_pts": 0
+            "eff_gw_pts": 8
           },
           {
             "id": 79,
@@ -3291,7 +3019,7 @@
             "form": 5.2,
             "xgi_90": 0.56,
             "ict": 89.9,
-            "selected_by": 32.1,
+            "selected_by": 32.0,
             "pos": "FWD",
             "is_captain": false,
             "is_vc": false,
@@ -3357,17 +3085,17 @@
           "name": "Iwobi",
           "team": "FUL",
           "cost": 5.4,
-          "pts": 45,
-          "gw_pts": 0,
-          "form": 1.4,
-          "xgi_90": 0.4,
+          "pts": 46,
+          "gw_pts": 1,
+          "form": 1.6,
+          "xgi_90": 0.41,
           "ict": 77.0,
           "selected_by": 1.1,
           "pos": "MID",
           "is_captain": false,
           "is_vc": false,
           "multiplier": 0,
-          "eff_gw_pts": 0
+          "eff_gw_pts": 1
         },
         {
           "id": 399,
@@ -3379,7 +3107,7 @@
           "form": 2.2,
           "xgi_90": 0.59,
           "ict": 82.8,
-          "selected_by": 22.0,
+          "selected_by": 21.8,
           "pos": "MID",
           "is_captain": false,
           "is_vc": false,
@@ -3388,9 +3116,281 @@
         }
       ]
     },
+    "hoheheho": {
+      "manager": "Tung Lam",
+      "gw_pts": 57,
+      "active_chip": null,
+      "starting": {
+        "GKP": [
+          {
+            "id": 171,
+            "name": "Dovin",
+            "team": "COV",
+            "cost": 4.0,
+            "pts": 0,
+            "gw_pts": 0,
+            "form": 0.0,
+            "xgi_90": 0.0,
+            "ict": 0.0,
+            "selected_by": 0.7,
+            "pos": "GKP",
+            "is_captain": false,
+            "is_vc": true,
+            "multiplier": 1,
+            "eff_gw_pts": 0
+          }
+        ],
+        "DEF": [
+          {
+            "id": 34,
+            "name": "Pau",
+            "team": "AVL",
+            "cost": 4.4,
+            "pts": 23,
+            "gw_pts": 1,
+            "form": 3.0,
+            "xgi_90": 0.19,
+            "ict": 23.0,
+            "selected_by": 0.4,
+            "pos": "DEF",
+            "is_captain": false,
+            "is_vc": false,
+            "multiplier": 1,
+            "eff_gw_pts": 1
+          },
+          {
+            "id": 391,
+            "name": "Gvardiol",
+            "team": "MCI",
+            "cost": 5.5,
+            "pts": 58,
+            "gw_pts": 1,
+            "form": 2.8,
+            "xgi_90": 0.2,
+            "ict": 53.6,
+            "selected_by": 17.8,
+            "pos": "DEF",
+            "is_captain": false,
+            "is_vc": false,
+            "multiplier": 1,
+            "eff_gw_pts": 1
+          },
+          {
+            "id": 356,
+            "name": "Virgil",
+            "team": "LIV",
+            "cost": 6.5,
+            "pts": 56,
+            "gw_pts": 1,
+            "form": 3.4,
+            "xgi_90": 0.09,
+            "ict": 53.3,
+            "selected_by": 15.9,
+            "pos": "DEF",
+            "is_captain": false,
+            "is_vc": false,
+            "multiplier": 1,
+            "eff_gw_pts": 1
+          },
+          {
+            "id": 33,
+            "name": "Mings",
+            "team": "AVL",
+            "cost": 4.5,
+            "pts": 18,
+            "gw_pts": 0,
+            "form": 0.0,
+            "xgi_90": 0.05,
+            "ict": 12.9,
+            "selected_by": 0.3,
+            "pos": "DEF",
+            "is_captain": false,
+            "is_vc": false,
+            "multiplier": 1,
+            "eff_gw_pts": 0
+          }
+        ],
+        "MID": [
+          {
+            "id": 426,
+            "name": "B.Fernandes",
+            "team": "MUN",
+            "cost": 11.6,
+            "pts": 68,
+            "gw_pts": 16,
+            "form": 6.6,
+            "xgi_90": 0.64,
+            "ict": 106.7,
+            "selected_by": 20.2,
+            "pos": "MID",
+            "is_captain": false,
+            "is_vc": false,
+            "multiplier": 1,
+            "eff_gw_pts": 16
+          },
+          {
+            "id": 68,
+            "name": "Tavernier",
+            "team": "BOU",
+            "cost": 7.0,
+            "pts": 79,
+            "gw_pts": 2,
+            "form": 4.8,
+            "xgi_90": 0.61,
+            "ict": 104.6,
+            "selected_by": 38.2,
+            "pos": "MID",
+            "is_captain": false,
+            "is_vc": false,
+            "multiplier": 1,
+            "eff_gw_pts": 2
+          },
+          {
+            "id": 210,
+            "name": "Wharton",
+            "team": "CRY",
+            "cost": 5.3,
+            "pts": 43,
+            "gw_pts": 2,
+            "form": 3.2,
+            "xgi_90": 0.15,
+            "ict": 52.4,
+            "selected_by": 0.6,
+            "pos": "MID",
+            "is_captain": false,
+            "is_vc": false,
+            "multiplier": 1,
+            "eff_gw_pts": 2
+          },
+          {
+            "id": 544,
+            "name": "Xhaka",
+            "team": "SUN",
+            "cost": 5.2,
+            "pts": 33,
+            "gw_pts": 0,
+            "form": 0.2,
+            "xgi_90": 0.22,
+            "ict": 48.9,
+            "selected_by": 1.7,
+            "pos": "MID",
+            "is_captain": false,
+            "is_vc": false,
+            "multiplier": 1,
+            "eff_gw_pts": 0
+          }
+        ],
+        "FWD": [
+          {
+            "id": 379,
+            "name": "Isak",
+            "team": "LIV",
+            "cost": 9.5,
+            "pts": 72,
+            "gw_pts": 2,
+            "form": 3.8,
+            "xgi_90": 0.68,
+            "ict": 87.8,
+            "selected_by": 29.1,
+            "pos": "FWD",
+            "is_captain": false,
+            "is_vc": false,
+            "multiplier": 1,
+            "eff_gw_pts": 2
+          },
+          {
+            "id": 411,
+            "name": "Haaland",
+            "team": "MCI",
+            "cost": 15.7,
+            "pts": 95,
+            "gw_pts": 6,
+            "form": 5.4,
+            "xgi_90": 0.78,
+            "ict": 112.4,
+            "selected_by": 76.9,
+            "pos": "FWD",
+            "is_captain": true,
+            "is_vc": false,
+            "multiplier": 2,
+            "eff_gw_pts": 12
+          }
+        ]
+      },
+      "bench": [
+        {
+          "id": 496,
+          "name": "Kinsky",
+          "team": "TOT",
+          "cost": 4.5,
+          "pts": 59,
+          "gw_pts": 3,
+          "form": 4.2,
+          "xgi_90": 0.0,
+          "ict": 28.2,
+          "selected_by": 17.4,
+          "pos": "GKP",
+          "is_captain": false,
+          "is_vc": false,
+          "multiplier": 0,
+          "eff_gw_pts": 3
+        },
+        {
+          "id": 222,
+          "name": "Strand Larsen",
+          "team": "CRY",
+          "cost": 5.9,
+          "pts": 40,
+          "gw_pts": 1,
+          "form": 3.8,
+          "xgi_90": 0.4,
+          "ict": 42.3,
+          "selected_by": 0.5,
+          "pos": "FWD",
+          "is_captain": false,
+          "is_vc": false,
+          "multiplier": 0,
+          "eff_gw_pts": 1
+        },
+        {
+          "id": 159,
+          "name": "Caicedo",
+          "team": "CHE",
+          "cost": 5.3,
+          "pts": 38,
+          "gw_pts": 16,
+          "form": 5.4,
+          "xgi_90": 0.1,
+          "ict": 20.1,
+          "selected_by": 1.1,
+          "pos": "MID",
+          "is_captain": false,
+          "is_vc": false,
+          "multiplier": 0,
+          "eff_gw_pts": 16
+        },
+        {
+          "id": 499,
+          "name": "Pedro Porro",
+          "team": "TOT",
+          "cost": 5.3,
+          "pts": 30,
+          "gw_pts": 2,
+          "form": 3.8,
+          "xgi_90": 0.25,
+          "ict": 27.2,
+          "selected_by": 5.3,
+          "pos": "DEF",
+          "is_captain": false,
+          "is_vc": false,
+          "multiplier": 0,
+          "eff_gw_pts": 2
+        }
+      ]
+    },
     "Hoàng Ti's Team": {
       "manager": "Phạm Hoàng",
-      "gw_pts": 35,
+      "gw_pts": 42,
       "active_chip": null,
       "starting": {
         "GKP": [
@@ -3399,9 +3399,9 @@
             "name": "Kinsky",
             "team": "TOT",
             "cost": 4.5,
-            "pts": 56,
-            "gw_pts": 0,
-            "form": 3.6,
+            "pts": 59,
+            "gw_pts": 3,
+            "form": 4.2,
             "xgi_90": 0.0,
             "ict": 28.2,
             "selected_by": 17.4,
@@ -3409,7 +3409,7 @@
             "is_captain": false,
             "is_vc": false,
             "multiplier": 1,
-            "eff_gw_pts": 0
+            "eff_gw_pts": 3
           }
         ],
         "DEF": [
@@ -3418,17 +3418,17 @@
             "name": "Hall",
             "team": "NEW",
             "cost": 5.2,
-            "pts": 60,
-            "gw_pts": 0,
-            "form": 3.6,
-            "xgi_90": 0.14,
+            "pts": 62,
+            "gw_pts": 2,
+            "form": 4.0,
+            "xgi_90": 0.15,
             "ict": 63.6,
             "selected_by": 17.1,
             "pos": "DEF",
             "is_captain": false,
             "is_vc": false,
             "multiplier": 1,
-            "eff_gw_pts": 0
+            "eff_gw_pts": 2
           },
           {
             "id": 504,
@@ -3440,7 +3440,7 @@
             "form": 5.4,
             "xgi_90": 0.15,
             "ict": 45.6,
-            "selected_by": 11.8,
+            "selected_by": 11.9,
             "pos": "DEF",
             "is_captain": false,
             "is_vc": false,
@@ -3457,7 +3457,7 @@
             "form": 2.8,
             "xgi_90": 0.2,
             "ict": 53.6,
-            "selected_by": 17.9,
+            "selected_by": 17.8,
             "pos": "DEF",
             "is_captain": false,
             "is_vc": false,
@@ -3469,17 +3469,17 @@
             "name": "Calafiori",
             "team": "ARS",
             "cost": 5.7,
-            "pts": 58,
-            "gw_pts": 0,
-            "form": 1.4,
-            "xgi_90": 0.23,
+            "pts": 60,
+            "gw_pts": 2,
+            "form": 1.8,
+            "xgi_90": 0.22,
             "ict": 45.0,
-            "selected_by": 42.3,
+            "selected_by": 42.1,
             "pos": "DEF",
             "is_captain": false,
             "is_vc": false,
             "multiplier": 1,
-            "eff_gw_pts": 0
+            "eff_gw_pts": 2
           }
         ],
         "MID": [
@@ -3493,7 +3493,7 @@
             "form": 2.8,
             "xgi_90": 0.43,
             "ict": 100.3,
-            "selected_by": 44.3,
+            "selected_by": 44.0,
             "pos": "MID",
             "is_captain": false,
             "is_vc": false,
@@ -3510,7 +3510,7 @@
             "form": 2.6,
             "xgi_90": 0.37,
             "ict": 96.8,
-            "selected_by": 18.1,
+            "selected_by": 18.0,
             "pos": "MID",
             "is_captain": false,
             "is_vc": true,
@@ -3527,7 +3527,7 @@
             "form": 4.4,
             "xgi_90": 0.53,
             "ict": 116.7,
-            "selected_by": 48.3,
+            "selected_by": 48.2,
             "pos": "MID",
             "is_captain": false,
             "is_vc": false,
@@ -3544,7 +3544,7 @@
             "form": 3.0,
             "xgi_90": 0.46,
             "ict": 64.8,
-            "selected_by": 9.4,
+            "selected_by": 9.3,
             "pos": "MID",
             "is_captain": false,
             "is_vc": false,
@@ -3563,7 +3563,7 @@
             "form": 1.2,
             "xgi_90": 0.38,
             "ict": 63.8,
-            "selected_by": 5.8,
+            "selected_by": 5.7,
             "pos": "FWD",
             "is_captain": false,
             "is_vc": false,
@@ -3595,9 +3595,9 @@
           "name": "Pickford",
           "team": "EVE",
           "cost": 5.5,
-          "pts": 43,
-          "gw_pts": 0,
-          "form": 1.4,
+          "pts": 45,
+          "gw_pts": 2,
+          "form": 1.5,
           "xgi_90": 0.0,
           "ict": 27.5,
           "selected_by": 8.1,
@@ -3605,7 +3605,7 @@
           "is_captain": false,
           "is_vc": false,
           "multiplier": 0,
-          "eff_gw_pts": 0
+          "eff_gw_pts": 2
         },
         {
           "id": 173,
@@ -3614,7 +3614,7 @@
           "cost": 4.0,
           "pts": 45,
           "gw_pts": 1,
-          "form": 2.6,
+          "form": 3.2,
           "xgi_90": 0.13,
           "ict": 38.4,
           "selected_by": 6.5,
@@ -3651,7 +3651,7 @@
           "form": 0.0,
           "xgi_90": 0.58,
           "ict": 53.9,
-          "selected_by": 23.7,
+          "selected_by": 23.6,
           "pos": "FWD",
           "is_captain": false,
           "is_vc": false,
@@ -3662,7 +3662,7 @@
     },
     "Dương's Team": {
       "manager": "Dương Đắc",
-      "gw_pts": 44,
+      "gw_pts": 56,
       "active_chip": null,
       "starting": {
         "GKP": [
@@ -3671,9 +3671,9 @@
             "name": "Raya",
             "team": "ARS",
             "cost": 6.2,
-            "pts": 65,
-            "gw_pts": 0,
-            "form": 2.2,
+            "pts": 68,
+            "gw_pts": 3,
+            "form": 2.8,
             "xgi_90": 0.0,
             "ict": 25.7,
             "selected_by": 42.8,
@@ -3681,7 +3681,7 @@
             "is_captain": false,
             "is_vc": true,
             "multiplier": 1,
-            "eff_gw_pts": 0
+            "eff_gw_pts": 3
           }
         ],
         "DEF": [
@@ -3692,10 +3692,10 @@
             "cost": 6.1,
             "pts": 52,
             "gw_pts": 0,
-            "form": -0.4,
+            "form": -1.0,
             "xgi_90": 0.03,
             "ict": 36.6,
-            "selected_by": 11.4,
+            "selected_by": 11.3,
             "pos": "DEF",
             "is_captain": false,
             "is_vc": false,
@@ -3707,34 +3707,34 @@
             "name": "Robertson",
             "team": "TOT",
             "cost": 4.3,
-            "pts": 51,
-            "gw_pts": 0,
-            "form": 3.0,
+            "pts": 56,
+            "gw_pts": 5,
+            "form": 4.0,
             "xgi_90": 0.26,
             "ict": 55.5,
-            "selected_by": 2.9,
+            "selected_by": 3.0,
             "pos": "DEF",
             "is_captain": false,
             "is_vc": false,
             "multiplier": 1,
-            "eff_gw_pts": 0
+            "eff_gw_pts": 5
           },
           {
             "id": 8,
             "name": "Calafiori",
             "team": "ARS",
             "cost": 5.7,
-            "pts": 58,
-            "gw_pts": 0,
-            "form": 1.4,
-            "xgi_90": 0.23,
+            "pts": 60,
+            "gw_pts": 2,
+            "form": 1.8,
+            "xgi_90": 0.22,
             "ict": 45.0,
-            "selected_by": 42.3,
+            "selected_by": 42.1,
             "pos": "DEF",
             "is_captain": false,
             "is_vc": false,
             "multiplier": 1,
-            "eff_gw_pts": 0
+            "eff_gw_pts": 2
           },
           {
             "id": 387,
@@ -3765,7 +3765,7 @@
             "form": 2.8,
             "xgi_90": 0.43,
             "ict": 100.3,
-            "selected_by": 44.3,
+            "selected_by": 44.0,
             "pos": "MID",
             "is_captain": false,
             "is_vc": false,
@@ -3782,7 +3782,7 @@
             "form": 6.0,
             "xgi_90": 0.46,
             "ict": 85.2,
-            "selected_by": 17.6,
+            "selected_by": 17.7,
             "pos": "MID",
             "is_captain": false,
             "is_vc": false,
@@ -3816,7 +3816,7 @@
             "form": 6.6,
             "xgi_90": 0.64,
             "ict": 106.7,
-            "selected_by": 19.9,
+            "selected_by": 20.2,
             "pos": "MID",
             "is_captain": false,
             "is_vc": false,
@@ -3835,7 +3835,7 @@
             "form": 0.0,
             "xgi_90": 0.58,
             "ict": 53.9,
-            "selected_by": 23.7,
+            "selected_by": 23.6,
             "pos": "FWD",
             "is_captain": false,
             "is_vc": false,
@@ -3872,7 +3872,7 @@
           "form": 6.2,
           "xgi_90": 0.0,
           "ict": 43.4,
-          "selected_by": 14.1,
+          "selected_by": 14.2,
           "pos": "GKP",
           "is_captain": false,
           "is_vc": false,
@@ -3884,9 +3884,9 @@
           "name": "Gyökeres",
           "team": "ARS",
           "cost": 6.9,
-          "pts": 14,
-          "gw_pts": 0,
-          "form": 0.8,
+          "pts": 15,
+          "gw_pts": 1,
+          "form": 1.0,
           "xgi_90": 0.69,
           "ict": 25.7,
           "selected_by": 2.8,
@@ -3894,7 +3894,7 @@
           "is_captain": false,
           "is_vc": false,
           "multiplier": 0,
-          "eff_gw_pts": 0
+          "eff_gw_pts": 1
         },
         {
           "id": 469,
@@ -3923,7 +3923,7 @@
           "form": 2.2,
           "xgi_90": 0.59,
           "ict": 82.8,
-          "selected_by": 22.0,
+          "selected_by": 21.8,
           "pos": "MID",
           "is_captain": false,
           "is_vc": false,
@@ -3947,7 +3947,7 @@
     "bench_king": {
       "team": "Hoàng Ti's Team",
       "manager": "Phạm Hoàng",
-      "val": "162đ"
+      "val": "164đ"
     },
     "hit_king": {
       "team": "Dương's Team",
@@ -3982,7 +3982,7 @@
       5,
       1,
       4,
-      3,
+      4,
       5,
       4,
       2,
@@ -3998,7 +3998,7 @@
       2,
       2,
       3,
-      4,
+      3,
       4,
       5,
       3,
@@ -4073,7 +4073,7 @@
       650,
       695,
       734,
-      762
+      769
     ],
     "hoheheho": [
       45,
@@ -4089,7 +4089,7 @@
       602,
       674,
       712,
-      750
+      769
     ],
     "Cận VIP": [
       60,
@@ -4105,7 +4105,7 @@
       610,
       664,
       725,
-      749
+      758
     ],
     "Phấn Đào": [
       63,
@@ -4121,7 +4121,7 @@
       610,
       660,
       702,
-      726
+      751
     ],
     "Hoàng Ti's Team": [
       76,
@@ -4137,7 +4137,7 @@
       578,
       632,
       686,
-      721
+      728
     ],
     "Dương's Team": [
       54,
@@ -4153,7 +4153,7 @@
       457,
       501,
       536,
-      580
+      592
     ]
   },
   "ioc_gw_points_progression": {
@@ -4171,7 +4171,7 @@
       36,
       45,
       39,
-      28
+      35
     ],
     "hoheheho": [
       45,
@@ -4187,7 +4187,7 @@
       52,
       72,
       38,
-      38
+      57
     ],
     "Cận VIP": [
       60,
@@ -4203,7 +4203,7 @@
       32,
       54,
       61,
-      24
+      33
     ],
     "Phấn Đào": [
       63,
@@ -4219,7 +4219,7 @@
       25,
       50,
       42,
-      24
+      49
     ],
     "Hoàng Ti's Team": [
       76,
@@ -4235,7 +4235,7 @@
       27,
       54,
       54,
-      35
+      42
     ],
     "Dương's Team": [
       54,
@@ -4251,7 +4251,7 @@
       20,
       44,
       35,
-      44
+      56
     ]
   },
   "rank_progression": {
@@ -4383,7 +4383,7 @@
       644,
       689,
       735,
-      764
+      771
     ],
     "SNAL": [
       66,
@@ -4399,7 +4399,7 @@
       601,
       658,
       727,
-      753
+      769
     ],
     "Cận VIP": [
       60,
@@ -4415,7 +4415,7 @@
       610,
       664,
       725,
-      749
+      758
     ],
     "Ninh SS": [
       49,
@@ -4431,7 +4431,7 @@
       585,
       642,
       698,
-      733
+      739
     ],
     "FC K": [
       30,
@@ -4447,7 +4447,7 @@
       590,
       646,
       687,
-      710
+      722
     ],
     "Ngocdao": [
       38,
@@ -4463,7 +4463,7 @@
       561,
       604,
       644,
-      686
+      701
     ],
     "XOẠC-UNITED": [
       42,
@@ -4479,7 +4479,7 @@
       563,
       595,
       650,
-      685
+      694
     ]
   },
   "gw_points_progression": {
@@ -4497,7 +4497,7 @@
       39,
       45,
       46,
-      29
+      36
     ],
     "SNAL": [
       66,
@@ -4513,7 +4513,7 @@
       33,
       57,
       69,
-      26
+      42
     ],
     "Cận VIP": [
       60,
@@ -4529,7 +4529,7 @@
       32,
       54,
       61,
-      24
+      33
     ],
     "Ninh SS": [
       49,
@@ -4545,7 +4545,7 @@
       31,
       57,
       56,
-      35
+      41
     ],
     "FC K": [
       30,
@@ -4561,7 +4561,7 @@
       26,
       56,
       41,
-      23
+      35
     ],
     "Ngocdao": [
       38,
@@ -4577,7 +4577,7 @@
       26,
       43,
       40,
-      42
+      57
     ],
     "XOẠC-UNITED": [
       42,
@@ -4593,7 +4593,7 @@
       28,
       32,
       55,
-      35
+      44
     ]
   },
   "fixtures": [
@@ -4633,7 +4633,7 @@
       "short": "ARS",
       "avg": 2.6,
       "avg_label": "2.6 (Khá Mềm)",
-      "strat": "Ngôi sao: Gabriel (70đ), Raya (65đ)",
+      "strat": "Ngôi sao: Gabriel (80đ), Raya (68đ)",
       "matches": [
         {
           "opp": "BOU (H)",
@@ -4693,7 +4693,7 @@
       "short": "SUN",
       "avg": 2.6,
       "avg_label": "2.6 (Khá Mềm)",
-      "strat": "Ngôi sao: E.Le Fée (50đ), Roefs (47đ)",
+      "strat": "Ngôi sao: Roefs (56đ), Mukiele (50đ)",
       "matches": [
         {
           "opp": "NFO (H)",
@@ -4873,7 +4873,7 @@
       "short": "EVE",
       "avg": 3.0,
       "avg_label": "3.0 (Cân Não)",
-      "strat": "Ngôi sao: Barry (64đ), Dewsbury-Hall (59đ)",
+      "strat": "Ngôi sao: Barry (72đ), Dewsbury-Hall (69đ)",
       "matches": [
         {
           "opp": "BHA (A)",
@@ -4933,7 +4933,7 @@
       "short": "FUL",
       "avg": 3.2,
       "avg_label": "3.2 (Xương Xẩu)",
-      "strat": "Ngôi sao: King (49đ), Castagne (45đ)",
+      "strat": "Ngôi sao: King (50đ), Leno (46đ)",
       "matches": [
         {
           "opp": "BRE (H)",
@@ -5053,7 +5053,7 @@
       "short": "NEW",
       "avg": 3.4,
       "avg_label": "3.4 (Xương Xẩu)",
-      "strat": "Ngôi sao: Barnes (75đ), Hall (60đ)",
+      "strat": "Ngôi sao: Barnes (77đ), Hall (62đ)",
       "matches": [
         {
           "opp": "IPS (A)",
@@ -5143,7 +5143,7 @@
       "short": "TOT",
       "avg": 3.6,
       "avg_label": "3.6 (Xương Xẩu)",
-      "strat": "Ngôi sao: Van Hecke (70đ), Kinsky (56đ)",
+      "strat": "Ngôi sao: Van Hecke (72đ), Kinsky (59đ)",
       "matches": [
         {
           "opp": "HUL (A)",
@@ -5242,7 +5242,7 @@
       "xgi_90": 0.15,
       "ict": 45.6,
       "value": 15.74,
-      "selected_by": 11.8,
+      "selected_by": 11.9,
       "news": "",
       "tag": "👑 Vua Điểm Số"
     },
@@ -5257,11 +5257,26 @@
       "xgi_90": 0.53,
       "ict": 116.7,
       "value": 12.81,
-      "selected_by": 48.3,
+      "selected_by": 48.2,
       "news": "",
       "tag": "👑 Vua Điểm Số",
       "cap_index": 82.2,
       "next_opp": "EVE (H)"
+    },
+    {
+      "id": 4,
+      "name": "Gabriel",
+      "team": "ARS",
+      "pos": "DEF",
+      "cost": 8.2,
+      "pts": 80,
+      "form": 4.4,
+      "xgi_90": 0.17,
+      "ict": 57.7,
+      "value": 9.76,
+      "selected_by": 28.1,
+      "news": "",
+      "tag": "👑 Vua Điểm Số"
     },
     {
       "id": 109,
@@ -5274,7 +5289,7 @@
       "xgi_90": 0.02,
       "ict": 33.4,
       "value": 16.67,
-      "selected_by": 26.5,
+      "selected_by": 26.6,
       "news": "",
       "tag": "👑 Vua Điểm Số"
     },
@@ -5289,7 +5304,7 @@
       "xgi_90": 0.61,
       "ict": 104.6,
       "value": 11.29,
-      "selected_by": 38.4,
+      "selected_by": 38.2,
       "news": "",
       "tag": "👑 Vua Điểm Số",
       "cap_index": 77.2,
@@ -5306,7 +5321,7 @@
       "xgi_90": 0.44,
       "ict": 124.6,
       "value": 10.0,
-      "selected_by": 32.6,
+      "selected_by": 32.9,
       "news": "",
       "tag": "👑 Vua Điểm Số",
       "cap_index": 92.0,
@@ -5323,7 +5338,7 @@
       "xgi_90": 0.56,
       "ict": 89.9,
       "value": 11.47,
-      "selected_by": 32.1,
+      "selected_by": 32.0,
       "news": "",
       "tag": "👑 Vua Điểm Số",
       "cap_index": 77.0,
@@ -5335,15 +5350,15 @@
       "team": "NEW",
       "pos": "MID",
       "cost": 6.4,
-      "pts": 75,
-      "form": 6.6,
+      "pts": 77,
+      "form": 7.0,
       "xgi_90": 0.45,
       "ict": 90.8,
-      "value": 11.72,
-      "selected_by": 20.5,
+      "value": 12.03,
+      "selected_by": 20.9,
       "news": "",
       "tag": "👑 Vua Điểm Số",
-      "cap_index": 89.8,
+      "cap_index": 90.8,
       "next_opp": "IPS (A)"
     },
     {
@@ -5357,9 +5372,26 @@
       "xgi_90": 0.0,
       "ict": 43.4,
       "value": 15.74,
-      "selected_by": 14.1,
+      "selected_by": 14.2,
       "news": "",
       "tag": "👑 Vua Điểm Số"
+    },
+    {
+      "id": 249,
+      "name": "Barry",
+      "team": "EVE",
+      "pos": "FWD",
+      "cost": 5.7,
+      "pts": 72,
+      "form": 4.2,
+      "xgi_90": 0.74,
+      "ict": 98.6,
+      "value": 12.63,
+      "selected_by": 10.9,
+      "news": "",
+      "tag": "👑 Vua Điểm Số",
+      "cap_index": 83.0,
+      "next_opp": "BHA (A)"
     },
     {
       "id": 379,
@@ -5372,11 +5404,26 @@
       "xgi_90": 0.68,
       "ict": 87.8,
       "value": 7.58,
-      "selected_by": 29.2,
+      "selected_by": 29.1,
       "news": "",
       "tag": "👑 Vua Điểm Số",
       "cap_index": 84.5,
       "next_opp": "LEE (H)"
+    },
+    {
+      "id": 112,
+      "name": "Van Hecke",
+      "team": "TOT",
+      "pos": "DEF",
+      "cost": 5.3,
+      "pts": 72,
+      "form": 3.8,
+      "xgi_90": 0.2,
+      "ict": 78.0,
+      "value": 13.58,
+      "selected_by": 24.1,
+      "news": "",
+      "tag": "👑 Vua Điểm Số"
     },
     {
       "id": 334,
@@ -5394,21 +5441,6 @@
       "tag": "👑 Vua Điểm Số"
     },
     {
-      "id": 4,
-      "name": "Gabriel",
-      "team": "ARS",
-      "pos": "DEF",
-      "cost": 8.2,
-      "pts": 70,
-      "form": 2.4,
-      "xgi_90": 0.18,
-      "ict": 57.7,
-      "value": 8.54,
-      "selected_by": 28.0,
-      "news": "",
-      "tag": "👑 Vua Điểm Số"
-    },
-    {
       "id": 346,
       "name": "Calvert-Lewin",
       "team": "LEE",
@@ -5419,26 +5451,11 @@
       "xgi_90": 0.58,
       "ict": 71.9,
       "value": 11.29,
-      "selected_by": 23.5,
+      "selected_by": 23.8,
       "news": "",
       "tag": "👑 Vua Điểm Số",
       "cap_index": 85.0,
       "next_opp": "LIV (A)"
-    },
-    {
-      "id": 112,
-      "name": "Van Hecke",
-      "team": "TOT",
-      "pos": "DEF",
-      "cost": 5.3,
-      "pts": 70,
-      "form": 3.4,
-      "xgi_90": 0.22,
-      "ict": 78.0,
-      "value": 13.21,
-      "selected_by": 24.1,
-      "news": "",
-      "tag": "👑 Vua Điểm Số"
     },
     {
       "id": 60,
@@ -5462,15 +5479,32 @@
       "pos": "MID",
       "cost": 5.1,
       "pts": 69,
-      "form": 6.4,
+      "form": 7.5,
       "xgi_90": 0.47,
       "ict": 96.7,
       "value": 13.53,
-      "selected_by": 3.5,
+      "selected_by": 3.6,
       "news": "",
       "tag": "👑 Vua Điểm Số",
-      "cap_index": 85.8,
+      "cap_index": 88.5,
       "next_opp": "AVL (H)"
+    },
+    {
+      "id": 236,
+      "name": "Dewsbury-Hall",
+      "team": "EVE",
+      "pos": "MID",
+      "cost": 6.7,
+      "pts": 69,
+      "form": 4.8,
+      "xgi_90": 0.35,
+      "ict": 92.5,
+      "value": 10.3,
+      "selected_by": 6.9,
+      "news": "",
+      "tag": "👑 Vua Điểm Số",
+      "cap_index": 74.8,
+      "next_opp": "BHA (A)"
     },
     {
       "id": 295,
@@ -5483,7 +5517,7 @@
       "xgi_90": 0.37,
       "ict": 78.9,
       "value": 12.32,
-      "selected_by": 3.0,
+      "selected_by": 3.1,
       "news": "",
       "tag": "👑 Vua Điểm Số",
       "cap_index": 83.8,
@@ -5505,6 +5539,21 @@
       "tag": "👑 Vua Điểm Số"
     },
     {
+      "id": 1,
+      "name": "Raya",
+      "team": "ARS",
+      "pos": "GKP",
+      "cost": 6.2,
+      "pts": 68,
+      "form": 2.8,
+      "xgi_90": 0.0,
+      "ict": 25.7,
+      "value": 10.97,
+      "selected_by": 42.8,
+      "news": "",
+      "tag": "👑 Vua Điểm Số"
+    },
+    {
       "id": 426,
       "name": "B.Fernandes",
       "team": "MUN",
@@ -5515,7 +5564,7 @@
       "xgi_90": 0.64,
       "ict": 106.7,
       "value": 5.86,
-      "selected_by": 19.9,
+      "selected_by": 20.2,
       "news": "",
       "tag": "👑 Vua Điểm Số",
       "cap_index": 94.5,
@@ -5549,7 +5598,7 @@
       "xgi_90": 0.12,
       "ict": 49.2,
       "value": 14.35,
-      "selected_by": 5.0,
+      "selected_by": 5.1,
       "news": "",
       "tag": "👑 Vua Điểm Số"
     },
@@ -5569,21 +5618,6 @@
       "tag": "👑 Vua Điểm Số"
     },
     {
-      "id": 1,
-      "name": "Raya",
-      "team": "ARS",
-      "pos": "GKP",
-      "cost": 6.2,
-      "pts": 65,
-      "form": 2.2,
-      "xgi_90": 0.0,
-      "ict": 25.7,
-      "value": 10.48,
-      "selected_by": 42.8,
-      "news": "",
-      "tag": "👑 Vua Điểm Số"
-    },
-    {
       "id": 480,
       "name": "Gibbs-White",
       "team": "NFO",
@@ -5594,7 +5628,7 @@
       "xgi_90": 0.61,
       "ict": 99.8,
       "value": 8.23,
-      "selected_by": 13.7,
+      "selected_by": 13.8,
       "news": "",
       "tag": "👑 Vua Điểm Số",
       "cap_index": 88.8,
@@ -5611,28 +5645,11 @@
       "xgi_90": 0.43,
       "ict": 100.3,
       "value": 8.0,
-      "selected_by": 44.3,
+      "selected_by": 44.0,
       "news": "",
       "tag": "⭐ Trụ Cột Ổn Định",
       "cap_index": 67.8,
       "next_opp": "MCI (A)"
-    },
-    {
-      "id": 249,
-      "name": "Barry",
-      "team": "EVE",
-      "pos": "FWD",
-      "cost": 5.7,
-      "pts": 64,
-      "form": 5.0,
-      "xgi_90": 0.74,
-      "ict": 98.6,
-      "value": 11.23,
-      "selected_by": 10.8,
-      "news": "",
-      "tag": "🔥 Máy Cày xGI",
-      "cap_index": 85.0,
-      "next_opp": "BHA (A)"
     },
     {
       "id": 279,
@@ -5646,6 +5663,21 @@
       "ict": 35.1,
       "value": 15.0,
       "selected_by": 11.7,
+      "news": "",
+      "tag": "💎 Giá Siêu Hời"
+    },
+    {
+      "id": 31,
+      "name": "Konsa",
+      "team": "ARS",
+      "pos": "DEF",
+      "cost": 4.8,
+      "pts": 62,
+      "form": 2.6,
+      "xgi_90": 0.06,
+      "ict": 32.1,
+      "value": 12.92,
+      "selected_by": 21.9,
       "news": "",
       "tag": "💎 Giá Siêu Hời"
     },
@@ -5729,40 +5761,6 @@
       "selected_by": 3.3,
       "news": "",
       "tag": "💎 Giá Siêu Hời"
-    },
-    {
-      "id": 428,
-      "name": "Cunha",
-      "team": "MUN",
-      "pos": "MID",
-      "cost": 7.7,
-      "pts": 62,
-      "form": 4.4,
-      "xgi_90": 0.41,
-      "ict": 58.1,
-      "value": 8.05,
-      "selected_by": 5.3,
-      "news": "",
-      "tag": "⭐ Trụ Cột Ổn Định",
-      "cap_index": 83.2,
-      "next_opp": "CRY (A)"
-    },
-    {
-      "id": 166,
-      "name": "N.Jackson",
-      "team": "AVL",
-      "pos": "FWD",
-      "cost": 7.2,
-      "pts": 61,
-      "form": 3.6,
-      "xgi_90": 0.48,
-      "ict": 79.8,
-      "value": 8.47,
-      "selected_by": 34.0,
-      "news": "",
-      "tag": "⭐ Trụ Cột Ổn Định",
-      "cap_index": 83.0,
-      "next_opp": "COV (A)"
     }
   ],
   "watchdog": {
@@ -5771,21 +5769,21 @@
         "name": "Barnes",
         "team": "NEW",
         "cost": 6.4,
-        "net_transfers": "+101,380",
-        "pts": 75
+        "net_transfers": "+137,400",
+        "pts": 77
       },
       {
         "name": "Calvert-Lewin",
         "team": "LEE",
         "cost": 6.2,
-        "net_transfers": "+98,610",
+        "net_transfers": "+133,922",
         "pts": 70
       },
       {
         "name": "Wirtz",
         "team": "LIV",
         "cost": 7.9,
-        "net_transfers": "+81,337",
+        "net_transfers": "+117,894",
         "pts": 79
       }
     ],
@@ -5794,22 +5792,22 @@
         "name": "N.Jackson",
         "team": "AVL",
         "cost": 7.2,
-        "net_transfers": "-97,556",
+        "net_transfers": "-137,847",
         "pts": 61
       },
       {
         "name": "Rogers",
         "team": "CHE",
         "cost": 8.0,
-        "net_transfers": "-88,173",
+        "net_transfers": "-123,289",
         "pts": 64
       },
       {
-        "name": "Isak",
-        "team": "LIV",
-        "cost": 9.5,
-        "net_transfers": "-47,447",
-        "pts": 72
+        "name": "Cherki",
+        "team": "MCI",
+        "cost": 7.6,
+        "net_transfers": "-72,018",
+        "pts": 56
       }
     ]
   },
@@ -5824,7 +5822,7 @@
       "form": 5.8,
       "xgi_90": 0.02,
       "ict": 33.4,
-      "selected_by": 26.5
+      "selected_by": 26.6
     },
     "defs": [
       {
@@ -5849,19 +5847,19 @@
         "form": 5.4,
         "xgi_90": 0.15,
         "ict": 45.6,
-        "selected_by": 11.8
+        "selected_by": 11.9
       },
       {
-        "id": 334,
-        "name": "Muharemović",
-        "team": "LEE",
-        "cost": 5.3,
-        "pts": 71,
-        "gw_pts": 4,
-        "form": 5.0,
-        "xgi_90": 0.08,
-        "ict": 53.7,
-        "selected_by": 11.7
+        "id": 4,
+        "name": "Gabriel",
+        "team": "ARS",
+        "cost": 8.2,
+        "pts": 80,
+        "gw_pts": 10,
+        "form": 4.4,
+        "xgi_90": 0.17,
+        "ict": 57.7,
+        "selected_by": 28.1
       }
     ],
     "mids": [
@@ -5875,7 +5873,7 @@
         "form": 4.4,
         "xgi_90": 0.53,
         "ict": 116.7,
-        "selected_by": 48.3
+        "selected_by": 48.2
       },
       {
         "id": 68,
@@ -5887,7 +5885,7 @@
         "form": 4.8,
         "xgi_90": 0.61,
         "ict": 104.6,
-        "selected_by": 38.4
+        "selected_by": 38.2
       },
       {
         "id": 366,
@@ -5899,19 +5897,19 @@
         "form": 9.2,
         "xgi_90": 0.44,
         "ict": 124.6,
-        "selected_by": 32.6
+        "selected_by": 32.9
       },
       {
         "id": 453,
         "name": "Barnes",
         "team": "NEW",
         "cost": 6.4,
-        "pts": 75,
-        "gw_pts": 0,
-        "form": 6.6,
+        "pts": 77,
+        "gw_pts": 2,
+        "form": 7.0,
         "xgi_90": 0.45,
         "ict": 90.8,
-        "selected_by": 20.5
+        "selected_by": 20.9
       }
     ],
     "fwds": [
@@ -5937,19 +5935,19 @@
         "form": 5.2,
         "xgi_90": 0.56,
         "ict": 89.9,
-        "selected_by": 32.1
+        "selected_by": 32.0
       },
       {
-        "id": 379,
-        "name": "Isak",
-        "team": "LIV",
-        "cost": 9.5,
+        "id": 249,
+        "name": "Barry",
+        "team": "EVE",
+        "cost": 5.7,
         "pts": 72,
-        "gw_pts": 2,
-        "form": 3.8,
-        "xgi_90": 0.68,
-        "ict": 87.8,
-        "selected_by": 29.2
+        "gw_pts": 8,
+        "form": 4.2,
+        "xgi_90": 0.74,
+        "ict": 98.6,
+        "selected_by": 10.9
       }
     ],
     "bench": [
@@ -5964,20 +5962,7 @@
         "form": 6.2,
         "xgi_90": 0.0,
         "ict": 43.4,
-        "selected_by": 14.1
-      },
-      {
-        "pos": "DEF",
-        "id": 4,
-        "name": "Gabriel",
-        "team": "ARS",
-        "cost": 8.2,
-        "pts": 70,
-        "gw_pts": 0,
-        "form": 2.4,
-        "xgi_90": 0.18,
-        "ict": 57.7,
-        "selected_by": 28.0
+        "selected_by": 14.2
       },
       {
         "pos": "DEF",
@@ -5985,28 +5970,41 @@
         "name": "Van Hecke",
         "team": "TOT",
         "cost": 5.3,
-        "pts": 70,
-        "gw_pts": 0,
-        "form": 3.4,
-        "xgi_90": 0.22,
+        "pts": 72,
+        "gw_pts": 2,
+        "form": 3.8,
+        "xgi_90": 0.2,
         "ict": 78.0,
         "selected_by": 24.1
       },
       {
-        "pos": "FWD",
-        "id": 346,
-        "name": "Calvert-Lewin",
+        "pos": "DEF",
+        "id": 334,
+        "name": "Muharemović",
         "team": "LEE",
-        "cost": 6.2,
-        "pts": 70,
-        "gw_pts": 13,
-        "form": 6.6,
-        "xgi_90": 0.58,
-        "ict": 71.9,
-        "selected_by": 23.5
+        "cost": 5.3,
+        "pts": 71,
+        "gw_pts": 4,
+        "form": 5.0,
+        "xgi_90": 0.08,
+        "ict": 53.7,
+        "selected_by": 11.7
+      },
+      {
+        "pos": "FWD",
+        "id": 379,
+        "name": "Isak",
+        "team": "LIV",
+        "cost": 9.5,
+        "pts": 72,
+        "gw_pts": 2,
+        "form": 3.8,
+        "xgi_90": 0.68,
+        "ict": 87.8,
+        "selected_by": 29.1
       }
     ],
-    "total_pts": 885
+    "total_pts": 896
   },
   "captaincy": [
     {
@@ -6020,7 +6018,7 @@
       "xgi_90": 0.64,
       "ict": 106.7,
       "value": 5.86,
-      "selected_by": 19.9,
+      "selected_by": 20.2,
       "news": "",
       "tag": "👑 Vua Điểm Số",
       "cap_index": 94.5,
@@ -6037,7 +6035,7 @@
       "xgi_90": 0.44,
       "ict": 124.6,
       "value": 10.0,
-      "selected_by": 32.6,
+      "selected_by": 32.9,
       "news": "",
       "tag": "👑 Vua Điểm Số",
       "cap_index": 92.0,
@@ -6049,15 +6047,15 @@
       "team": "NEW",
       "pos": "MID",
       "cost": 6.4,
-      "pts": 75,
-      "form": 6.6,
+      "pts": 77,
+      "form": 7.0,
       "xgi_90": 0.45,
       "ict": 90.8,
-      "value": 11.72,
-      "selected_by": 20.5,
+      "value": 12.03,
+      "selected_by": 20.9,
       "news": "",
       "tag": "👑 Vua Điểm Số",
-      "cap_index": 89.8,
+      "cap_index": 90.8,
       "next_opp": "IPS (A)"
     },
     {
@@ -6071,7 +6069,7 @@
       "xgi_90": 0.61,
       "ict": 99.8,
       "value": 8.23,
-      "selected_by": 13.7,
+      "selected_by": 13.8,
       "news": "",
       "tag": "👑 Vua Điểm Số",
       "cap_index": 88.8,
@@ -6081,11 +6079,11 @@
   "vip_vault": {
     "team_name": "Cận VIP",
     "manager": "Trung TíT",
-    "total_points": 749,
-    "overall_rank": 3729336,
-    "gap_to_leader": -15,
+    "total_points": 758,
+    "overall_rank": 3773495,
+    "gap_to_leader": -13,
     "leader_name": "Bao Bui",
-    "leader_pts": 764,
+    "leader_pts": 771,
     "bank_itb": 2.9,
     "phase1_chips": [
       {
@@ -6116,7 +6114,7 @@
         "name": "Kinsky",
         "team": "TOT",
         "cost": 4.5,
-        "pts": 56,
+        "pts": 59,
         "is_captain": false,
         "is_vc": false,
         "is_bench": false
@@ -6138,7 +6136,7 @@
         "name": "Hall",
         "team": "NEW",
         "cost": 5.2,
-        "pts": 60,
+        "pts": 62,
         "is_captain": false,
         "is_vc": false,
         "is_bench": false
@@ -6171,7 +6169,7 @@
         "name": "Barnes",
         "team": "NEW",
         "cost": 6.4,
-        "pts": 75,
+        "pts": 77,
         "is_captain": true,
         "is_vc": false,
         "is_bench": false
@@ -6237,7 +6235,7 @@
         "name": "Leno",
         "team": "FUL",
         "cost": 4.5,
-        "pts": 44,
+        "pts": 46,
         "is_captain": false,
         "is_vc": false,
         "is_bench": true
@@ -6248,7 +6246,7 @@
         "name": "Calafiori",
         "team": "ARS",
         "cost": 5.7,
-        "pts": 58,
+        "pts": 60,
         "is_captain": false,
         "is_vc": false,
         "is_bench": true
@@ -6259,7 +6257,7 @@
         "name": "Affengruber",
         "team": "FUL",
         "cost": 4.4,
-        "pts": 38,
+        "pts": 39,
         "is_captain": false,
         "is_vc": false,
         "is_bench": true
