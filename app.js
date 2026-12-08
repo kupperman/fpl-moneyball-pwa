@@ -1871,24 +1871,24 @@
         const gapBottom = Math.max(0, ninh.total - minTotal);
         const isHighFlying = t2Rank <= 3;
 
-        document.getElementById('samsung-modal-icon').textContent = isHighFlying ? '🚀' : '🔋';
+        document.getElementById('samsung-modal-icon').textContent = isHighFlying ? '🚀' : '🔱';
         document.getElementById('samsung-modal-title').textContent = isHighFlying
-          ? 'VÈ XANH SAMSUNG — LÊN ĐỒNG CÓ HỆ THỐNG'
-          : 'VÈ XANH SAMSUNG — TÍN HIỆU HƠI YẾU';
+          ? 'NINH CA XUẤT SƠN — XANH SAMSUNG LÊN ĐỜI'
+          : 'NINH SƯ HUYNH BẾ QUAN — SẮP LÊN XANH POSEIDON';
         document.getElementById('samsung-modal-intro').innerHTML = isHighFlying
-          ? `Xanh màu <b class="text-blue-400">Samsung</b> phong thủy,<br><b>Anh Ninh</b> đá cứ như đi đường quyền.<br>Chặng Hai chễm chệ mâm trên (<b class="text-emerald-400">Top ${t2Rank}</b>),<br>Anh em chỉ hỏi: <i>"Có quen Hội Đồng?"</i>`
-          : `Áo xanh <b class="text-blue-400">Samsung</b> nổi ghê,<br>Mà sao điểm số cứ về từ từ.<br>Kỷ lục <b>${ninh.best_gw} điểm</b> ngày xưa,<br>Sống bằng hoài niệm mãi chưa chán à?`;
+          ? `Đòi màu <b class="text-blue-400">Xanh Samsung</b> xong,<br><b>Ninh Ca</b> im lặng âm thầm lên FW.<br>Chặng Hai chễm chệ mâm trên (<b class="text-emerald-400">Top ${t2Rank}</b>),<br>Anh em chỉ đợi <b>Ninh huynh</b>... gáy vang!`
+          : `Áo xanh <b class="text-blue-400">Samsung</b> rõ tươi,<br>Mà sao điểm số cứ trôi từ từ.<br><b>Ninh Ca</b> bế quan lâu chưa,<br>Hay là đang đợi... <b class="text-cyan-400">Xanh Poseidon</b>?`;
         document.getElementById('samsung-modal-stats').innerHTML = `
-          <p>🏆 <b>Vốn liếng để đời:</b> Kỷ lục <b class="text-amber-300">${ninh.best_gw}đ (GW${ninh.best_gw_num})</b></p>
+          <p>🏆 <b>Chiến tích để đời:</b> Kỷ lục <b class="text-amber-300">${ninh.best_gw}đ (GW${ninh.best_gw_num})</b></p>
           <p>🔥 <b>Chặng 2 (GW11–GW${DATA.current_gw}):</b> Hạng <b class="text-blue-400">#${t2Rank} (${ninh.turn2_pts || 0}đ)</b> — ${t2GapTop === 0 ? '<b class="text-emerald-400">đang ngồi mâm trên dẫn đầu!</b>' : `kém đỉnh #1 đúng <b>${t2GapTop}đ</b>!`}</p>
           <p>🌍 <b>Tổng toàn mùa:</b> Hạng <b class="text-white">#${ovRank} (${ninh.total}đ)</b> — cách đáy bảng <b class="text-emerald-400">+${gapBottom}đ</b>!</p>
         `;
         document.getElementById('samsung-modal-quote').innerHTML = isHighFlying
-          ? '"Khen hay thì sợ anh cười,<br>Bảo rùa lại ngại — thôi mời xem pin!"'
-          : '"Thôi anh cắm sạc cho đầy,<br>Vòng sau nhớ xỏ đôi giày ra sân!"';
+          ? '"Update firmware trong im lặng, nhuộm xanh cả bảng —<br>chỉ sợ cuối chặng Ninh sư huynh lại bế quan quên gáy!"'
+          : '"Kỷ lục đầu mùa vẫn còn đó — mời Ninh sư huynh xuất sơn sớm,<br>kẻo anh em lại nâng cấp lên Xanh Poseidon nhé!"';
         document.getElementById('samsung-modal-btn').textContent = isHighFlying
-          ? 'Đóng Lại — Anh Ninh Đừng Cười Thầm Nhé 😏'
-          : 'Thôi Đóng Lại, Kẻo Anh Lại Bảo "Do Đen" 😅';
+          ? 'Đóng Lại — Đợi Ninh Ca Gáy Nhé 😏'
+          : 'Đóng Lại — Hẹn Ninh Ca Xuất Sơn Vòng Sau 😅';
       }
       modal.classList.remove('hidden');
     }
