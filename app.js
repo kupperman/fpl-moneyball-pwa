@@ -128,8 +128,8 @@
         `🏆 Chốt sổ Chặng 1: ${teamWithManager(top1.team)} (${top1.total}đ) lên ngôi nhờ nổ Bench Boost GW10 • ${teamWithManager(top2.team)} (${top2.total}đ) bám sát và còn nguyên 3 Chip hạng nặng (TC, BB, FH) cho Chặng 2!`,
         `🎖️ Vinh danh hai Nhà Hảo Tâm Turn 1: ${haoTam} cùng chốt sổ 535đ — cảm ơn hai sếp tài trợ kèo tổng kết!`,
         `💙 Hiệu ứng Xanh Samsung: ${teamWithManager(ninh.team)} bật mode Galaxy Ultra ở Chặng 2 — đạt ${ninh.turn2_pts || 0}đ (Toàn mùa #${getDisplayRank(ninh.team, ninh.rank)} • ${ninh.total}đ)!`,
-        `🪑 Chúa tể bỏ rơi ghế dự bị: ${teamWithManager(maxBench.team)} để mốc tới ${maxBench.bench_wasted}đ trên băng ghế sub sau 10 vòng!`,
-        `💸 Đam mê đi chợ trừ Hit: ${teamWithManager(maxHit.team)} đã đốt tổng cộng -${maxHit.total_hits}đ tiền chuyển nhượng trong Chặng 1!`,
+        `🪑 Kho báu ghế dự bị: ${teamWithManager(maxBench.team)} giấu bài hơi kỹ với ${maxBench.bench_wasted}đ nằm trên băng ghế sub!`,
+        `💸 Đầu tư chuyển nhượng: ${teamWithManager(maxHit.team)} mạnh tay chi -${maxHit.total_hits}đ phí đi chợ (-Hit) để nâng cấp đội hình!`,
         `⚡ Chặng 2 (GW11 – GW19) chính thức RESET điểm chặng về 0 – 0! Mọi HLV phải xả sạch 4 Chip Phase 1 trước Deadline GW19!`
       ];
     }
@@ -188,7 +188,7 @@
           </div>
           <div class="p-2.5 rounded-xl bg-rose-950/25 border border-rose-500/40 flex items-center justify-between">
             <div>
-              <span class="text-[9px] font-black uppercase text-rose-400 block">💀 Hấp Hối GW${gwNum}</span>
+              <span class="text-[9px] font-black uppercase text-rose-400 block">🧊 Đóng Băng GW${gwNum}</span>
               <b class="text-xs text-white">${worst.team}</b> <span class="text-[10px] text-slate-300 font-semibold">(${worst.hlv})</span>
             </div>
             <span class="text-sm font-black font-mono-numbers text-rose-300">${worst.pts}đ</span>
@@ -288,7 +288,7 @@
       if (insightEl) {
         const totalBenchAll = DATA.league_124.reduce((a, b) => a + (b.bench_wasted || 0), 0);
         const totalHitsAll = DATA.league_124.reduce((a, b) => a + (b.total_hits || 0), 0);
-        insightEl.innerHTML = `💡 <b>Tổng kết độ phung phí cả giải:</b> ${DATA.league_124.length} HLV đã bỏ quên tổng cộng <b class="text-purple-300 font-mono-numbers">${totalBenchAll} điểm</b> trên ghế dự bị và nộp cho FPL <b class="text-amber-400 font-mono-numbers">-${totalHitsAll} điểm</b> tiền đi chợ (-Hit) trong Chặng 1!`;
+        insightEl.innerHTML = `💡 <b>Tổng kết điểm số bị bỏ lỡ:</b> ${DATA.league_124.length} HLV đã để quên tổng cộng <b class="text-purple-300 font-mono-numbers">${totalBenchAll} điểm</b> trên ghế dự bị và đầu tư <b class="text-amber-400 font-mono-numbers">-${totalHitsAll} điểm</b> phí chuyển nhượng (-Hit) trong Chặng 1!`;
       }
     }
 
@@ -504,11 +504,11 @@
           </div>
         `;
       };
-      const worstCard = a.worst_gw ? card('📉', 'Chiến Thuật Điểm Kém', 'Tụt huyết áp bất thình lình', a.worst_gw, 'bg-rose-500/20 text-rose-400 border border-rose-500/30') : '';
+      const worstCard = a.worst_gw ? card('🧊', 'Vòng Đấu Quên Mang Giày', 'Cú sẩy chân khó lường', a.worst_gw, 'bg-rose-500/20 text-rose-400 border border-rose-500/30') : '';
       document.getElementById('turn1-awards-container').innerHTML =
         card('🎯', 'Tuyển Trạch Viên Cao Thủ', 'Kỷ lục nổ to nhất 1 vòng', a.best_gw, 'bg-blue-500/20 text-blue-400 border border-blue-500/40') +
         worstCard +
-        card('🪑', 'Chúa Tể Bỏ Rơi Dự Bị', 'Tuyển hàng xịn để ghế sub', a.bench_king, 'bg-purple-500/20 text-purple-400 border border-purple-500/30') +
+        card('🪑', 'Kho Báu Ghế Dự Bị', 'Giấu bài hơi kỹ trên ghế sub', a.bench_king, 'bg-purple-500/20 text-purple-400 border border-purple-500/30') +
         card('💸', 'Chuyên Gia Đi Chợ (-Hit)', 'Đam mê mua sắm bất chấp', a.hit_king, 'bg-amber-500/20 text-amber-400 border border-amber-500/30');
     }
 
@@ -663,7 +663,7 @@
         if (s.team === 'Ninh SS') {
           teamNameStyle = 'text-blue-400';
           const gapBottom = Math.max(0, s.total - minPts);
-          statusTag = `<span onclick="event.stopPropagation(); openSamsungModal()" title="Bấm xem lý do đổi màu chống chìm" class="cursor-pointer px-2 py-0.5 rounded-full text-[10px] bg-slate-900 text-blue-300/90 border border-blue-500/30 hover:border-blue-400 transition inline-block whitespace-nowrap">#${dispRank} • +${gapBottom}đ đáy</span>`;
+          statusTag = `<span onclick="event.stopPropagation(); openSamsungModal()" title="Bấm xem hồ sơ Xanh Samsung" class="cursor-pointer px-2 py-0.5 rounded-full text-[10px] bg-slate-900 text-blue-300/90 border border-blue-500/30 hover:border-blue-400 transition inline-block whitespace-nowrap">#${dispRank} • +${gapBottom}đ đáy</span>`;
         }
 
         if (isSpot) {
@@ -1871,24 +1871,24 @@
         const gapBottom = Math.max(0, ninh.total - minTotal);
         const isHighFlying = t2Rank <= 3;
 
-        document.getElementById('samsung-modal-icon').textContent = isHighFlying ? '🚀' : '💙';
+        document.getElementById('samsung-modal-icon').textContent = isHighFlying ? '🚀' : '🔋';
         document.getElementById('samsung-modal-title').textContent = isHighFlying
-          ? 'HIỆU ỨNG XANH SAMSUNG — TỪ CHỐNG CHÌM THÀNH PHI THUYỀN'
-          : 'HỖ TRỢ MÀU XANH SAMSUNG CHỐNG CHÌM';
+          ? 'HỒ SƠ XANH SAMSUNG — ĐỀ NGHỊ CHECK VAR PHONG THỦY'
+          : 'HỒ SƠ XANH SAMSUNG — CHẾ ĐỘ TIẾT KIỆM PIN';
         document.getElementById('samsung-modal-intro').innerHTML = isHighFlying
-          ? `Tưởng cấp màu <b class="text-blue-400">Xanh Samsung</b> cho <b>Ninh SS (HLV Ninh)</b> dễ tìm mình ở nửa dưới, ai ngờ đổi màu phong thủy xong anh Ninh bật chế độ <b>Galaxy Ultra</b>, leo thẳng lên <b class="text-emerald-400">Top ${t2Rank} Chặng 2</b>!`
-          : `Theo nguyện vọng thoát kiếp màu xám nhạt nhòa, BTC cấp riêng màu <b class="text-blue-400">Xanh Samsung</b> cho <b>Ninh SS (HLV Ninh)</b> dễ nhận diện trên bảng xếp hạng!`;
+          ? `BTC cấp màu <b class="text-blue-400">Xanh Samsung</b> để anh em dễ nhận diện, ai ngờ <b>Ninh SS (HLV Ninh)</b> bật chế độ <b>Galaxy Ultra</b> leo thẳng <b class="text-emerald-400">Top ${t2Rank} Chặng 2</b> — đề nghị kiểm tra phong thủy gấp!`
+          : `BTC cấp riêng màu <b class="text-blue-400">Xanh Samsung</b> cho <b>Ninh SS (HLV Ninh)</b> dễ bắt sóng trên radar, mà dạo này tín hiệu hơi yếu — chắc đang bật chế độ <b>Tiết Kiệm Pin</b> giấu bài chờ vòng cuối!`;
         document.getElementById('samsung-modal-stats').innerHTML = `
           <p>🏆 <b>Kỷ lục giải:</b> Nổ to nhất 1 vòng — <b class="text-amber-300">${ninh.best_gw}đ (GW${ninh.best_gw_num})</b></p>
           <p>🔥 <b>Chặng 2 (GW11–GW${DATA.current_gw}):</b> Hạng <b class="text-blue-400">#${t2Rank} (${ninh.turn2_pts || 0}đ)</b> — ${t2GapTop === 0 ? '<b class="text-emerald-400">đang dẫn đầu Chặng 2!</b>' : `chỉ kém đỉnh #1 đúng <b>${t2GapTop}đ</b>!`}</p>
-          <p>🌍 <b>Tổng toàn mùa:</b> Hạng <b class="text-white">#${ovRank} (${ninh.total}đ)</b> — bỏ xa đáy bảng <b class="text-emerald-400">+${gapBottom}đ</b>!</p>
+          <p>🌍 <b>Tổng toàn mùa:</b> Hạng <b class="text-white">#${ovRank} (${ninh.total}đ)</b> — cách đáy bảng <b class="text-emerald-400">+${gapBottom}đ</b>!</p>
         `;
         document.getElementById('samsung-modal-quote').textContent = isHighFlying
-          ? '"Phong độ là nhất thời, màu Xanh Samsung là đẳng cấp — anh em Top trên giữ ghế cho chặt kẻo anh Ninh vượt mặt!"'
-          : '"Cố lên anh Ninh, bật chế độ sạc nhanh Samsung để sớm quay lại đường đua Top trên nhé!"';
+          ? '"Đá thế này ai chơi lại anh Ninh — chỉ lo pin Samsung nóng máy tụt nhanh ở mấy vòng quyết định thôi!"'
+          : '"Không sao anh Ninh ơi, cứ cắm sạc nhanh 45W đi rồi vòng sau lại lên sóng Top trên với anh em!"';
         document.getElementById('samsung-modal-btn').textContent = isHighFlying
-          ? 'Đóng Lại Kẻo Anh Ninh Phổng Mũi 😎'
-          : 'Đóng Lại Kẻo Anh Ninh Tự Ái 😅';
+          ? 'Đóng Lại & Chờ Check VAR 😅'
+          : 'Đóng Lại Để Anh Ninh Cắm Sạc 🔋';
       }
       modal.classList.remove('hidden');
     }
