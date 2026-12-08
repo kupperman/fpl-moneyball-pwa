@@ -127,7 +127,7 @@
       return [
         `🏆 Chốt sổ Chặng 1: ${teamWithManager(top1.team)} (${top1.total}đ) lên ngôi nhờ nổ Bench Boost GW10 • ${teamWithManager(top2.team)} (${top2.total}đ) bám sát và còn nguyên 3 Chip hạng nặng (TC, BB, FH) cho Chặng 2!`,
         `🎖️ Vinh danh hai Nhà Hảo Tâm Turn 1: ${haoTam} cùng chốt sổ 535đ — cảm ơn hai sếp tài trợ kèo tổng kết!`,
-        `💙 Cà khịa Xanh Samsung: Đổi màu áo mới cho ${teamWithManager(ninh.team)} đỡ tủi thân khi trượt dài từ #1 (GW3) xuống hạng #${getDisplayRank(ninh.team, ninh.rank)} (${ninh.total}đ — chỉ hơn đáy đúng 19đ)!`,
+        `💙 Hiệu ứng Xanh Samsung: ${teamWithManager(ninh.team)} bật mode Galaxy Ultra ở Chặng 2 — đạt ${ninh.turn2_pts || 0}đ (Toàn mùa #${getDisplayRank(ninh.team, ninh.rank)} • ${ninh.total}đ)!`,
         `🪑 Chúa tể bỏ rơi ghế dự bị: ${teamWithManager(maxBench.team)} để mốc tới ${maxBench.bench_wasted}đ trên băng ghế sub sau 10 vòng!`,
         `💸 Đam mê đi chợ trừ Hit: ${teamWithManager(maxHit.team)} đã đốt tổng cộng -${maxHit.total_hits}đ tiền chuyển nhượng trong Chặng 1!`,
         `⚡ Chặng 2 (GW11 – GW19) chính thức RESET điểm chặng về 0 – 0! Mọi HLV phải xả sạch 4 Chip Phase 1 trước Deadline GW19!`
@@ -1855,7 +1855,43 @@
     }
     function openHaoTamModal() { document.getElementById('haotam-modal').classList.remove('hidden'); }
     function closeHaoTamModal() { document.getElementById('haotam-modal').classList.add('hidden'); }
-    function openSamsungModal() { document.getElementById('samsung-modal').classList.remove('hidden'); }
+    function openSamsungModal() {
+      const modal = document.getElementById('samsung-modal');
+      if (!modal) return;
+      if (DATA && DATA.league_124) {
+        const l = DATA.league_124;
+        const ninh = l.find(x => x.team === 'Ninh SS') || l[0];
+        const t2Sorted = [...l].sort((a, b) => (b.turn2_pts || 0) - (a.turn2_pts || 0) || b.total - a.total);
+        const t2Rank = t2Sorted.findIndex(x => x.team === ninh.team) + 1;
+        const t2Top = t2Sorted[0]?.turn2_pts || 0;
+        const t2GapTop = Math.max(0, t2Top - (ninh.turn2_pts || 0));
+        const ovSorted = [...l].sort((a, b) => b.total - a.total);
+        const ovRank = ovSorted.findIndex(x => x.team === ninh.team) + 1;
+        const minTotal = ovSorted[ovSorted.length - 1]?.total || 0;
+        const gapBottom = Math.max(0, ninh.total - minTotal);
+        const isHighFlying = t2Rank <= 3;
+
+        document.getElementById('samsung-modal-icon').textContent = isHighFlying ? '🚀' : '💙';
+        document.getElementById('samsung-modal-title').textContent = isHighFlying
+          ? 'HIỆU ỨNG XANH SAMSUNG — TỪ CHỐNG CHÌM THÀNH PHI THUYỀN'
+          : 'HỖ TRỢ MÀU XANH SAMSUNG CHỐNG CHÌM';
+        document.getElementById('samsung-modal-intro').innerHTML = isHighFlying
+          ? `Tưởng cấp màu <b class="text-blue-400">Xanh Samsung</b> cho <b>Ninh SS (HLV Ninh)</b> dễ tìm mình ở nửa dưới, ai ngờ đổi màu phong thủy xong anh Ninh bật chế độ <b>Galaxy Ultra</b>, leo thẳng lên <b class="text-emerald-400">Top ${t2Rank} Chặng 2</b>!`
+          : `Theo nguyện vọng thoát kiếp màu xám nhạt nhòa, BTC cấp riêng màu <b class="text-blue-400">Xanh Samsung</b> cho <b>Ninh SS (HLV Ninh)</b> dễ nhận diện trên bảng xếp hạng!`;
+        document.getElementById('samsung-modal-stats').innerHTML = `
+          <p>🏆 <b>Kỷ lục giải:</b> Nổ to nhất 1 vòng — <b class="text-amber-300">${ninh.best_gw}đ (GW${ninh.best_gw_num})</b></p>
+          <p>🔥 <b>Chặng 2 (GW11–GW${DATA.current_gw}):</b> Hạng <b class="text-blue-400">#${t2Rank} (${ninh.turn2_pts || 0}đ)</b> — ${t2GapTop === 0 ? '<b class="text-emerald-400">đang dẫn đầu Chặng 2!</b>' : `chỉ kém đỉnh #1 đúng <b>${t2GapTop}đ</b>!`}</p>
+          <p>🌍 <b>Tổng toàn mùa:</b> Hạng <b class="text-white">#${ovRank} (${ninh.total}đ)</b> — bỏ xa đáy bảng <b class="text-emerald-400">+${gapBottom}đ</b>!</p>
+        `;
+        document.getElementById('samsung-modal-quote').textContent = isHighFlying
+          ? '"Phong độ là nhất thời, màu Xanh Samsung là đẳng cấp — anh em Top trên giữ ghế cho chặt kẻo anh Ninh vượt mặt!"'
+          : '"Cố lên anh Ninh, bật chế độ sạc nhanh Samsung để sớm quay lại đường đua Top trên nhé!"';
+        document.getElementById('samsung-modal-btn').textContent = isHighFlying
+          ? 'Đóng Lại Kẻo Anh Ninh Phổng Mũi 😎'
+          : 'Đóng Lại Kẻo Anh Ninh Tự Ái 😅';
+      }
+      modal.classList.remove('hidden');
+    }
     function closeSamsungModal() { document.getElementById('samsung-modal').classList.add('hidden'); }
 
     window.addEventListener('DOMContentLoaded', () => {
