@@ -1873,22 +1873,22 @@
 
         document.getElementById('samsung-modal-icon').textContent = isHighFlying ? '🚀' : '🔋';
         document.getElementById('samsung-modal-title').textContent = isHighFlying
-          ? 'HỒ SƠ XANH SAMSUNG — ĐỀ NGHỊ CHECK VAR PHONG THỦY'
-          : 'HỒ SƠ XANH SAMSUNG — CHẾ ĐỘ TIẾT KIỆM PIN';
+          ? 'XANH SAMSUNG — ĐÚNG LÀ "ĂN MAY CÓ HỆ THỐNG"'
+          : 'XANH SAMSUNG — TÍN HIỆU HƠI YẾU, MỜI ANH RA BAN CÔNG';
         document.getElementById('samsung-modal-intro').innerHTML = isHighFlying
-          ? `BTC cấp màu <b class="text-blue-400">Xanh Samsung</b> để anh em dễ nhận diện, ai ngờ <b>Ninh SS (HLV Ninh)</b> bật chế độ <b>Galaxy Ultra</b> leo thẳng <b class="text-emerald-400">Top ${t2Rank} Chặng 2</b> — đề nghị kiểm tra phong thủy gấp!`
-          : `BTC cấp riêng màu <b class="text-blue-400">Xanh Samsung</b> cho <b>Ninh SS (HLV Ninh)</b> dễ bắt sóng trên radar, mà dạo này tín hiệu hơi yếu — chắc đang bật chế độ <b>Tiết Kiệm Pin</b> giấu bài chờ vòng cuối!`;
+          ? `Tưởng cấp màu <b class="text-blue-400">Xanh Samsung</b> cho <b>Ninh SS (HLV Ninh)</b> dễ nhìn thấy mình trên bảng, ai ngờ đổi màu phong thủy xong anh đá như lên đồng, chễm chệ <b class="text-emerald-400">Top ${t2Rank} Chặng 2</b> — anh em đang nghi có "tay trong" ở BTC!`
+          : `BTC ưu ái cấp riêng màu <b class="text-blue-400">Xanh Samsung</b> cho <b>Ninh SS (HLV Ninh)</b> nổi bần bật, mà dạo này anh đá cứ từ tốn quá — chắc đang nhường anh em đi trước một đoạn cho giải nó kịch tính!`;
         document.getElementById('samsung-modal-stats').innerHTML = `
-          <p>🏆 <b>Kỷ lục giải:</b> Nổ to nhất 1 vòng — <b class="text-amber-300">${ninh.best_gw}đ (GW${ninh.best_gw_num})</b></p>
-          <p>🔥 <b>Chặng 2 (GW11–GW${DATA.current_gw}):</b> Hạng <b class="text-blue-400">#${t2Rank} (${ninh.turn2_pts || 0}đ)</b> — ${t2GapTop === 0 ? '<b class="text-emerald-400">đang dẫn đầu Chặng 2!</b>' : `chỉ kém đỉnh #1 đúng <b>${t2GapTop}đ</b>!`}</p>
-          <p>🌍 <b>Tổng toàn mùa:</b> Hạng <b class="text-white">#${ovRank} (${ninh.total}đ)</b> — cách đáy bảng <b class="text-emerald-400">+${gapBottom}đ</b>!</p>
+          <p>🏆 <b>Vốn liếng để đời:</b> Vẫn hay nhắc kỷ lục <b class="text-amber-300">${ninh.best_gw}đ (GW${ninh.best_gw_num})</b></p>
+          <p>🔥 <b>Chặng 2 (GW11–GW${DATA.current_gw}):</b> Hạng <b class="text-blue-400">#${t2Rank} (${ninh.turn2_pts || 0}đ)</b> — ${t2GapTop === 0 ? '<b class="text-emerald-400">đang ngồi mâm trên dẫn đầu!</b>' : `chỉ kém đỉnh #1 đúng <b>${t2GapTop}đ</b>!`}</p>
+          <p>🌍 <b>Tổng toàn mùa:</b> Hạng <b class="text-white">#${ovRank} (${ninh.total}đ)</b> — tạm bỏ xa đáy bảng <b class="text-emerald-400">+${gapBottom}đ</b>!</p>
         `;
         document.getElementById('samsung-modal-quote').textContent = isHighFlying
-          ? '"Đá thế này ai chơi lại anh Ninh — chỉ lo pin Samsung nóng máy tụt nhanh ở mấy vòng quyết định thôi!"'
-          : '"Không sao anh Ninh ơi, cứ cắm sạc nhanh 45W đi rồi vòng sau lại lên sóng Top trên với anh em!"';
+          ? '"Khen anh Ninh đá hay thì thừa, mà bảo anh ăn rùa thì lại sợ anh dỗi — thôi cứ để mấy vòng cuối xem pin Samsung có trụ nổi qua mùa đông Hà Nội không nhé!"'
+          : '"Cũng gọi là có tiếng nổ to từ đầu mùa đấy, nhưng mà sống bằng hoài niệm mãi sao được anh Ninh ơi — vòng sau nhớ mang giày ra sân nhé!"';
         document.getElementById('samsung-modal-btn').textContent = isHighFlying
-          ? 'Đóng Lại & Chờ Check VAR 😅'
-          : 'Đóng Lại Để Anh Ninh Cắm Sạc 🔋';
+          ? 'Đóng Lại — Anh Ninh Đừng Cười Thầm Nhé 😏'
+          : 'Thôi Đóng Lại, Nói Nữa Anh Lại Bảo "Do Đen" 😅';
       }
       modal.classList.remove('hidden');
     }
