@@ -573,16 +573,16 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <!-- RADAR CHART -->
         <div class="lg:col-span-6 vip-card rounded-2xl p-4 sm:p-5">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+          <div class="flex flex-col gap-3 mb-4">
             <div>
               <h2 class="text-sm font-extrabold text-white flex items-center gap-2">
                 <i class="fa-solid fa-chart-radar text-cyan-400"></i> RADAR SO SÁNH ĐA CHIỀU
               </h2>
-              <p class="text-[11px] text-slate-400">Chọn bất kỳ 2 ngôi sao nào để đối chiếu 5 chỉ số nền tảng</p>
+              <p class="text-[11px] text-slate-400 mt-0.5">Chọn bất kỳ 2 ngôi sao nào để đối chiếu 5 chỉ số nền tảng</p>
             </div>
-            <div class="flex space-x-1.5 text-xs">
-              <select id="radar-player-1" onchange="updateComparison()" class="bg-slate-900 text-cyan-400 font-bold border border-slate-700 rounded-lg px-2 py-1 text-xs"></select>
-              <select id="radar-player-2" onchange="updateComparison()" class="bg-slate-900 text-emerald-400 font-bold border border-slate-700 rounded-lg px-2 py-1 text-xs"></select>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 w-full text-xs">
+              <select id="radar-player-1" onchange="updateComparison()" class="w-full bg-slate-900 text-cyan-400 font-bold border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs"></select>
+              <select id="radar-player-2" onchange="updateComparison()" class="w-full bg-slate-900 text-emerald-400 font-bold border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs"></select>
             </div>
           </div>
           <div class="w-full h-64 sm:h-72"><canvas id="marketRadarCanvas"></canvas></div>
