@@ -997,14 +997,34 @@
 
       const visibleCount = teams.filter(t => chartVisibility.turn[t] !== false).length;
 
+      // Compute stage-specific cumulative ranks (reset from 0 at startIdx) when metric === 'rank'
+      const stageRankMap = {};
+      if (metric === 'rank' && !(stage === 'turn2' && DATA.current_gw < 11)) {
+        teams.forEach(t => { stageRankMap[t] = []; });
+        for (let g = startIdx; g < endIdx; g++) {
+          const scored = teams.map(t => {
+            const prog = DATA.progression?.[t] || [];
+            const base = startIdx > 0 ? (prog[startIdx - 1] || 0) : 0;
+            const cur = prog[g] || 0;
+            return { team: t, turnPts: cur - base, totalPts: cur };
+          });
+          scored.sort((a, b) => b.turnPts - a.turnPts || b.totalPts - a.totalPts);
+          scored.forEach((item, rankIdx) => {
+            stageRankMap[item.team].push(rankIdx + 1);
+          });
+        }
+      }
+
       const datasets = teams.map((team, idx) => {
         const col = TEAM_COLOR_MAP[team] || '#94a3b8';
         const isVis = chartVisibility.turn[team] !== false;
         let rawData = [];
         if (stage === 'turn2' && DATA.current_gw < 11) {
           rawData = [metric === 'rank' ? 1 : 0];
+        } else if (metric === 'rank') {
+          rawData = stageRankMap[team] || [];
         } else {
-          const source = metric === 'rank' ? DATA.rank_progression[team] : (DATA.gw_points_progression ? DATA.gw_points_progression[team] : []);
+          const source = DATA.gw_points_progression ? DATA.gw_points_progression[team] : [];
           rawData = (source || []).slice(startIdx, endIdx);
         }
 
