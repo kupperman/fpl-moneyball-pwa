@@ -1003,7 +1003,7 @@
         teams.forEach(t => { stageRankMap[t] = []; });
         for (let g = startIdx; g < endIdx; g++) {
           const scored = teams.map(t => {
-            const prog = DATA.progression?.[t] || [];
+            const prog = DATA.points_progression?.[t] || [];
             const base = startIdx > 0 ? (prog[startIdx - 1] || 0) : 0;
             const cur = prog[g] || 0;
             return { team: t, turnPts: cur - base, totalPts: cur };
