@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14 01:57 UTC",
+  "updated_at": "2026-12-14 17:29 UTC",
   "current_gw": 15,
   "next_gw": 16,
   "next_deadline": "2026-12-19T11:00:00Z",
@@ -241,7 +241,7 @@
             "form": 3.0,
             "xgi_90": 0.2,
             "ict": 81.4,
-            "selected_by": 24.4,
+            "selected_by": 24.3,
             "pos": "DEF",
             "is_captain": false,
             "is_vc": false,
@@ -258,7 +258,7 @@
             "form": 1.0,
             "xgi_90": 0.06,
             "ict": 34.6,
-            "selected_by": 19.6,
+            "selected_by": 19.3,
             "pos": "DEF",
             "is_captain": false,
             "is_vc": false,
@@ -311,7 +311,7 @@
             "form": 7.2,
             "xgi_90": 0.51,
             "ict": 129.4,
-            "selected_by": 36.3,
+            "selected_by": 36.4,
             "pos": "MID",
             "is_captain": false,
             "is_vc": false,
@@ -362,7 +362,7 @@
             "form": 4.4,
             "xgi_90": 0.55,
             "ict": 124.2,
-            "selected_by": 48.1,
+            "selected_by": 48.2,
             "pos": "MID",
             "is_captain": false,
             "is_vc": false,
@@ -381,7 +381,7 @@
             "form": 6.2,
             "xgi_90": 0.84,
             "ict": 119.4,
-            "selected_by": 77.8,
+            "selected_by": 77.9,
             "pos": "FWD",
             "is_captain": false,
             "is_vc": true,
@@ -398,7 +398,7 @@
             "form": 5.4,
             "xgi_90": 0.63,
             "ict": 81.8,
-            "selected_by": 31.3,
+            "selected_by": 31.5,
             "pos": "FWD",
             "is_captain": false,
             "is_vc": false,
@@ -418,7 +418,7 @@
           "form": 5.0,
           "xgi_90": 0.0,
           "ict": 48.8,
-          "selected_by": 14.3,
+          "selected_by": 14.2,
           "pos": "GKP",
           "is_captain": false,
           "is_vc": false,
@@ -435,7 +435,7 @@
           "form": 4.2,
           "xgi_90": 0.33,
           "ict": 110.8,
-          "selected_by": 7.2,
+          "selected_by": 7.1,
           "pos": "MID",
           "is_captain": false,
           "is_vc": false,
@@ -452,7 +452,7 @@
           "form": 3.8,
           "xgi_90": 0.54,
           "ict": 98.2,
-          "selected_by": 30.9,
+          "selected_by": 31.0,
           "pos": "FWD",
           "is_captain": false,
           "is_vc": false,
@@ -530,7 +530,7 @@
             "form": 5.0,
             "xgi_90": 0.15,
             "ict": 67.8,
-            "selected_by": 17.5,
+            "selected_by": 17.6,
             "pos": "DEF",
             "is_captain": false,
             "is_vc": false,
@@ -547,7 +547,7 @@
             "form": 3.0,
             "xgi_90": 0.2,
             "ict": 81.4,
-            "selected_by": 24.4,
+            "selected_by": 24.3,
             "pos": "DEF",
             "is_captain": false,
             "is_vc": false,
@@ -566,7 +566,7 @@
             "form": 0.6,
             "xgi_90": 0.59,
             "ict": 86.6,
-            "selected_by": 19.6,
+            "selected_by": 19.4,
             "pos": "MID",
             "is_captain": false,
             "is_vc": false,
@@ -583,7 +583,7 @@
             "form": 4.4,
             "xgi_90": 0.41,
             "ict": 110.4,
-            "selected_by": 40.8,
+            "selected_by": 40.9,
             "pos": "MID",
             "is_captain": false,
             "is_vc": false,
@@ -600,7 +600,7 @@
             "form": 5.0,
             "xgi_90": 0.55,
             "ict": 96.5,
-            "selected_by": 15.0,
+            "selected_by": 15.3,
             "pos": "MID",
             "is_captain": false,
             "is_vc": false,
@@ -634,7 +634,7 @@
             "form": 7.2,
             "xgi_90": 0.51,
             "ict": 129.4,
-            "selected_by": 36.3,
+            "selected_by": 36.4,
             "pos": "MID",
             "is_captain": false,
             "is_vc": false,
@@ -653,7 +653,7 @@
             "form": 6.2,
             "xgi_90": 0.84,
             "ict": 119.4,
-            "selected_by": 77.8,
+            "selected_by": 77.9,
             "pos": "FWD",
             "is_captain": false,
             "is_vc": false,
@@ -690,7 +690,7 @@
           "form": 5.0,
           "xgi_90": 0.0,
           "ict": 48.8,
-          "selected_by": 14.3,
+          "selected_by": 14.2,
           "pos": "GKP",
           "is_captain": false,
           "is_vc": false,
@@ -724,7 +724,7 @@
           "form": 3.8,
           "xgi_90": 0.54,
           "ict": 98.2,
-          "selected_by": 30.9,
+          "selected_by": 31.0,
           "pos": "FWD",
           "is_captain": false,
           "is_vc": false,
@@ -766,7 +766,7 @@
             "form": 5.0,
             "xgi_90": 0.0,
             "ict": 48.8,
-            "selected_by": 14.3,
+            "selected_by": 14.2,
             "pos": "GKP",
             "is_captain": false,
             "is_vc": false,
@@ -785,7 +785,7 @@
             "form": 3.0,
             "xgi_90": 0.2,
             "ict": 81.4,
-            "selected_by": 24.4,
+            "selected_by": 24.3,
             "pos": "DEF",
             "is_captain": false,
             "is_vc": false,
@@ -802,7 +802,7 @@
             "form": 5.0,
             "xgi_90": 0.15,
             "ict": 67.8,
-            "selected_by": 17.5,
+            "selected_by": 17.6,
             "pos": "DEF",
             "is_captain": false,
             "is_vc": false,
@@ -838,7 +838,7 @@
             "form": 4.4,
             "xgi_90": 0.55,
             "ict": 124.2,
-            "selected_by": 48.1,
+            "selected_by": 48.2,
             "pos": "MID",
             "is_captain": false,
             "is_vc": false,
@@ -855,7 +855,7 @@
             "form": 4.6,
             "xgi_90": 0.58,
             "ict": 113.5,
-            "selected_by": 36.6,
+            "selected_by": 36.7,
             "pos": "MID",
             "is_captain": false,
             "is_vc": false,
@@ -889,7 +889,7 @@
             "form": 7.2,
             "xgi_90": 0.51,
             "ict": 129.4,
-            "selected_by": 36.3,
+            "selected_by": 36.4,
             "pos": "MID",
             "is_captain": false,
             "is_vc": false,
@@ -908,7 +908,7 @@
             "form": 5.4,
             "xgi_90": 0.63,
             "ict": 81.8,
-            "selected_by": 31.3,
+            "selected_by": 31.5,
             "pos": "FWD",
             "is_captain": false,
             "is_vc": false,
@@ -925,7 +925,7 @@
             "form": 3.8,
             "xgi_90": 0.54,
             "ict": 98.2,
-            "selected_by": 30.9,
+            "selected_by": 31.0,
             "pos": "FWD",
             "is_captain": false,
             "is_vc": false,
@@ -942,7 +942,7 @@
             "form": 6.2,
             "xgi_90": 0.84,
             "ict": 119.4,
-            "selected_by": 77.8,
+            "selected_by": 77.9,
             "pos": "FWD",
             "is_captain": true,
             "is_vc": false,
@@ -996,7 +996,7 @@
           "form": -0.2,
           "xgi_90": 0.03,
           "ict": 36.6,
-          "selected_by": 11.2,
+          "selected_by": 11.1,
           "pos": "DEF",
           "is_captain": false,
           "is_vc": false,
@@ -1013,7 +1013,7 @@
           "form": 7.0,
           "xgi_90": 0.14,
           "ict": 55.2,
-          "selected_by": 10.1,
+          "selected_by": 10.3,
           "pos": "DEF",
           "is_captain": false,
           "is_vc": false,
@@ -1091,7 +1091,7 @@
             "form": 1.0,
             "xgi_90": 0.06,
             "ict": 34.6,
-            "selected_by": 19.6,
+            "selected_by": 19.3,
             "pos": "DEF",
             "is_captain": false,
             "is_vc": false,
@@ -1110,7 +1110,7 @@
             "form": 5.0,
             "xgi_90": 0.55,
             "ict": 96.5,
-            "selected_by": 15.0,
+            "selected_by": 15.3,
             "pos": "MID",
             "is_captain": false,
             "is_vc": false,
@@ -1127,7 +1127,7 @@
             "form": 7.2,
             "xgi_90": 0.51,
             "ict": 129.4,
-            "selected_by": 36.3,
+            "selected_by": 36.4,
             "pos": "MID",
             "is_captain": false,
             "is_vc": true,
@@ -1161,7 +1161,7 @@
             "form": 4.4,
             "xgi_90": 0.55,
             "ict": 124.2,
-            "selected_by": 48.1,
+            "selected_by": 48.2,
             "pos": "MID",
             "is_captain": false,
             "is_vc": false,
@@ -1180,7 +1180,7 @@
             "form": 6.2,
             "xgi_90": 0.84,
             "ict": 119.4,
-            "selected_by": 77.8,
+            "selected_by": 77.9,
             "pos": "FWD",
             "is_captain": true,
             "is_vc": false,
@@ -1197,7 +1197,7 @@
             "form": 5.4,
             "xgi_90": 0.63,
             "ict": 81.8,
-            "selected_by": 31.3,
+            "selected_by": 31.5,
             "pos": "FWD",
             "is_captain": false,
             "is_vc": false,
@@ -1214,7 +1214,7 @@
             "form": 3.8,
             "xgi_90": 0.54,
             "ict": 98.2,
-            "selected_by": 30.9,
+            "selected_by": 31.0,
             "pos": "FWD",
             "is_captain": false,
             "is_vc": false,
@@ -1251,7 +1251,7 @@
           "form": 4.4,
           "xgi_90": 0.41,
           "ict": 110.4,
-          "selected_by": 40.8,
+          "selected_by": 40.9,
           "pos": "MID",
           "is_captain": false,
           "is_vc": false,
@@ -1329,7 +1329,7 @@
             "form": 3.8,
             "xgi_90": 0.14,
             "ict": 52.1,
-            "selected_by": 13.3,
+            "selected_by": 13.4,
             "pos": "DEF",
             "is_captain": false,
             "is_vc": false,
@@ -1346,7 +1346,7 @@
             "form": 3.0,
             "xgi_90": 0.2,
             "ict": 81.4,
-            "selected_by": 24.4,
+            "selected_by": 24.3,
             "pos": "DEF",
             "is_captain": false,
             "is_vc": false,
@@ -1416,7 +1416,7 @@
             "form": 7.2,
             "xgi_90": 0.51,
             "ict": 129.4,
-            "selected_by": 36.3,
+            "selected_by": 36.4,
             "pos": "MID",
             "is_captain": false,
             "is_vc": true,
@@ -1433,7 +1433,7 @@
             "form": 5.2,
             "xgi_90": 0.64,
             "ict": 135.7,
-            "selected_by": 21.2,
+            "selected_by": 21.1,
             "pos": "MID",
             "is_captain": false,
             "is_vc": false,
@@ -1486,7 +1486,7 @@
             "form": 6.2,
             "xgi_90": 0.84,
             "ict": 119.4,
-            "selected_by": 77.8,
+            "selected_by": 77.9,
             "pos": "FWD",
             "is_captain": false,
             "is_vc": false,
@@ -1540,7 +1540,7 @@
           "form": 5.4,
           "xgi_90": 0.22,
           "ict": 40.0,
-          "selected_by": 1.9,
+          "selected_by": 2.0,
           "pos": "DEF",
           "is_captain": false,
           "is_vc": false,
@@ -1601,7 +1601,7 @@
             "form": 3.2,
             "xgi_90": 0.16,
             "ict": 66.3,
-            "selected_by": 29.3,
+            "selected_by": 29.4,
             "pos": "DEF",
             "is_captain": false,
             "is_vc": false,
@@ -1618,7 +1618,7 @@
             "form": 3.2,
             "xgi_90": 0.14,
             "ict": 44.7,
-            "selected_by": 11.6,
+            "selected_by": 11.5,
             "pos": "DEF",
             "is_captain": false,
             "is_vc": false,
@@ -1652,7 +1652,7 @@
             "form": 3.0,
             "xgi_90": 0.2,
             "ict": 81.4,
-            "selected_by": 24.4,
+            "selected_by": 24.3,
             "pos": "DEF",
             "is_captain": false,
             "is_vc": true,
@@ -1741,7 +1741,7 @@
             "form": 5.4,
             "xgi_90": 0.63,
             "ict": 81.8,
-            "selected_by": 31.3,
+            "selected_by": 31.5,
             "pos": "FWD",
             "is_captain": false,
             "is_vc": false,
@@ -1758,7 +1758,7 @@
             "form": 6.2,
             "xgi_90": 0.84,
             "ict": 119.4,
-            "selected_by": 77.8,
+            "selected_by": 77.9,
             "pos": "FWD",
             "is_captain": true,
             "is_vc": false,
@@ -1812,7 +1812,7 @@
           "form": 7.0,
           "xgi_90": 0.14,
           "ict": 55.2,
-          "selected_by": 10.1,
+          "selected_by": 10.3,
           "pos": "DEF",
           "is_captain": false,
           "is_vc": false,
@@ -1829,7 +1829,7 @@
           "form": 4.6,
           "xgi_90": 0.58,
           "ict": 113.5,
-          "selected_by": 36.6,
+          "selected_by": 36.7,
           "pos": "MID",
           "is_captain": false,
           "is_vc": false,
@@ -1890,7 +1890,7 @@
             "form": 1.0,
             "xgi_90": 0.06,
             "ict": 34.6,
-            "selected_by": 19.6,
+            "selected_by": 19.3,
             "pos": "DEF",
             "is_captain": false,
             "is_vc": false,
@@ -1943,7 +1943,7 @@
             "form": 7.2,
             "xgi_90": 0.51,
             "ict": 129.4,
-            "selected_by": 36.3,
+            "selected_by": 36.4,
             "pos": "MID",
             "is_captain": false,
             "is_vc": false,
@@ -1994,7 +1994,7 @@
             "form": 2.0,
             "xgi_90": 0.42,
             "ict": 57.5,
-            "selected_by": 7.6,
+            "selected_by": 7.5,
             "pos": "MID",
             "is_captain": false,
             "is_vc": false,
@@ -2013,7 +2013,7 @@
             "form": 2.6,
             "xgi_90": 0.65,
             "ict": 91.2,
-            "selected_by": 27.5,
+            "selected_by": 27.2,
             "pos": "FWD",
             "is_captain": false,
             "is_vc": true,
@@ -2030,7 +2030,7 @@
             "form": 6.2,
             "xgi_90": 0.84,
             "ict": 119.4,
-            "selected_by": 77.8,
+            "selected_by": 77.9,
             "pos": "FWD",
             "is_captain": true,
             "is_vc": false,
@@ -2067,7 +2067,7 @@
           "form": 3.8,
           "xgi_90": 0.54,
           "ict": 98.2,
-          "selected_by": 30.9,
+          "selected_by": 31.0,
           "pos": "FWD",
           "is_captain": false,
           "is_vc": false,
@@ -2319,7 +2319,7 @@
             "form": 5.0,
             "xgi_90": 0.0,
             "ict": 48.8,
-            "selected_by": 14.3,
+            "selected_by": 14.2,
             "pos": "GKP",
             "is_captain": false,
             "is_vc": false,
@@ -2338,7 +2338,7 @@
             "form": 3.0,
             "xgi_90": 0.2,
             "ict": 81.4,
-            "selected_by": 24.4,
+            "selected_by": 24.3,
             "pos": "DEF",
             "is_captain": false,
             "is_vc": false,
@@ -2372,7 +2372,7 @@
             "form": 5.0,
             "xgi_90": 0.15,
             "ict": 67.8,
-            "selected_by": 17.5,
+            "selected_by": 17.6,
             "pos": "DEF",
             "is_captain": false,
             "is_vc": false,
@@ -2391,7 +2391,7 @@
             "form": 2.0,
             "xgi_90": 0.42,
             "ict": 57.5,
-            "selected_by": 7.6,
+            "selected_by": 7.5,
             "pos": "MID",
             "is_captain": false,
             "is_vc": false,
@@ -2408,7 +2408,7 @@
             "form": 4.4,
             "xgi_90": 0.41,
             "ict": 110.4,
-            "selected_by": 40.8,
+            "selected_by": 40.9,
             "pos": "MID",
             "is_captain": false,
             "is_vc": true,
@@ -2425,7 +2425,7 @@
             "form": 4.6,
             "xgi_90": 0.58,
             "ict": 113.5,
-            "selected_by": 36.6,
+            "selected_by": 36.7,
             "pos": "MID",
             "is_captain": false,
             "is_vc": false,
@@ -2442,7 +2442,7 @@
             "form": 4.4,
             "xgi_90": 0.55,
             "ict": 124.2,
-            "selected_by": 48.1,
+            "selected_by": 48.2,
             "pos": "MID",
             "is_captain": false,
             "is_vc": false,
@@ -2461,7 +2461,7 @@
             "form": 6.2,
             "xgi_90": 0.84,
             "ict": 119.4,
-            "selected_by": 77.8,
+            "selected_by": 77.9,
             "pos": "FWD",
             "is_captain": true,
             "is_vc": false,
@@ -2478,7 +2478,7 @@
             "form": 5.4,
             "xgi_90": 0.63,
             "ict": 81.8,
-            "selected_by": 31.3,
+            "selected_by": 31.5,
             "pos": "FWD",
             "is_captain": false,
             "is_vc": false,
@@ -2495,7 +2495,7 @@
             "form": 3.8,
             "xgi_90": 0.54,
             "ict": 98.2,
-            "selected_by": 30.9,
+            "selected_by": 31.0,
             "pos": "FWD",
             "is_captain": false,
             "is_vc": false,
@@ -2566,7 +2566,7 @@
           "form": 1.0,
           "xgi_90": 0.06,
           "ict": 34.6,
-          "selected_by": 19.6,
+          "selected_by": 19.3,
           "pos": "DEF",
           "is_captain": false,
           "is_vc": false,
@@ -2610,7 +2610,7 @@
             "form": 5.0,
             "xgi_90": 0.15,
             "ict": 67.8,
-            "selected_by": 17.5,
+            "selected_by": 17.6,
             "pos": "DEF",
             "is_captain": false,
             "is_vc": false,
@@ -2627,7 +2627,7 @@
             "form": 3.8,
             "xgi_90": 0.14,
             "ict": 52.1,
-            "selected_by": 13.3,
+            "selected_by": 13.4,
             "pos": "DEF",
             "is_captain": false,
             "is_vc": false,
@@ -2680,7 +2680,7 @@
             "form": 4.4,
             "xgi_90": 0.41,
             "ict": 110.4,
-            "selected_by": 40.8,
+            "selected_by": 40.9,
             "pos": "MID",
             "is_captain": false,
             "is_vc": false,
@@ -2697,7 +2697,7 @@
             "form": 3.6,
             "xgi_90": 0.36,
             "ict": 104.9,
-            "selected_by": 16.7,
+            "selected_by": 16.8,
             "pos": "MID",
             "is_captain": false,
             "is_vc": true,
@@ -2750,7 +2750,7 @@
             "form": 5.4,
             "xgi_90": 0.63,
             "ict": 81.8,
-            "selected_by": 31.3,
+            "selected_by": 31.5,
             "pos": "FWD",
             "is_captain": false,
             "is_vc": false,
@@ -2767,7 +2767,7 @@
             "form": 6.2,
             "xgi_90": 0.84,
             "ict": 119.4,
-            "selected_by": 77.8,
+            "selected_by": 77.9,
             "pos": "FWD",
             "is_captain": true,
             "is_vc": false,
@@ -2916,7 +2916,7 @@
             "form": 2.6,
             "xgi_90": 0.09,
             "ict": 57.0,
-            "selected_by": 14.3,
+            "selected_by": 14.1,
             "pos": "DEF",
             "is_captain": false,
             "is_vc": false,
@@ -2952,7 +2952,7 @@
             "form": 5.2,
             "xgi_90": 0.64,
             "ict": 135.7,
-            "selected_by": 21.2,
+            "selected_by": 21.1,
             "pos": "MID",
             "is_captain": false,
             "is_vc": false,
@@ -2969,7 +2969,7 @@
             "form": 4.6,
             "xgi_90": 0.58,
             "ict": 113.5,
-            "selected_by": 36.6,
+            "selected_by": 36.7,
             "pos": "MID",
             "is_captain": false,
             "is_vc": false,
@@ -3022,7 +3022,7 @@
             "form": 2.6,
             "xgi_90": 0.65,
             "ict": 91.2,
-            "selected_by": 27.5,
+            "selected_by": 27.2,
             "pos": "FWD",
             "is_captain": false,
             "is_vc": false,
@@ -3039,7 +3039,7 @@
             "form": 6.2,
             "xgi_90": 0.84,
             "ict": 119.4,
-            "selected_by": 77.8,
+            "selected_by": 77.9,
             "pos": "FWD",
             "is_captain": true,
             "is_vc": false,
@@ -3154,7 +3154,7 @@
             "form": 3.8,
             "xgi_90": 0.14,
             "ict": 52.1,
-            "selected_by": 13.3,
+            "selected_by": 13.4,
             "pos": "DEF",
             "is_captain": false,
             "is_vc": false,
@@ -3171,7 +3171,7 @@
             "form": 3.0,
             "xgi_90": 0.2,
             "ict": 81.4,
-            "selected_by": 24.4,
+            "selected_by": 24.3,
             "pos": "DEF",
             "is_captain": false,
             "is_vc": false,
@@ -3241,7 +3241,7 @@
             "form": 7.2,
             "xgi_90": 0.51,
             "ict": 129.4,
-            "selected_by": 36.3,
+            "selected_by": 36.4,
             "pos": "MID",
             "is_captain": false,
             "is_vc": true,
@@ -3258,7 +3258,7 @@
             "form": 5.2,
             "xgi_90": 0.64,
             "ict": 135.7,
-            "selected_by": 21.2,
+            "selected_by": 21.1,
             "pos": "MID",
             "is_captain": false,
             "is_vc": false,
@@ -3311,7 +3311,7 @@
             "form": 6.2,
             "xgi_90": 0.84,
             "ict": 119.4,
-            "selected_by": 77.8,
+            "selected_by": 77.9,
             "pos": "FWD",
             "is_captain": false,
             "is_vc": false,
@@ -3365,7 +3365,7 @@
           "form": 5.4,
           "xgi_90": 0.22,
           "ict": 40.0,
-          "selected_by": 1.9,
+          "selected_by": 2.0,
           "pos": "DEF",
           "is_captain": false,
           "is_vc": false,
@@ -3426,7 +3426,7 @@
             "form": 1.0,
             "xgi_90": 0.06,
             "ict": 34.6,
-            "selected_by": 19.6,
+            "selected_by": 19.3,
             "pos": "DEF",
             "is_captain": false,
             "is_vc": false,
@@ -3460,7 +3460,7 @@
             "form": 5.0,
             "xgi_90": 0.15,
             "ict": 67.8,
-            "selected_by": 17.5,
+            "selected_by": 17.6,
             "pos": "DEF",
             "is_captain": false,
             "is_vc": false,
@@ -3513,7 +3513,7 @@
             "form": 4.4,
             "xgi_90": 0.41,
             "ict": 110.4,
-            "selected_by": 40.8,
+            "selected_by": 40.9,
             "pos": "MID",
             "is_captain": false,
             "is_vc": false,
@@ -3549,7 +3549,7 @@
             "form": 3.8,
             "xgi_90": 0.71,
             "ict": 106.2,
-            "selected_by": 11.5,
+            "selected_by": 11.4,
             "pos": "FWD",
             "is_captain": false,
             "is_vc": false,
@@ -3566,7 +3566,7 @@
             "form": 3.8,
             "xgi_90": 0.54,
             "ict": 98.2,
-            "selected_by": 30.9,
+            "selected_by": 31.0,
             "pos": "FWD",
             "is_captain": false,
             "is_vc": false,
@@ -3583,7 +3583,7 @@
             "form": 6.2,
             "xgi_90": 0.84,
             "ict": 119.4,
-            "selected_by": 77.8,
+            "selected_by": 77.9,
             "pos": "FWD",
             "is_captain": true,
             "is_vc": false,
@@ -3620,7 +3620,7 @@
           "form": 7.0,
           "xgi_90": 0.14,
           "ict": 55.2,
-          "selected_by": 10.1,
+          "selected_by": 10.3,
           "pos": "DEF",
           "is_captain": false,
           "is_vc": false,
@@ -3654,7 +3654,7 @@
           "form": 0.6,
           "xgi_90": 0.59,
           "ict": 86.6,
-          "selected_by": 19.6,
+          "selected_by": 19.4,
           "pos": "MID",
           "is_captain": false,
           "is_vc": false,
@@ -3698,7 +3698,7 @@
             "form": -0.2,
             "xgi_90": 0.03,
             "ict": 36.6,
-            "selected_by": 11.2,
+            "selected_by": 11.1,
             "pos": "DEF",
             "is_captain": false,
             "is_vc": false,
@@ -3749,7 +3749,7 @@
             "form": 3.0,
             "xgi_90": 0.37,
             "ict": 26.9,
-            "selected_by": 7.6,
+            "selected_by": 7.5,
             "pos": "DEF",
             "is_captain": false,
             "is_vc": false,
@@ -3768,7 +3768,7 @@
             "form": 4.4,
             "xgi_90": 0.41,
             "ict": 110.4,
-            "selected_by": 40.8,
+            "selected_by": 40.9,
             "pos": "MID",
             "is_captain": false,
             "is_vc": false,
@@ -3819,7 +3819,7 @@
             "form": 5.2,
             "xgi_90": 0.64,
             "ict": 135.7,
-            "selected_by": 21.2,
+            "selected_by": 21.1,
             "pos": "MID",
             "is_captain": false,
             "is_vc": false,
@@ -3875,7 +3875,7 @@
           "form": 5.0,
           "xgi_90": 0.0,
           "ict": 48.8,
-          "selected_by": 14.3,
+          "selected_by": 14.2,
           "pos": "GKP",
           "is_captain": false,
           "is_vc": false,
@@ -3909,7 +3909,7 @@
           "form": 2.2,
           "xgi_90": 0.17,
           "ict": 57.2,
-          "selected_by": 4.5,
+          "selected_by": 4.4,
           "pos": "DEF",
           "is_captain": false,
           "is_vc": false,
@@ -3926,7 +3926,7 @@
           "form": 0.6,
           "xgi_90": 0.59,
           "ict": 86.6,
-          "selected_by": 19.6,
+          "selected_by": 19.4,
           "pos": "MID",
           "is_captain": false,
           "is_vc": false,
@@ -4640,6 +4640,66 @@
   },
   "fixtures": [
     {
+      "id": 1,
+      "team": "Arsenal",
+      "short": "ARS",
+      "avg": 2.2,
+      "avg_label": "2.2 (Cực Mềm)",
+      "strat": "Ngôi sao: Gabriel (82đ), Ødegaard (75đ)",
+      "matches": [
+        {
+          "opp": "MUN (H)",
+          "diff": 2
+        },
+        {
+          "opp": "CRY (A)",
+          "diff": 2
+        },
+        {
+          "opp": "FUL (A)",
+          "diff": 2
+        },
+        {
+          "opp": "IPS (H)",
+          "diff": 2
+        },
+        {
+          "opp": "BRE (H)",
+          "diff": 3
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "team": "Brighton",
+      "short": "BHA",
+      "avg": 2.4,
+      "avg_label": "2.4 (Rất Mềm)",
+      "strat": "Ngôi sao: Groß (92đ), De Cuyper (91đ)",
+      "matches": [
+        {
+          "opp": "IPS (H)",
+          "diff": 2
+        },
+        {
+          "opp": "FUL (A)",
+          "diff": 2
+        },
+        {
+          "opp": "TOT (A)",
+          "diff": 3
+        },
+        {
+          "opp": "MUN (H)",
+          "diff": 2
+        },
+        {
+          "opp": "BOU (H)",
+          "diff": 3
+        }
+      ]
+    },
+    {
       "id": 6,
       "team": "Chelsea",
       "short": "CHE",
@@ -4665,96 +4725,6 @@
         },
         {
           "opp": "CRY (A)",
-          "diff": 2
-        }
-      ]
-    },
-    {
-      "id": 1,
-      "team": "Arsenal",
-      "short": "ARS",
-      "avg": 2.6,
-      "avg_label": "2.6 (Khá Mềm)",
-      "strat": "Ngôi sao: Gabriel (82đ), Ødegaard (75đ)",
-      "matches": [
-        {
-          "opp": "MUN (H)",
-          "diff": 3
-        },
-        {
-          "opp": "CRY (A)",
-          "diff": 2
-        },
-        {
-          "opp": "FUL (A)",
-          "diff": 3
-        },
-        {
-          "opp": "IPS (H)",
-          "diff": 2
-        },
-        {
-          "opp": "BRE (H)",
-          "diff": 3
-        }
-      ]
-    },
-    {
-      "id": 14,
-      "team": "Liverpool",
-      "short": "LIV",
-      "avg": 2.6,
-      "avg_label": "2.6 (Khá Mềm)",
-      "strat": "Ngôi sao: Wirtz (82đ), Isak (74đ)",
-      "matches": [
-        {
-          "opp": "TOT (H)",
-          "diff": 3
-        },
-        {
-          "opp": "HUL (A)",
-          "diff": 2
-        },
-        {
-          "opp": "AVL (A)",
-          "diff": 3
-        },
-        {
-          "opp": "COV (H)",
-          "diff": 2
-        },
-        {
-          "opp": "SUN (A)",
-          "diff": 3
-        }
-      ]
-    },
-    {
-      "id": 18,
-      "team": "Nott'm Forest",
-      "short": "NFO",
-      "avg": 2.6,
-      "avg_label": "2.6 (Khá Mềm)",
-      "strat": "Ngôi sao: Gibbs-White (67đ), Murillo (53đ)",
-      "matches": [
-        {
-          "opp": "EVE (H)",
-          "diff": 3
-        },
-        {
-          "opp": "MUN (A)",
-          "diff": 3
-        },
-        {
-          "opp": "NEW (A)",
-          "diff": 3
-        },
-        {
-          "opp": "FUL (H)",
-          "diff": 2
-        },
-        {
-          "opp": "HUL (H)",
           "diff": 2
         }
       ]
@@ -4820,139 +4790,45 @@
       ]
     },
     {
-      "id": 5,
-      "team": "Brighton",
-      "short": "BHA",
+      "id": 14,
+      "team": "Liverpool",
+      "short": "LIV",
       "avg": 2.8,
       "avg_label": "2.8 (Khá Mềm)",
-      "strat": "Ngôi sao: Groß (92đ), De Cuyper (91đ)",
+      "strat": "Ngôi sao: Wirtz (82đ), Isak (74đ)",
       "matches": [
         {
-          "opp": "IPS (H)",
-          "diff": 2
-        },
-        {
-          "opp": "FUL (A)",
+          "opp": "TOT (H)",
           "diff": 3
         },
         {
-          "opp": "TOT (A)",
+          "opp": "HUL (A)",
           "diff": 3
-        },
-        {
-          "opp": "MUN (H)",
-          "diff": 3
-        },
-        {
-          "opp": "BOU (H)",
-          "diff": 3
-        }
-      ]
-    },
-    {
-      "id": 9,
-      "team": "Everton",
-      "short": "EVE",
-      "avg": 2.8,
-      "avg_label": "2.8 (Khá Mềm)",
-      "strat": "Ngôi sao: Barry (74đ), Dewsbury-Hall (71đ)",
-      "matches": [
-        {
-          "opp": "NFO (A)",
-          "diff": 2
-        },
-        {
-          "opp": "SUN (H)",
-          "diff": 2
-        },
-        {
-          "opp": "MCI (H)",
-          "diff": 4
-        },
-        {
-          "opp": "LEE (A)",
-          "diff": 3
-        },
-        {
-          "opp": "AVL (H)",
-          "diff": 3
-        }
-      ]
-    },
-    {
-      "id": 13,
-      "team": "Leeds",
-      "short": "LEE",
-      "avg": 2.8,
-      "avg_label": "2.8 (Khá Mềm)",
-      "strat": "Ngôi sao: Muharemović (79đ), Trafford (77đ)",
-      "matches": [
-        {
-          "opp": "FUL (H)",
-          "diff": 2
         },
         {
           "opp": "AVL (A)",
           "diff": 3
         },
         {
-          "opp": "HUL (A)",
+          "opp": "COV (H)",
           "diff": 2
         },
+        {
+          "opp": "SUN (A)",
+          "diff": 3
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "team": "Nott'm Forest",
+      "short": "NFO",
+      "avg": 2.8,
+      "avg_label": "2.8 (Khá Mềm)",
+      "strat": "Ngôi sao: Gibbs-White (67đ), Murillo (53đ)",
+      "matches": [
         {
           "opp": "EVE (H)",
-          "diff": 3
-        },
-        {
-          "opp": "MCI (H)",
-          "diff": 4
-        }
-      ]
-    },
-    {
-      "id": 15,
-      "team": "Man City",
-      "short": "MCI",
-      "avg": 2.8,
-      "avg_label": "2.8 (Khá Mềm)",
-      "strat": "Ngôi sao: Haaland (101đ), Gvardiol (61đ)",
-      "matches": [
-        {
-          "opp": "HUL (H)",
-          "diff": 2
-        },
-        {
-          "opp": "NEW (A)",
-          "diff": 3
-        },
-        {
-          "opp": "EVE (A)",
-          "diff": 3
-        },
-        {
-          "opp": "TOT (H)",
-          "diff": 3
-        },
-        {
-          "opp": "LEE (A)",
-          "diff": 3
-        }
-      ]
-    },
-    {
-      "id": 20,
-      "team": "Sunderland",
-      "short": "SUN",
-      "avg": 2.8,
-      "avg_label": "2.8 (Khá Mềm)",
-      "strat": "Ngôi sao: Roefs (57đ), Hume (54đ)",
-      "matches": [
-        {
-          "opp": "CRY (H)",
-          "diff": 2
-        },
-        {
-          "opp": "EVE (A)",
           "diff": 3
         },
         {
@@ -4960,41 +4836,15 @@
           "diff": 3
         },
         {
-          "opp": "HUL (H)",
-          "diff": 2
-        },
-        {
-          "opp": "LIV (H)",
-          "diff": 4
-        }
-      ]
-    },
-    {
-      "id": 10,
-      "team": "Fulham",
-      "short": "FUL",
-      "avg": 3.2,
-      "avg_label": "3.2 (Xương Xẩu)",
-      "strat": "Ngôi sao: King (50đ), Iwobi (48đ)",
-      "matches": [
-        {
-          "opp": "LEE (A)",
+          "opp": "NEW (A)",
           "diff": 3
         },
         {
-          "opp": "BHA (H)",
-          "diff": 4
-        },
-        {
-          "opp": "ARS (H)",
-          "diff": 4
-        },
-        {
-          "opp": "NFO (A)",
+          "opp": "FUL (H)",
           "diff": 2
         },
         {
-          "opp": "TOT (H)",
+          "opp": "HUL (H)",
           "diff": 3
         }
       ]
@@ -5003,17 +4853,17 @@
       "id": 7,
       "team": "Coventry City",
       "short": "COV",
-      "avg": 3.4,
-      "avg_label": "3.4 (Xương Xẩu)",
+      "avg": 3.0,
+      "avg_label": "3.0 (Cân Não)",
       "strat": "Ngôi sao: Rudoni (71đ), Thomas (46đ)",
       "matches": [
         {
           "opp": "BOU (A)",
-          "diff": 4
+          "diff": 3
         },
         {
           "opp": "CHE (H)",
-          "diff": 4
+          "diff": 3
         },
         {
           "opp": "BRE (H)",
@@ -5030,32 +4880,122 @@
       ]
     },
     {
-      "id": 11,
-      "team": "Hull City",
-      "short": "HUL",
-      "avg": 3.4,
-      "avg_label": "3.4 (Xương Xẩu)",
-      "strat": "Ngôi sao: Tzolakis (74đ), McBurnie (69đ)",
+      "id": 13,
+      "team": "Leeds",
+      "short": "LEE",
+      "avg": 3.0,
+      "avg_label": "3.0 (Cân Não)",
+      "strat": "Ngôi sao: Muharemović (79đ), Trafford (77đ)",
       "matches": [
         {
-          "opp": "MCI (A)",
-          "diff": 5
+          "opp": "FUL (H)",
+          "diff": 2
+        },
+        {
+          "opp": "AVL (A)",
+          "diff": 3
+        },
+        {
+          "opp": "HUL (A)",
+          "diff": 3
+        },
+        {
+          "opp": "EVE (H)",
+          "diff": 3
+        },
+        {
+          "opp": "MCI (H)",
+          "diff": 4
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "team": "Sunderland",
+      "short": "SUN",
+      "avg": 3.0,
+      "avg_label": "3.0 (Cân Não)",
+      "strat": "Ngôi sao: Roefs (57đ), Hume (54đ)",
+      "matches": [
+        {
+          "opp": "CRY (H)",
+          "diff": 2
+        },
+        {
+          "opp": "EVE (A)",
+          "diff": 3
+        },
+        {
+          "opp": "MUN (A)",
+          "diff": 3
+        },
+        {
+          "opp": "HUL (H)",
+          "diff": 3
         },
         {
           "opp": "LIV (H)",
           "diff": 4
-        },
-        {
-          "opp": "LEE (H)",
-          "diff": 3
-        },
-        {
-          "opp": "SUN (A)",
-          "diff": 3
-        },
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "team": "Everton",
+      "short": "EVE",
+      "avg": 3.2,
+      "avg_label": "3.2 (Xương Xẩu)",
+      "strat": "Ngôi sao: Barry (74đ), Dewsbury-Hall (71đ)",
+      "matches": [
         {
           "opp": "NFO (A)",
+          "diff": 3
+        },
+        {
+          "opp": "SUN (H)",
           "diff": 2
+        },
+        {
+          "opp": "MCI (H)",
+          "diff": 4
+        },
+        {
+          "opp": "LEE (A)",
+          "diff": 4
+        },
+        {
+          "opp": "AVL (H)",
+          "diff": 3
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "team": "Man City",
+      "short": "MCI",
+      "avg": 3.2,
+      "avg_label": "3.2 (Xương Xẩu)",
+      "strat": "Ngôi sao: Haaland (101đ), Gvardiol (61đ)",
+      "matches": [
+        {
+          "opp": "HUL (H)",
+          "diff": 3
+        },
+        {
+          "opp": "NEW (A)",
+          "diff": 3
+        },
+        {
+          "opp": "EVE (A)",
+          "diff": 3
+        },
+        {
+          "opp": "TOT (H)",
+          "diff": 3
+        },
+        {
+          "opp": "LEE (A)",
+          "diff": 4
         }
       ]
     },
@@ -5063,8 +5003,8 @@
       "id": 16,
       "team": "Man Utd",
       "short": "MUN",
-      "avg": 3.4,
-      "avg_label": "3.4 (Xương Xẩu)",
+      "avg": 3.2,
+      "avg_label": "3.2 (Xương Xẩu)",
       "strat": "Ngôi sao: B.Fernandes (71đ), Cunha (62đ)",
       "matches": [
         {
@@ -5073,7 +5013,7 @@
         },
         {
           "opp": "NFO (H)",
-          "diff": 3
+          "diff": 2
         },
         {
           "opp": "SUN (H)",
@@ -5093,8 +5033,8 @@
       "id": 2,
       "team": "Aston Villa",
       "short": "AVL",
-      "avg": 3.6,
-      "avg_label": "3.6 (Xương Xẩu)",
+      "avg": 3.4,
+      "avg_label": "3.4 (Xương Xẩu)",
       "strat": "Ngôi sao: N.Jackson (81đ), Manzambi (64đ)",
       "matches": [
         {
@@ -5111,7 +5051,7 @@
         },
         {
           "opp": "BOU (A)",
-          "diff": 4
+          "diff": 3
         },
         {
           "opp": "EVE (A)",
@@ -5123,8 +5063,8 @@
       "id": 8,
       "team": "Crystal Palace",
       "short": "CRY",
-      "avg": 3.6,
-      "avg_label": "3.6 (Xương Xẩu)",
+      "avg": 3.4,
+      "avg_label": "3.4 (Xương Xẩu)",
       "strat": "Ngôi sao: Yeremy (58đ), Kamada (49đ)",
       "matches": [
         {
@@ -5145,7 +5085,7 @@
         },
         {
           "opp": "CHE (H)",
-          "diff": 4
+          "diff": 3
         }
       ]
     },
@@ -5153,8 +5093,8 @@
       "id": 12,
       "team": "Ipswich Town",
       "short": "IPS",
-      "avg": 3.6,
-      "avg_label": "3.6 (Xương Xẩu)",
+      "avg": 3.4,
+      "avg_label": "3.4 (Xương Xẩu)",
       "strat": "Ngôi sao: Enciso (51đ), Emersonn (45đ)",
       "matches": [
         {
@@ -5167,7 +5107,7 @@
         },
         {
           "opp": "CHE (H)",
-          "diff": 4
+          "diff": 3
         },
         {
           "opp": "ARS (A)",
@@ -5183,8 +5123,8 @@
       "id": 17,
       "team": "Newcastle",
       "short": "NEW",
-      "avg": 3.6,
-      "avg_label": "3.6 (Xương Xẩu)",
+      "avg": 3.4,
+      "avg_label": "3.4 (Xương Xẩu)",
       "strat": "Ngôi sao: Barnes (80đ), Hall (71đ)",
       "matches": [
         {
@@ -5197,7 +5137,7 @@
         },
         {
           "opp": "NFO (H)",
-          "diff": 3
+          "diff": 2
         },
         {
           "opp": "CHE (A)",
@@ -5210,11 +5150,71 @@
       ]
     },
     {
+      "id": 10,
+      "team": "Fulham",
+      "short": "FUL",
+      "avg": 3.6,
+      "avg_label": "3.6 (Xương Xẩu)",
+      "strat": "Ngôi sao: King (50đ), Iwobi (48đ)",
+      "matches": [
+        {
+          "opp": "LEE (A)",
+          "diff": 4
+        },
+        {
+          "opp": "BHA (H)",
+          "diff": 4
+        },
+        {
+          "opp": "ARS (H)",
+          "diff": 4
+        },
+        {
+          "opp": "NFO (A)",
+          "diff": 3
+        },
+        {
+          "opp": "TOT (H)",
+          "diff": 3
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "team": "Hull City",
+      "short": "HUL",
+      "avg": 3.6,
+      "avg_label": "3.6 (Xương Xẩu)",
+      "strat": "Ngôi sao: Tzolakis (74đ), McBurnie (69đ)",
+      "matches": [
+        {
+          "opp": "MCI (A)",
+          "diff": 5
+        },
+        {
+          "opp": "LIV (H)",
+          "diff": 4
+        },
+        {
+          "opp": "LEE (H)",
+          "diff": 3
+        },
+        {
+          "opp": "SUN (A)",
+          "diff": 3
+        },
+        {
+          "opp": "NFO (A)",
+          "diff": 3
+        }
+      ]
+    },
+    {
       "id": 19,
       "team": "Spurs",
       "short": "TOT",
-      "avg": 3.8,
-      "avg_label": "3.8 (Xương Xẩu)",
+      "avg": 3.6,
+      "avg_label": "3.6 (Xương Xẩu)",
       "strat": "Ngôi sao: Van Hecke (72đ), Kinsky (59đ)",
       "matches": [
         {
@@ -5235,7 +5235,7 @@
         },
         {
           "opp": "FUL (A)",
-          "diff": 3
+          "diff": 2
         }
       ]
     }
@@ -5252,10 +5252,10 @@
       "xgi_90": 0.84,
       "ict": 119.4,
       "value": 6.39,
-      "selected_by": 77.8,
+      "selected_by": 77.9,
       "news": "",
       "tag": "👑 Vua Điểm Số",
-      "cap_index": 98.0,
+      "cap_index": 94.5,
       "next_opp": "HUL (H)"
     },
     {
@@ -5269,7 +5269,7 @@
       "xgi_90": 0.55,
       "ict": 124.2,
       "value": 14.6,
-      "selected_by": 48.1,
+      "selected_by": 48.2,
       "news": "",
       "tag": "👑 Vua Điểm Số",
       "cap_index": 86.8,
@@ -5301,7 +5301,7 @@
       "xgi_90": 0.14,
       "ict": 52.1,
       "value": 16.18,
-      "selected_by": 13.3,
+      "selected_by": 13.4,
       "news": "",
       "tag": "👑 Vua Điểm Số"
     },
@@ -5316,7 +5316,7 @@
       "xgi_90": 0.16,
       "ict": 66.3,
       "value": 9.88,
-      "selected_by": 29.3,
+      "selected_by": 29.4,
       "news": "",
       "tag": "👑 Vua Điểm Số"
     },
@@ -5346,7 +5346,7 @@
       "xgi_90": 0.51,
       "ict": 129.4,
       "value": 10.25,
-      "selected_by": 36.3,
+      "selected_by": 36.4,
       "news": "",
       "tag": "👑 Vua Điểm Số",
       "cap_index": 88.8,
@@ -5363,7 +5363,7 @@
       "xgi_90": 0.63,
       "ict": 81.8,
       "value": 11.41,
-      "selected_by": 31.3,
+      "selected_by": 31.5,
       "news": "",
       "tag": "👑 Vua Điểm Số",
       "cap_index": 83.2,
@@ -5380,7 +5380,7 @@
       "xgi_90": 0.58,
       "ict": 113.5,
       "value": 11.74,
-      "selected_by": 36.6,
+      "selected_by": 36.7,
       "news": "",
       "tag": "👑 Vua Điểm Số",
       "cap_index": 88.0,
@@ -5397,7 +5397,7 @@
       "xgi_90": 0.54,
       "ict": 98.2,
       "value": 11.94,
-      "selected_by": 30.9,
+      "selected_by": 31.0,
       "news": "",
       "tag": "👑 Vua Điểm Số",
       "cap_index": 85.0,
@@ -5431,7 +5431,7 @@
       "xgi_90": 0.1,
       "ict": 58.5,
       "value": 14.91,
-      "selected_by": 12.5,
+      "selected_by": 12.6,
       "news": "",
       "tag": "👑 Vua Điểm Số"
     },
@@ -5446,7 +5446,7 @@
       "xgi_90": 0.14,
       "ict": 55.2,
       "value": 13.05,
-      "selected_by": 10.1,
+      "selected_by": 10.3,
       "news": "",
       "tag": "👑 Vua Điểm Số"
     },
@@ -5461,7 +5461,7 @@
       "xgi_90": 0.0,
       "ict": 33.1,
       "value": 14.81,
-      "selected_by": 10.3,
+      "selected_by": 10.4,
       "news": "",
       "tag": "👑 Vua Điểm Số"
     },
@@ -5476,10 +5476,10 @@
       "xgi_90": 0.55,
       "ict": 96.5,
       "value": 11.36,
-      "selected_by": 15.0,
+      "selected_by": 15.3,
       "news": "",
       "tag": "👑 Vua Điểm Số",
-      "cap_index": 84.2,
+      "cap_index": 88.2,
       "next_opp": "MUN (H)"
     },
     {
@@ -5508,7 +5508,7 @@
       "xgi_90": 0.41,
       "ict": 110.4,
       "value": 9.25,
-      "selected_by": 40.8,
+      "selected_by": 40.9,
       "news": "",
       "tag": "👑 Vua Điểm Số",
       "cap_index": 79.2,
@@ -5525,10 +5525,10 @@
       "xgi_90": 0.71,
       "ict": 106.2,
       "value": 12.98,
-      "selected_by": 11.5,
+      "selected_by": 11.4,
       "news": "",
       "tag": "👑 Vua Điểm Số",
-      "cap_index": 89.2,
+      "cap_index": 85.2,
       "next_opp": "NFO (A)"
     },
     {
@@ -5542,7 +5542,7 @@
       "xgi_90": 0.0,
       "ict": 48.8,
       "value": 15.74,
-      "selected_by": 14.3,
+      "selected_by": 14.2,
       "news": "",
       "tag": "👑 Vua Điểm Số"
     },
@@ -5557,7 +5557,7 @@
       "xgi_90": 0.65,
       "ict": 91.2,
       "value": 7.96,
-      "selected_by": 27.5,
+      "selected_by": 27.2,
       "news": "",
       "tag": "👑 Vua Điểm Số",
       "cap_index": 80.8,
@@ -5591,7 +5591,7 @@
       "xgi_90": 0.58,
       "ict": 85.3,
       "value": 11.25,
-      "selected_by": 26.4,
+      "selected_by": 26.5,
       "news": "",
       "tag": "👑 Vua Điểm Số",
       "cap_index": 93.0,
@@ -5608,7 +5608,7 @@
       "xgi_90": 0.2,
       "ict": 81.4,
       "value": 13.58,
-      "selected_by": 24.4,
+      "selected_by": 24.3,
       "news": "",
       "tag": "👑 Vua Điểm Số"
     },
@@ -5623,7 +5623,7 @@
       "xgi_90": 0.36,
       "ict": 79.3,
       "value": 12.68,
-      "selected_by": 3.0,
+      "selected_by": 3.1,
       "news": "",
       "tag": "👑 Vua Điểm Số",
       "cap_index": 83.0,
@@ -5660,7 +5660,7 @@
       "selected_by": 4.6,
       "news": "",
       "tag": "👑 Vua Điểm Số",
-      "cap_index": 81.2,
+      "cap_index": 85.2,
       "next_opp": "BOU (A)"
     },
     {
@@ -5674,10 +5674,10 @@
       "xgi_90": 0.33,
       "ict": 110.8,
       "value": 10.6,
-      "selected_by": 7.2,
+      "selected_by": 7.1,
       "news": "",
       "tag": "👑 Vua Điểm Số",
-      "cap_index": 80.8,
+      "cap_index": 76.8,
       "next_opp": "NFO (A)"
     },
     {
@@ -5691,7 +5691,7 @@
       "xgi_90": 0.64,
       "ict": 135.7,
       "value": 6.07,
-      "selected_by": 21.2,
+      "selected_by": 21.1,
       "news": "",
       "tag": "👑 Vua Điểm Số",
       "cap_index": 79.0,
@@ -5708,7 +5708,7 @@
       "xgi_90": 0.15,
       "ict": 67.8,
       "value": 13.65,
-      "selected_by": 17.5,
+      "selected_by": 17.6,
       "news": "",
       "tag": "👑 Vua Điểm Số"
     },
@@ -5813,22 +5813,22 @@
         "name": "Calvert-Lewin",
         "team": "LEE",
         "cost": 6.4,
-        "net_transfers": "+122,925",
+        "net_transfers": "+141,242",
         "pts": 72
+      },
+      {
+        "name": "Ødegaard",
+        "team": "ARS",
+        "cost": 6.6,
+        "net_transfers": "+98,851",
+        "pts": 75
       },
       {
         "name": "Muharemović",
         "team": "LEE",
         "cost": 5.3,
-        "net_transfers": "+76,979",
+        "net_transfers": "+95,607",
         "pts": 79
-      },
-      {
-        "name": "Evanilson",
-        "team": "BOU",
-        "cost": 6.7,
-        "net_transfers": "+75,392",
-        "pts": 80
       }
     ],
     "falling": [
@@ -5836,21 +5836,21 @@
         "name": "Isak",
         "team": "LIV",
         "cost": 9.3,
-        "net_transfers": "-126,592",
+        "net_transfers": "-158,631",
         "pts": 74
       },
       {
         "name": "Konsa",
         "team": "ARS",
         "cost": 4.7,
-        "net_transfers": "-114,481",
+        "net_transfers": "-146,618",
         "pts": 62
       },
       {
         "name": "N.Jackson",
         "team": "AVL",
         "cost": 7.1,
-        "net_transfers": "-105,484",
+        "net_transfers": "-117,348",
         "pts": 81
       }
     ]
@@ -5891,7 +5891,7 @@
         "form": 3.8,
         "xgi_90": 0.14,
         "ict": 52.1,
-        "selected_by": 13.3
+        "selected_by": 13.4
       },
       {
         "id": 4,
@@ -5903,7 +5903,7 @@
         "form": 3.2,
         "xgi_90": 0.16,
         "ict": 66.3,
-        "selected_by": 29.3
+        "selected_by": 29.4
       }
     ],
     "mids": [
@@ -5917,7 +5917,7 @@
         "form": 4.4,
         "xgi_90": 0.55,
         "ict": 124.2,
-        "selected_by": 48.1
+        "selected_by": 48.2
       },
       {
         "id": 366,
@@ -5929,7 +5929,7 @@
         "form": 7.2,
         "xgi_90": 0.51,
         "ict": 129.4,
-        "selected_by": 36.3
+        "selected_by": 36.4
       },
       {
         "id": 68,
@@ -5941,7 +5941,7 @@
         "form": 4.6,
         "xgi_90": 0.58,
         "ict": 113.5,
-        "selected_by": 36.6
+        "selected_by": 36.7
       },
       {
         "id": 453,
@@ -5967,7 +5967,7 @@
         "form": 6.2,
         "xgi_90": 0.84,
         "ict": 119.4,
-        "selected_by": 77.8
+        "selected_by": 77.9
       },
       {
         "id": 166,
@@ -5979,7 +5979,7 @@
         "form": 5.4,
         "xgi_90": 0.63,
         "ict": 81.8,
-        "selected_by": 31.3
+        "selected_by": 31.5
       },
       {
         "id": 79,
@@ -5991,7 +5991,7 @@
         "form": 3.8,
         "xgi_90": 0.54,
         "ict": 98.2,
-        "selected_by": 30.9
+        "selected_by": 31.0
       }
     ],
     "bench": [
@@ -6006,7 +6006,7 @@
         "form": 4.6,
         "xgi_90": 0.0,
         "ict": 33.1,
-        "selected_by": 10.3
+        "selected_by": 10.4
       },
       {
         "pos": "DEF",
@@ -6019,7 +6019,7 @@
         "form": 4.6,
         "xgi_90": 0.1,
         "ict": 58.5,
-        "selected_by": 12.5
+        "selected_by": 12.6
       },
       {
         "pos": "DEF",
@@ -6032,7 +6032,7 @@
         "form": 7.0,
         "xgi_90": 0.14,
         "ict": 55.2,
-        "selected_by": 10.1
+        "selected_by": 10.3
       },
       {
         "pos": "FWD",
@@ -6045,7 +6045,7 @@
         "form": 3.8,
         "xgi_90": 0.71,
         "ict": 106.2,
-        "selected_by": 11.5
+        "selected_by": 11.4
       }
     ],
     "total_pts": 941
@@ -6062,10 +6062,10 @@
       "xgi_90": 0.84,
       "ict": 119.4,
       "value": 6.39,
-      "selected_by": 77.8,
+      "selected_by": 77.9,
       "news": "",
       "tag": "👑 Vua Điểm Số",
-      "cap_index": 98.0,
+      "cap_index": 94.5,
       "next_opp": "HUL (H)"
     },
     {
@@ -6079,28 +6079,11 @@
       "xgi_90": 0.58,
       "ict": 85.3,
       "value": 11.25,
-      "selected_by": 26.4,
+      "selected_by": 26.5,
       "news": "",
       "tag": "👑 Vua Điểm Số",
       "cap_index": 93.0,
       "next_opp": "FUL (H)"
-    },
-    {
-      "id": 249,
-      "name": "Barry",
-      "team": "EVE",
-      "pos": "FWD",
-      "cost": 5.7,
-      "pts": 74,
-      "form": 3.8,
-      "xgi_90": 0.71,
-      "ict": 106.2,
-      "value": 12.98,
-      "selected_by": 11.5,
-      "news": "",
-      "tag": "👑 Vua Điểm Số",
-      "cap_index": 89.2,
-      "next_opp": "NFO (A)"
     },
     {
       "id": 366,
@@ -6113,18 +6096,35 @@
       "xgi_90": 0.51,
       "ict": 129.4,
       "value": 10.25,
-      "selected_by": 36.3,
+      "selected_by": 36.4,
       "news": "",
       "tag": "👑 Vua Điểm Số",
       "cap_index": 88.8,
       "next_opp": "TOT (H)"
+    },
+    {
+      "id": 15,
+      "name": "Ødegaard",
+      "team": "ARS",
+      "pos": "MID",
+      "cost": 6.6,
+      "pts": 75,
+      "form": 5.0,
+      "xgi_90": 0.55,
+      "ict": 96.5,
+      "value": 11.36,
+      "selected_by": 15.3,
+      "news": "",
+      "tag": "👑 Vua Điểm Số",
+      "cap_index": 88.2,
+      "next_opp": "MUN (H)"
     }
   ],
   "vip_vault": {
     "team_name": "Cận VIP",
     "manager": "Trung TíT",
     "total_points": 796,
-    "overall_rank": 4565946,
+    "overall_rank": 4565922,
     "gap_to_leader": -38,
     "leader_name": "Bao Bui",
     "leader_pts": 834,
