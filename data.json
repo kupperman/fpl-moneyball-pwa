@@ -741,7 +741,7 @@
           "form": 3.4,
           "xgi_90": 0.29,
           "ict": 62.7,
-          "selected_by": 11.8,
+          "selected_by": 11.7,
           "pos": "DEF",
           "is_captain": false,
           "is_vc": false,
@@ -3110,7 +3110,7 @@
           "form": 2.8,
           "xgi_90": 0.33,
           "ict": 28.5,
-          "selected_by": 5.3,
+          "selected_by": 5.4,
           "pos": "DEF",
           "is_captain": false,
           "is_vc": false,
@@ -4517,12 +4517,15 @@
       750
     ]
   },
-  "gw_points_progression": {
-    "SNAL": [
-      66,
-      94,
-      27,
-      71,
+  "ioc_gw_points_progression": {
+    "HELL_BOY Ψ (☆ ｗ ☆) Ψ": [
+      45,
+      96,
+      54,
+      91,
+      68,
+      57,
+      59,
       34,
       71,
       69,
@@ -4579,9 +4582,28 @@
       57,
       39,
       35,
-      65,
-      31,
-      57,
+      67
+    ],
+    "Hoàng Ti's Team": [
+      76,
+      81,
+      28,
+      80,
+      46,
+      66,
+      46,
+      33,
+      49,
+      46,
+      27,
+      54,
+      54,
+      42,
+      84
+    ],
+    "Phấn Đào": [
+      63,
+      76,
       56,
       41,
       57
@@ -5598,8 +5620,25 @@
       "next_opp": "MCI (A)"
     },
     {
-      "id": 279,
-      "name": "Ajayi",
+      "id": 249,
+      "name": "Barry",
+      "team": "EVE",
+      "pos": "FWD",
+      "cost": 5.7,
+      "pts": 74,
+      "form": 3.8,
+      "xgi_90": 0.71,
+      "ict": 106.2,
+      "value": 12.98,
+      "selected_by": 11.4,
+      "news": "",
+      "tag": "👑 Vua Điểm Số",
+      "cap_index": 85.2,
+      "next_opp": "NFO (A)"
+    },
+    {
+      "id": 572,
+      "name": "Tzolakis",
       "team": "HUL",
       "pos": "DEF",
       "cost": 4.2,
