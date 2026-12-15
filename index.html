@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>124+ Premier League Analytics Hub — Live Auto-Sync</title>
   <meta name="description" content="Trung tâm số liệu & phân tích chuyên sâu FPL 124+ League. Dữ liệu đồng bộ tự động từ Premier League API: 20 CLB Heatmap, Radar xGI 35 ngôi sao, Sa bàn 2D và Bảng Xếp Hạng Chính Thức.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2230%22 fill=%22%236400b5%22/%3E%3Ctext x=%2232%22 y=%2242%22 font-size=%2230%22 text-anchor=%22middle%22 fill=%22white%22%3EF%3C/text%3E%3C/svg%3E">
@@ -19,13 +19,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
-  
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="./tailwind.css">
+  <script src="./vendor/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="./vendor/fontawesome/css/all.min.css">
 
   <style>
     * { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; }
@@ -87,6 +83,7 @@
   </style>
 </head>
 <body class="min-h-screen flex flex-col pb-24 text-slate-100">
+  <a href="#app-main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-3 focus:text-slate-950">Bỏ qua điều hướng</a>
   <div class="bg-ambient"></div>
 
   <!-- HEADER -->
@@ -110,7 +107,7 @@
         <i class="fa-solid fa-lock text-amber-400" id="vip-icon"></i>
         <span id="vip-label" class="font-bold text-xs">VIP Vault</span>
       </button>
-      <button onclick="loadLiveData()" class="text-xs bg-gradient-to-r from-cyan-600 to-indigo-600 hover:from-cyan-500 hover:to-indigo-500 text-white p-2.5 rounded-xl flex items-center shadow-lg shadow-cyan-500/25 transition">
+      <button onclick="loadLiveData()" aria-label="Làm mới dữ liệu" title="Làm mới dữ liệu" class="text-xs bg-gradient-to-r from-cyan-600 to-indigo-600 hover:from-cyan-500 hover:to-indigo-500 text-white p-2.5 rounded-xl flex items-center shadow-lg shadow-cyan-500/25 transition">
         <i class="fa-solid fa-arrows-rotate" id="refresh-icon"></i>
       </button>
     </div>
@@ -125,7 +122,7 @@
   </div>
 
   <!-- MAIN CONTAINER -->
-  <main class="flex-1 max-w-7xl w-full mx-auto p-3 sm:p-6 space-y-5">
+  <main id="app-main" tabindex="-1" class="flex-1 max-w-7xl w-full mx-auto p-3 sm:p-6 space-y-5">
 
     <!-- TAB 1: 🏆 ĐẤU TRƯỜNG & BẢNG XẾP HẠNG -->
     <div id="tab-standings" class="tab-content space-y-5">
@@ -755,8 +752,8 @@
   </main>
 
   <!-- FLOATING GLASS DOCK NAVIGATION -->
-  <nav class="fixed bottom-3 left-1/2 -translate-x-1/2 w-[95%] max-w-xl z-50 vip-card rounded-2xl border border-cyan-500/25 py-2 px-3 flex justify-around items-center shadow-2xl">
-    <button onclick="switchTab('standings')" id="nav-standings" class="flex flex-col items-center text-cyan-400 text-[11px] font-bold px-3 py-1 rounded-xl transition">
+  <nav id="main-navigation" aria-label="Điều hướng chính" class="fixed bottom-3 left-1/2 -translate-x-1/2 w-[95%] max-w-xl z-50 vip-card rounded-2xl border border-cyan-500/25 py-2 px-3 flex justify-around items-center shadow-2xl">
+    <button onclick="switchTab('standings')" id="nav-standings" aria-current="page" class="flex flex-col items-center text-cyan-400 text-[11px] font-bold px-3 py-1 rounded-xl transition">
       <i class="fa-solid fa-trophy text-sm mb-0.5"></i><span>Đấu trường</span>
     </button>
     <button onclick="switchTab('pitch')" id="nav-pitch" class="flex flex-col items-center text-slate-400 hover:text-cyan-400 text-[11px] font-bold px-3 py-1 rounded-xl transition">
@@ -805,12 +802,13 @@
     <div class="vip-card max-w-sm w-full rounded-3xl p-5 border border-amber-500/40 space-y-4">
       <div class="flex justify-between items-center">
         <h3 class="text-sm font-extrabold text-white flex items-center gap-2"><i class="fa-solid fa-shield-halved text-amber-400"></i> Giải Mã VIP Vault</h3>
-        <button onclick="togglePasswordModal()" class="text-slate-400 hover:text-white">&times;</button>
+        <button type="button" onclick="togglePasswordModal()" aria-label="Đóng hộp thoại" class="text-slate-400 hover:text-white">&times;</button>
       </div>
       <p class="text-xs text-slate-300">Nhập mật khẩu Vault để giải mã cục bộ trên thiết bị này:</p>
       <form id="vip-unlock-form" class="space-y-4" onsubmit="event.preventDefault(); verifyPassword()">
         <input type="text" name="username" autocomplete="username" value="" class="hidden" tabindex="-1" aria-hidden="true">
         <div>
+          <label for="vip-pass-input" class="sr-only">Mật khẩu Vault</label>
           <input type="password" id="vip-pass-input" placeholder="Mật khẩu Vault..." autocomplete="current-password" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-amber-400 focus:outline-none focus:border-amber-500 text-center text-lg tracking-widest font-mono">
           <p id="pass-error" class="text-[11px] text-rose-400 mt-1.5 hidden text-center font-bold">Không mở được Vault. Kiểm tra mật khẩu hoặc trạng thái mã hóa.</p>
         </div>

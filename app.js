@@ -1848,7 +1848,11 @@
       if (activeNav) {
         activeNav.classList.remove('text-slate-400');
         activeNav.classList.add(tabId === 'vip-vault' ? 'text-amber-400' : 'text-cyan-400');
+        activeNav.setAttribute('aria-current', 'page');
       }
+      document.querySelectorAll('#main-navigation button').forEach(button => {
+        if (button !== activeNav) button.removeAttribute('aria-current');
+      });
       if (tabId === 'market' && DATA) updateComparison();
       if (tabId === 'pitch' && DATA) renderPitchView();
     }
@@ -1973,7 +1977,24 @@
     }
     function closeSamsungModal() { document.getElementById('samsung-modal').classList.add('hidden'); }
 
-    window.addEventListener('DOMContentLoaded', () => {
+    window.addEventListener('DOMContentLoaded', async () => {
+      if ('serviceWorker' in navigator) {
+        try {
+          await navigator.serviceWorker.register('./sw.js');
+          await navigator.serviceWorker.ready;
+          if (!navigator.serviceWorker.controller) {
+            await new Promise(resolve => {
+              const timeout = setTimeout(resolve, 2500);
+              navigator.serviceWorker.addEventListener('controllerchange', () => {
+                clearTimeout(timeout);
+                resolve();
+              }, { once: true });
+            });
+          }
+        } catch (error) {
+          console.error('Offline support registration failed:', error);
+        }
+      }
       applyVipState();
       loadLiveData();
     });
