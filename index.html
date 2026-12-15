@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>124+ Premier League Analytics Hub — Live Auto-Sync</title>
   <meta name="description" content="Trung tâm số liệu & phân tích chuyên sâu FPL 124+ League. Dữ liệu đồng bộ tự động từ Premier League API: 20 CLB Heatmap, Radar xGI 35 ngôi sao, Sa bàn 2D và Bảng Xếp Hạng Chính Thức.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2230%22 fill=%22%236400b5%22/%3E%3Ctext x=%2232%22 y=%2242%22 font-size=%2230%22 text-anchor=%22middle%22 fill=%22white%22%3EF%3C/text%3E%3C/svg%3E">
   
   <!-- OpenGraph Preview -->
   <meta property="og:type" content="website">
@@ -807,14 +808,17 @@
         <button onclick="togglePasswordModal()" class="text-slate-400 hover:text-white">&times;</button>
       </div>
       <p class="text-xs text-slate-300">Nhập mật khẩu Vault để giải mã cục bộ trên thiết bị này:</p>
-      <div>
-        <input type="password" id="vip-pass-input" placeholder="Mật khẩu Vault..." autocomplete="current-password" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-amber-400 focus:outline-none focus:border-amber-500 text-center text-lg tracking-widest font-mono" onkeyup="if(event.key === 'Enter') verifyPassword()">
-        <p id="pass-error" class="text-[11px] text-rose-400 mt-1.5 hidden text-center font-bold">Không mở được Vault. Kiểm tra mật khẩu hoặc trạng thái mã hóa.</p>
-      </div>
-      <div class="flex justify-end space-x-2 text-xs">
-        <button onclick="togglePasswordModal()" class="px-3.5 py-2 rounded-xl bg-slate-800 text-slate-300 font-semibold">Đóng</button>
-        <button onclick="verifyPassword()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-600 to-yellow-600 text-white font-black">Mở Khóa</button>
-      </div>
+      <form id="vip-unlock-form" class="space-y-4" onsubmit="event.preventDefault(); verifyPassword()">
+        <input type="text" name="username" autocomplete="username" value="" class="hidden" tabindex="-1" aria-hidden="true">
+        <div>
+          <input type="password" id="vip-pass-input" placeholder="Mật khẩu Vault..." autocomplete="current-password" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-amber-400 focus:outline-none focus:border-amber-500 text-center text-lg tracking-widest font-mono">
+          <p id="pass-error" class="text-[11px] text-rose-400 mt-1.5 hidden text-center font-bold">Không mở được Vault. Kiểm tra mật khẩu hoặc trạng thái mã hóa.</p>
+        </div>
+        <div class="flex justify-end space-x-2 text-xs">
+          <button type="button" onclick="togglePasswordModal()" class="px-3.5 py-2 rounded-xl bg-slate-800 text-slate-300 font-semibold">Đóng</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-600 to-yellow-600 text-white font-black">Mở Khóa</button>
+        </div>
+      </form>
     </div>
   </div>
 
