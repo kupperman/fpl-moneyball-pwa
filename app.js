@@ -1,11 +1,50 @@
     let DATA = null;
+    let PUBLIC_DATA = null;
+    let PRIVATE_DATA = null;
     let isVipUnlocked = false;
     let currentPosFilter = 'ALL';
     let standingMode = 'overall';
     let countdownInterval = null;
     let radarChart = null;
     let rankChart = null;
-    const VALID_PASSWORDS = ['0124'];
+
+    function decodeVaultBase64(value) {
+      return Uint8Array.from(atob(value), char => char.charCodeAt(0));
+    }
+
+    async function decryptVipPayload(passphrase) {
+      const envelope = PUBLIC_DATA?.vip_vault_encrypted;
+      if (!envelope) throw new Error('Vault mã hóa chưa được tạo');
+      if (!window.crypto?.subtle || envelope.version !== 1 || envelope.algorithm !== 'AES-256-GCM' || envelope.kdf !== 'PBKDF2-SHA256') {
+        throw new Error('Trình duyệt hoặc định dạng Vault không được hỗ trợ');
+      }
+      if (!Number.isInteger(envelope.iterations) || envelope.iterations < 600000 || envelope.iterations > 1000000) {
+        throw new Error('Tham số dẫn xuất khóa không hợp lệ');
+      }
+
+      const salt = decodeVaultBase64(envelope.salt);
+      const nonce = decodeVaultBase64(envelope.nonce);
+      const ciphertext = decodeVaultBase64(envelope.ciphertext);
+      if (salt.length !== 16 || nonce.length !== 12 || ciphertext.length < 17) throw new Error('Gói Vault không hợp lệ');
+
+      const material = await window.crypto.subtle.importKey(
+        'raw', new TextEncoder().encode(passphrase), 'PBKDF2', false, ['deriveKey']
+      );
+      const key = await window.crypto.subtle.deriveKey(
+        { name: 'PBKDF2', salt, iterations: envelope.iterations, hash: 'SHA-256' },
+        material,
+        { name: 'AES-GCM', length: 256 },
+        false,
+        ['decrypt']
+      );
+      const plaintext = await window.crypto.subtle.decrypt({ name: 'AES-GCM', iv: nonce }, key, ciphertext);
+      const payload = JSON.parse(new TextDecoder().decode(plaintext));
+      if (!payload.vip_vault || !Array.isArray(payload.vip_vault.squad)
+          || !Array.isArray(payload.league_ioc) || !payload.league_ioc_squads) {
+        throw new Error('Nội dung Vault không đúng schema');
+      }
+      return payload;
+    }
 
     async function loadLiveData() {
       const icon = document.getElementById('refresh-icon');
@@ -13,19 +52,14 @@
       try {
         const res = await fetch('./data.json?v=' + Date.now());
         if (!res.ok) throw new Error('Failed to load data.json');
-        DATA = await res.json();
-        if (window.HUB_MODE === 'ioc') {
-          DATA.league_main_backup = DATA.league_124;
-          DATA.league_124 = DATA.league_ioc;
-          DATA.league_124_squads = DATA.league_ioc_squads;
-          DATA.turn1_awards = DATA.ioc_turn1_awards;
-          DATA.rank_progression = DATA.ioc_rank_progression;
-          DATA.points_progression = DATA.ioc_points_progression;
-          DATA.gw_points_progression = DATA.ioc_gw_points_progression;
-          DATA.league_ioc = DATA.league_main_backup;
-        }
-
+        PUBLIC_DATA = await res.json();
+        DATA = PUBLIC_DATA;
         renderAll();
+        if (window.HUB_MODE === 'ioc' && !isVipUnlocked) {
+          document.querySelectorAll('#password-modal button[onclick="togglePasswordModal()"]')
+            .forEach(button => button.classList.add('hidden'));
+          openPasswordModal();
+        }
       } catch (err) {
         console.error('Data sync error:', err);
         document.getElementById('sync-timestamp').textContent = 'Lỗi tải dữ liệu. Vui lòng thử lại.';
@@ -1631,10 +1665,11 @@
         <div class="bg-slate-950/80 p-3 rounded-xl border ${idx === 0 ? 'border-amber-500/50' : 'border-slate-800'} relative">
           <span class="absolute top-2 right-2 text-[9px] font-black px-1.5 py-0.5 rounded ${idx === 0 ? 'bg-amber-500/20 text-amber-400' : 'bg-slate-800 text-slate-300'}">#${idx + 1} Cap</span>
           <p class="font-black text-white text-sm">${c.name} (${c.team})</p>
-          <p class="text-[11px] text-slate-400">vs ${c.next_opp} • Form ${c.form}</p>
+          <p class="text-[11px] text-slate-400">${c.next_opp} • xGI/90 ${c.xgi_90} • DefCon/90 ${c.defcon_90}</p>
+          <p class="text-[10px] text-slate-500">${c.avg_minutes_per_start}'/start • ${c.status === 'a' ? 'Fit' : 'Availability ' + (c.chance_next ?? 'unknown') + '%'}</p>
           <div class="mt-2 flex justify-between items-center font-mono-numbers">
-            <span class="text-xs text-slate-400">Cap Index:</span>
-            <span class="text-base font-black ${idx === 0 ? 'text-amber-400' : 'text-cyan-400'}">${c.cap_index} / 100</span>
+            <span class="text-xs text-slate-400">FPL xP kế tiếp:</span>
+            <span class="text-base font-black ${idx === 0 ? 'text-amber-400' : 'text-cyan-400'}">${Number(c.official_xp_next).toFixed(1)}</span>
           </div>
         </div>
       `).join('');
@@ -1750,6 +1785,12 @@
 
     function renderVipVault() {
       const v = DATA.vip_vault;
+      if (!v) {
+        document.getElementById('vip-stats-grid').innerHTML = '<div class="text-xs text-slate-400">Vault đang được mã hóa. Hãy mở khóa sau khi dữ liệu mã hóa được đồng bộ.</div>';
+        document.getElementById('vip-chips-grid').innerHTML = '';
+        document.getElementById('vip-squad-tbody').innerHTML = '';
+        return;
+      }
       document.getElementById('vip-stats-grid').innerHTML = `
         <div class="bg-slate-950/90 p-3 rounded-xl border border-slate-800">
           <span class="text-[10px] uppercase font-bold text-slate-400">Tổng Điểm / Rank</span>
@@ -1813,24 +1854,57 @@
     }
 
     function handleVipButton() { isVipUnlocked ? switchTab('vip-vault') : togglePasswordModal(); }
+    function openPasswordModal() {
+      document.getElementById('password-modal').classList.remove('hidden');
+      document.getElementById('pass-error').classList.add('hidden');
+      document.getElementById('vip-pass-input').value = '';
+    }
     function togglePasswordModal() {
       document.getElementById('password-modal').classList.toggle('hidden');
       document.getElementById('pass-error').classList.add('hidden');
       document.getElementById('vip-pass-input').value = '';
     }
-    function verifyPassword() {
-      const input = document.getElementById('vip-pass-input').value.trim().toLowerCase();
-      if (VALID_PASSWORDS.includes(input)) {
+    async function verifyPassword() {
+      const input = document.getElementById('vip-pass-input').value;
+      const error = document.getElementById('pass-error');
+      if (input.length < 20) {
+        error.textContent = 'Mật khẩu Vault cần ít nhất 20 ký tự.';
+        error.classList.remove('hidden');
+        return;
+      }
+      try {
+        const privateData = await decryptVipPayload(input);
+        PRIVATE_DATA = privateData;
+        DATA = { ...PUBLIC_DATA, ...PRIVATE_DATA };
+        if (window.HUB_MODE === 'ioc') {
+          DATA.league_main_backup = DATA.league_124;
+          DATA.league_124 = DATA.league_ioc;
+          DATA.league_124_squads = DATA.league_ioc_squads;
+          DATA.turn1_awards = DATA.ioc_turn1_awards;
+          DATA.rank_progression = DATA.ioc_rank_progression;
+          DATA.points_progression = DATA.ioc_points_progression;
+          DATA.gw_points_progression = DATA.ioc_gw_points_progression;
+          DATA.league_ioc = DATA.league_main_backup;
+        }
         isVipUnlocked = true;
-        localStorage.setItem('fpl_vip_auth_0124', 'true');
         togglePasswordModal();
         applyVipState();
-        switchTab('vip-vault');
-      } else {
-        document.getElementById('pass-error').classList.remove('hidden');
+        renderAll();
+        switchTab(window.HUB_MODE === 'ioc' ? 'standings' : 'vip-vault');
+      } catch (err) {
+        console.warn('VIP Vault decrypt failed:', err.message);
+        error.textContent = PUBLIC_DATA?.vip_vault_encrypted
+          ? 'Không mở được Vault. Kiểm tra mật khẩu hoặc trạng thái mã hóa.'
+          : 'Chưa có dữ liệu Vault được mã hóa để mở.';
+        error.classList.remove('hidden');
       }
     }
-    function lockVipVault() { isVipUnlocked = false; localStorage.removeItem('fpl_vip_auth_0124'); applyVipState(); switchTab('standings'); }
+    function lockVipVault() {
+      isVipUnlocked = false;
+      PRIVATE_DATA = null;
+      DATA = PUBLIC_DATA;
+      window.location.reload();
+    }
     function applyVipState() {
       const navVip = document.getElementById('nav-vip-vault');
       const vipIcon = document.getElementById('vip-icon');
@@ -1900,8 +1974,6 @@
     function closeSamsungModal() { document.getElementById('samsung-modal').classList.add('hidden'); }
 
     window.addEventListener('DOMContentLoaded', () => {
-      if (localStorage.getItem('fpl_vip_auth_0124') === 'true') isVipUnlocked = true;
       applyVipState();
       loadLiveData();
     });
-  

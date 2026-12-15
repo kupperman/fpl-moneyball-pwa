@@ -28,9 +28,10 @@ Hệ thống tách biệt hoàn toàn giữa **Giao diện (`index.html`)** và 
 ## 🔒 2. BẢO MẬT OPSEC & PHÂN TÁCH VIP VAULT
 
 * **Public View:** Chỉ hiển thị thông tin chung của `124+ | NÁT` và số liệu công khai từ Premier League.
-* **VIP Vault (Nút Ổ Khóa góc trên):** Bảo vệ bằng mật mã riêng tư, che giấu hoàn toàn:
+* **VIP Vault (Nút Ổ Khóa góc trên):** Chỉ đưa dữ liệu riêng tư vào `data.json` dưới dạng mã hóa AES-256-GCM; khóa dẫn xuất bằng PBKDF2-SHA256 với 600.000 vòng. Mật khẩu không được lưu trong mã nguồn. Nếu secret chưa cấu hình, bộ đồng bộ bỏ qua payload Vault:
   * Bảng xếp hạng giải công ty **`IOC_124` (ID: 155330)**.
   * Ngân sách dư ITB, trạng thái 4 Chip còn lại, đội hình 15 người và chiến lược Chặng 2 của **Cận VIP (ID: 707471)**.
+  * Cấu hình GitHub Actions Secret `VIP_VAULT_PASSPHRASE` với mật khẩu dài tối thiểu 20 ký tự. Dùng chính mật khẩu đó để mở Vault trên PWA. Mã khóa cũ `0124` đã bị loại bỏ.
 
 ---
 

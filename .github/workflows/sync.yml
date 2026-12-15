@@ -21,10 +21,12 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Install requests
-        run: pip install requests
+      - name: Install sync dependencies
+        run: pip install requests cryptography
 
       - name: Run FPL API Sync (with Live Auto-Sub Engine)
+        env:
+          VIP_VAULT_PASSPHRASE: ${{ secrets.VIP_VAULT_PASSPHRASE }}
         run: python sync.py
 
       - name: Commit and push updated data.json

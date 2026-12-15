@@ -1,12 +1,18 @@
 import requests
 import json
 import os
+import base64
+import tempfile
 from datetime import datetime, timezone
+from cryptography.hazmat.primitives import hashes
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
 
 FPL_BASE = "https://fantasy.premierleague.com/api"
 MY_TEAM_ID = 707471
 LEAGUE_124_ID = 1473576
 LEAGUE_IOC_ID = 155330
+VAULT_KDF_ITERATIONS = 600_000
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
@@ -17,6 +23,100 @@ def fetch_json(endpoint):
     r = requests.get(url, headers=HEADERS, timeout=15)
     r.raise_for_status()
     return r.json()
+
+def encrypt_vault(payload, passphrase):
+    if len(passphrase) < 20:
+        raise ValueError("VIP_VAULT_PASSPHRASE must contain at least 20 characters")
+    salt = os.urandom(16)
+    nonce = os.urandom(12)
+    key = PBKDF2HMAC(
+        algorithm=hashes.SHA256(), length=32, salt=salt,
+        iterations=VAULT_KDF_ITERATIONS
+    ).derive(passphrase.encode("utf-8"))
+    plaintext = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    ciphertext = AESGCM(key).encrypt(nonce, plaintext, None)
+    encode = lambda value: base64.b64encode(value).decode("ascii")
+    return {
+        "version": 1,
+        "algorithm": "AES-256-GCM",
+        "kdf": "PBKDF2-SHA256",
+        "iterations": VAULT_KDF_ITERATIONS,
+        "salt": encode(salt),
+        "nonce": encode(nonce),
+        "ciphertext": encode(ciphertext)
+    }
+
+def validate_progressions(label, standings, rank_progression, points_progression, gw_points_progression, current_gw):
+    team_totals = {item["team"]: item["total"] for item in standings}
+    expected_teams = set(team_totals)
+    for name, series_map in (
+        ("rank", rank_progression),
+        ("points", points_progression),
+        ("GW points", gw_points_progression)
+    ):
+        if set(series_map) != expected_teams:
+            raise ValueError(f"{label} {name} progression team keys do not match standings")
+        for team, values in series_map.items():
+            if len(values) != current_gw or not all(isinstance(value, (int, float)) for value in values):
+                raise ValueError(f"{label} {name} progression has invalid values for {team}")
+
+    for team, total in team_totals.items():
+        cumulative = points_progression[team]
+        weekly = gw_points_progression[team]
+        if not cumulative or cumulative[-1] != total or sum(weekly) != total:
+            raise ValueError(f"{label} points do not reconcile with FPL total for {team}")
+
+def validate_output(output, private_payload):
+    required_public = (
+        "updated_at", "current_gw", "next_gw", "gw_headers", "league_124",
+        "league_124_squads", "rank_progression", "points_progression",
+        "gw_points_progression", "fixtures", "market_players", "watchdog",
+        "dream_team", "captaincy"
+    )
+    missing = [key for key in required_public if key not in output]
+    if missing:
+        raise ValueError(f"Missing public data fields: {', '.join(missing)}")
+    if not isinstance(output["current_gw"], int) or not isinstance(output["next_gw"], int):
+        raise ValueError("Current and next gameweek must be integers")
+    if not output["league_124"] or len(output["league_124_squads"]) != len(output["league_124"]):
+        raise ValueError("League 124 standings and squads are empty or incomplete")
+    if len(output["gw_headers"]) != 5 or len(output["market_players"]) < 35:
+        raise ValueError("Upcoming fixture headers or market player list are incomplete")
+
+    fixtures = output["fixtures"]
+    fixture_teams = [fixture.get("short") for fixture in fixtures]
+    if len(fixtures) != 20 or len(set(fixture_teams)) != 20:
+        raise ValueError("Fixture table must contain 20 distinct clubs")
+    if any(len(fixture.get("matches", [])) != 5 for fixture in fixtures):
+        raise ValueError("Each club must have five upcoming fixtures")
+
+    validate_progressions(
+        "124+", output["league_124"], output["rank_progression"],
+        output["points_progression"], output["gw_points_progression"], output["current_gw"]
+    )
+
+    timestamp = datetime.strptime(output["updated_at"], "%Y-%m-%d %H:%M UTC").replace(tzinfo=timezone.utc)
+    age_seconds = (datetime.now(timezone.utc) - timestamp).total_seconds()
+    if age_seconds < -300 or age_seconds > 24 * 60 * 60:
+        raise ValueError("Generated data timestamp is in the future or older than 24 hours")
+
+    required_private = (
+        "vip_vault", "league_ioc", "league_ioc_squads", "ioc_turn1_awards",
+        "ioc_rank_progression", "ioc_points_progression", "ioc_gw_points_progression"
+    )
+    if any(key not in private_payload for key in required_private):
+        raise ValueError("Private payload is missing required Vault fields")
+    if len(private_payload["vip_vault"].get("squad", [])) != 15:
+        raise ValueError("VIP Vault must contain a 15-player squad")
+    validate_progressions(
+        "IOC", private_payload["league_ioc"], private_payload["ioc_rank_progression"],
+        private_payload["ioc_points_progression"], private_payload["ioc_gw_points_progression"],
+        output["current_gw"]
+    )
+
+    forbidden = required_private
+    if any(key in output for key in forbidden):
+        raise ValueError("Private Vault fields must never be written in clear text")
 
 def main():
     print("Fetching FPL bootstrap-static...")
@@ -164,6 +264,8 @@ def main():
         fixtures_table.append(row)
 
     fixtures_table.sort(key=lambda x: x["avg"])
+    team_fdr_next = {row['short']: row['matches'][0]['diff'] for row in fixtures_table}
+    team_opp_next = {row['short']: row['matches'][0]['opp'] for row in fixtures_table}
 
     # 3. MARKET PLAYERS (TOP 35 SCORERS)
     top_players = sorted(elements, key=lambda x: x['total_points'], reverse=True)[:35]
@@ -179,6 +281,13 @@ def main():
         xa = float(p.get('expected_assists') or 0)
         mins = p.get('minutes') or 0
         xgi_90 = round(((xg + xa) / mins) * 90, 2) if mins > 0 else 0.0
+        starts = p.get('starts') or 0
+        avg_minutes_per_start = round(mins / starts, 1) if starts > 0 else 0.0
+        xg90 = float(p.get('expected_goals_per_90') or 0)
+        xa90 = float(p.get('expected_assists_per_90') or 0)
+        defcon90 = float(p.get('defensive_contribution_per_90') or 0)
+        official_xp_next = float(p.get('ep_next') or 0)
+        next_team = teams_short[p['team']]
         val_per_m = round(pts / cost, 2) if cost > 0 else 0.0
         ict = float(p.get('ict_index') or 0)
         selected = float(p.get('selected_by_percent') or 0)
@@ -201,6 +310,15 @@ def main():
             "pts": pts,
             "form": form,
             "xgi_90": xgi_90,
+            "xg_90": xg90,
+            "xa_90": xa90,
+            "defcon_90": defcon90,
+            "avg_minutes_per_start": avg_minutes_per_start,
+            "official_xp_next": official_xp_next,
+            "chance_next": p.get('chance_of_playing_next_round'),
+            "status": p.get('status', 'u'),
+            "next_opp": team_opp_next.get(next_team, '-'),
+            "fixture_difficulty": team_fdr_next.get(next_team, 3),
             "ict": ict,
             "value": val_per_m,
             "selected_by": selected,
@@ -532,16 +650,8 @@ def main():
 
     # 8. CAPTAINCY INDEX (FOR NEXT GW)
     # Build top 4 candidates from real active players with upcoming easy fixtures
-    team_fdr_next = {row['short']: row['matches'][0]['diff'] for row in fixtures_table}
-    team_opp_next = {row['short']: row['matches'][0]['opp'] for row in fixtures_table}
     cap_candidates = [p for p in market_players if p['pos'] in ('MID', 'FWD') and p['pts'] >= 50]
-    for p in cap_candidates:
-        fdr = team_fdr_next.get(p['team'], 3)
-        # Heuristic Captain Index out of 100
-        score = round(min(98.0, 50 + (p['xgi_90'] * 25) + (p['form'] * 2.5) + ((5 - fdr) * 4)), 1)
-        p['cap_index'] = score
-        p['next_opp'] = team_opp_next.get(p['team'], '-')
-    cap_candidates.sort(key=lambda x: x['cap_index'], reverse=True)
+    cap_candidates.sort(key=lambda p: (p['official_xp_next'], p['xgi_90']), reverse=True)
     captaincy = cap_candidates[:4]
 
     # 9. MY PRIVATE INTEL (FOR VIP VAULT ONLY)
@@ -593,6 +703,16 @@ def main():
         "squad": my_squad
     }
 
+    private_payload = {
+        "vip_vault": vip_vault,
+        "league_ioc": ioc_standings,
+        "league_ioc_squads": ioc_squads,
+        "ioc_turn1_awards": ioc_turn1_awards,
+        "ioc_rank_progression": ioc_rank_prog,
+        "ioc_points_progression": ioc_points_prog,
+        "ioc_gw_points_progression": ioc_gw_points_prog
+    }
+
     output = {
         "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
         "current_gw": current_gw,
@@ -602,12 +722,6 @@ def main():
         "league_124": l124_standings,
         "league_124_squads": l124_squads,
         "turn1_awards": turn1_awards,
-        "league_ioc": ioc_standings,
-        "league_ioc_squads": ioc_squads,
-        "ioc_turn1_awards": ioc_turn1_awards,
-        "ioc_rank_progression": ioc_rank_prog,
-        "ioc_points_progression": ioc_points_prog,
-        "ioc_gw_points_progression": ioc_gw_points_prog,
         "rank_progression": rank_prog,
         "points_progression": points_prog,
         "gw_points_progression": gw_points_prog,
@@ -615,13 +729,24 @@ def main():
         "market_players": market_players,
         "watchdog": watchdog,
         "dream_team": dream_team,
-        "captaincy": captaincy,
-        "vip_vault": vip_vault
+        "captaincy": captaincy
     }
 
+    vault_passphrase = os.environ.get("VIP_VAULT_PASSPHRASE", "")
+    if vault_passphrase:
+        output["vip_vault_encrypted"] = encrypt_vault(private_payload, vault_passphrase)
+    else:
+        print("VIP Vault omitted: VIP_VAULT_PASSPHRASE is not configured")
+
+    validate_output(output, private_payload)
+
     out_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data.json")
-    with open(out_path, "w", encoding="utf-8") as f:
+    temp_fd, temp_path = tempfile.mkstemp(prefix=".data-", suffix=".tmp", dir=os.path.dirname(out_path))
+    with os.fdopen(temp_fd, "w", encoding="utf-8") as f:
         json.dump(output, f, ensure_ascii=False, indent=2)
+        f.flush()
+        os.fsync(f.fileno())
+    os.replace(temp_path, out_path)
 
     print(f"SUCCESS: Generated {out_path} ({len(fixtures_table)} teams, {len(market_players)} players)")
 

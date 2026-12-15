@@ -803,13 +803,13 @@
   <div id="password-modal" class="fixed inset-0 bg-black/85 z-50 hidden flex items-center justify-center p-4">
     <div class="vip-card max-w-sm w-full rounded-3xl p-5 border border-amber-500/40 space-y-4">
       <div class="flex justify-between items-center">
-        <h3 class="text-sm font-extrabold text-white flex items-center gap-2"><i class="fa-solid fa-shield-halved text-amber-400"></i> Xác Thực Mật Mã VIP</h3>
+        <h3 class="text-sm font-extrabold text-white flex items-center gap-2"><i class="fa-solid fa-shield-halved text-amber-400"></i> Giải Mã VIP Vault</h3>
         <button onclick="togglePasswordModal()" class="text-slate-400 hover:text-white">&times;</button>
       </div>
-      <p class="text-xs text-slate-300">Nhập mật mã để mở khóa Phòng Tác Chiến Cá Nhân:</p>
+      <p class="text-xs text-slate-300">Nhập mật khẩu Vault để giải mã cục bộ trên thiết bị này:</p>
       <div>
-        <input type="password" id="vip-pass-input" placeholder="Mật mã..." class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-amber-400 focus:outline-none focus:border-amber-500 text-center text-lg tracking-widest font-mono" onkeyup="if(event.key === 'Enter') verifyPassword()">
-        <p id="pass-error" class="text-[11px] text-rose-400 mt-1.5 hidden text-center font-bold">Mật mã không chính xác!</p>
+        <input type="password" id="vip-pass-input" placeholder="Mật khẩu Vault..." autocomplete="current-password" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-amber-400 focus:outline-none focus:border-amber-500 text-center text-lg tracking-widest font-mono" onkeyup="if(event.key === 'Enter') verifyPassword()">
+        <p id="pass-error" class="text-[11px] text-rose-400 mt-1.5 hidden text-center font-bold">Không mở được Vault. Kiểm tra mật khẩu hoặc trạng thái mã hóa.</p>
       </div>
       <div class="flex justify-end space-x-2 text-xs">
         <button onclick="togglePasswordModal()" class="px-3.5 py-2 rounded-xl bg-slate-800 text-slate-300 font-semibold">Đóng</button>
