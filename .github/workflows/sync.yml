@@ -33,7 +33,7 @@ jobs:
           git config --local user.name "FPL Sync Bot"
           git add data.json
           if ! git diff --cached --quiet; then
-            git commit -m "Auto-sync live FPL data [skip ci]"
+            git commit -m "Auto-sync live FPL data"
             git pull --rebase origin master
             git push origin master
           fi
