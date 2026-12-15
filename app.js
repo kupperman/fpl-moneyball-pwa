@@ -148,9 +148,11 @@
     }
 
     function renderGwReplay(gwNum) {
-      if (!DATA || !DATA.gw_points_progression) return;
+      if (!DATA || (!DATA.gw_points_progression && !DATA.points_progression)) return;
       selectedReplayGw = gwNum;
       const maxGw = DATA.current_gw || 10;
+      const lblInit = document.getElementById('gw-replay-label');
+      if (lblInit && !gwReplayTimer) lblInit.textContent = `Tua GW1 → ${maxGw}`;
       const pillsEl = document.getElementById('gw-replay-pills');
       if (pillsEl) {
         pillsEl.innerHTML = Array.from({ length: maxGw }, (_, i) => {
@@ -162,8 +164,11 @@
 
       const gwIdx = gwNum - 1;
       const rawEntries = DATA.league_124.map((s, teamIdx) => {
-        const pts = (DATA.gw_points_progression[s.team] || [])[gwIdx] || 0;
-        const cumPts = (DATA.points_progression && DATA.points_progression[s.team]) ? (DATA.points_progression[s.team][gwIdx] || 0) : 0;
+        const cumArr = (DATA.points_progression && DATA.points_progression[s.team]) ? DATA.points_progression[s.team] : [];
+        const cumPts = cumArr[gwIdx] || 0;
+        const pts = (DATA.gw_points_progression && DATA.gw_points_progression[s.team])
+          ? (DATA.gw_points_progression[s.team][gwIdx] || 0)
+          : (gwIdx > 0 ? (cumPts - (cumArr[gwIdx - 1] || 0)) : cumPts);
         return { team: s.team, hlv: getHlvLabel(s.team, s.manager), teamIdx, pts, cumPts, color: TEAM_COLOR_MAP[s.team] || '#94a3b8' };
       });
       const byCum = [...rawEntries].sort((a, b) => (b.cumPts - a.cumPts) || (a.teamIdx - b.teamIdx));
@@ -223,7 +228,7 @@
       const icon = document.getElementById('gw-replay-icon');
       const lbl = document.getElementById('gw-replay-label');
       if (icon) icon.className = 'fa-solid fa-play';
-      if (lbl) lbl.textContent = 'Tua GW1 → 10';
+      if (lbl) lbl.textContent = `Tua GW1 → ${DATA?.current_gw || 10}`;
     }
 
     function toggleGwReplayAuto() {
@@ -288,7 +293,7 @@
       if (insightEl) {
         const totalBenchAll = DATA.league_124.reduce((a, b) => a + (b.bench_wasted || 0), 0);
         const totalHitsAll = DATA.league_124.reduce((a, b) => a + (b.total_hits || 0), 0);
-        insightEl.innerHTML = `💡 <b>Tổng kết điểm số bị bỏ lỡ:</b> ${DATA.league_124.length} HLV đã để quên tổng cộng <b class="text-purple-300 font-mono-numbers">${totalBenchAll} điểm</b> trên ghế dự bị và đầu tư <b class="text-amber-400 font-mono-numbers">-${totalHitsAll} điểm</b> phí chuyển nhượng (-Hit) trong Chặng 1!`;
+        insightEl.innerHTML = `💡 <b>Tổng kết điểm số bị bỏ lỡ (GW1–GW${DATA.current_gw}):</b> ${DATA.league_124.length} HLV đã để quên tổng cộng <b class="text-purple-300 font-mono-numbers">${totalBenchAll} điểm</b> trên ghế dự bị và đầu tư <b class="text-amber-400 font-mono-numbers">-${totalHitsAll} điểm</b> phí chuyển nhượng (-Hit)!`;
       }
     }
 

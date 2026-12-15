@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15 03:15 UTC",
+  "updated_at": "2026-12-15 03:22 UTC",
   "current_gw": 15,
   "next_gw": 16,
   "next_deadline": "2026-12-19T11:00:00Z",
@@ -241,7 +241,7 @@
             "form": 3.0,
             "xgi_90": 0.2,
             "ict": 81.4,
-            "selected_by": 24.0,
+            "selected_by": 23.9,
             "pos": "DEF",
             "is_captain": false,
             "is_vc": false,
@@ -547,7 +547,7 @@
             "form": 3.0,
             "xgi_90": 0.2,
             "ict": 81.4,
-            "selected_by": 24.0,
+            "selected_by": 23.9,
             "pos": "DEF",
             "is_captain": false,
             "is_vc": false,
@@ -741,7 +741,7 @@
           "form": 3.4,
           "xgi_90": 0.29,
           "ict": 62.7,
-          "selected_by": 11.7,
+          "selected_by": 11.8,
           "pos": "DEF",
           "is_captain": false,
           "is_vc": false,
@@ -785,7 +785,7 @@
             "form": 3.0,
             "xgi_90": 0.2,
             "ict": 81.4,
-            "selected_by": 24.0,
+            "selected_by": 23.9,
             "pos": "DEF",
             "is_captain": false,
             "is_vc": false,
@@ -1346,7 +1346,7 @@
             "form": 3.0,
             "xgi_90": 0.2,
             "ict": 81.4,
-            "selected_by": 24.0,
+            "selected_by": 23.9,
             "pos": "DEF",
             "is_captain": false,
             "is_vc": false,
@@ -1652,7 +1652,7 @@
             "form": 3.0,
             "xgi_90": 0.2,
             "ict": 81.4,
-            "selected_by": 24.0,
+            "selected_by": 23.9,
             "pos": "DEF",
             "is_captain": false,
             "is_vc": true,
@@ -2338,7 +2338,7 @@
             "form": 3.0,
             "xgi_90": 0.2,
             "ict": 81.4,
-            "selected_by": 24.0,
+            "selected_by": 23.9,
             "pos": "DEF",
             "is_captain": false,
             "is_vc": false,
@@ -3110,7 +3110,7 @@
           "form": 2.8,
           "xgi_90": 0.33,
           "ict": 28.5,
-          "selected_by": 5.4,
+          "selected_by": 5.3,
           "pos": "DEF",
           "is_captain": false,
           "is_vc": false,
@@ -3171,7 +3171,7 @@
             "form": 3.0,
             "xgi_90": 0.2,
             "ict": 81.4,
-            "selected_by": 24.0,
+            "selected_by": 23.9,
             "pos": "DEF",
             "is_captain": false,
             "is_vc": false,
@@ -4517,15 +4517,12 @@
       750
     ]
   },
-  "ioc_gw_points_progression": {
-    "HELL_BOY Ψ (☆ ｗ ☆) Ψ": [
-      45,
-      96,
-      54,
-      91,
-      68,
-      57,
-      59,
+  "gw_points_progression": {
+    "SNAL": [
+      66,
+      94,
+      27,
+      71,
       34,
       71,
       69,
@@ -4582,28 +4579,9 @@
       57,
       39,
       35,
-      67
-    ],
-    "Hoàng Ti's Team": [
-      76,
-      81,
-      28,
-      80,
-      46,
-      66,
-      46,
-      33,
-      49,
-      46,
-      27,
-      54,
-      54,
-      42,
-      84
-    ],
-    "Phấn Đào": [
-      63,
-      76,
+      65,
+      31,
+      57,
       56,
       41,
       57
@@ -5620,25 +5598,8 @@
       "next_opp": "MCI (A)"
     },
     {
-      "id": 249,
-      "name": "Barry",
-      "team": "EVE",
-      "pos": "FWD",
-      "cost": 5.7,
-      "pts": 74,
-      "form": 3.8,
-      "xgi_90": 0.71,
-      "ict": 106.2,
-      "value": 12.98,
-      "selected_by": 11.4,
-      "news": "",
-      "tag": "👑 Vua Điểm Số",
-      "cap_index": 85.2,
-      "next_opp": "NFO (A)"
-    },
-    {
-      "id": 572,
-      "name": "Tzolakis",
+      "id": 279,
+      "name": "Ajayi",
       "team": "HUL",
       "pos": "DEF",
       "cost": 4.2,
@@ -5679,7 +5640,7 @@
       "xgi_90": 0.2,
       "ict": 81.4,
       "value": 13.58,
-      "selected_by": 24.0,
+      "selected_by": 23.9,
       "news": "Illness - 75% chance of playing",
       "tag": "👑 Vua Điểm Số"
     },
@@ -5852,21 +5813,21 @@
         "name": "Calvert-Lewin",
         "team": "LEE",
         "cost": 6.4,
-        "net_transfers": "+155,421",
+        "net_transfers": "+155,582",
         "pts": 72
       },
       {
         "name": "Ødegaard",
         "team": "ARS",
         "cost": 6.6,
-        "net_transfers": "+131,716",
+        "net_transfers": "+132,075",
         "pts": 75
       },
       {
         "name": "Hill",
         "team": "BOU",
         "cost": 5.9,
-        "net_transfers": "+120,019",
+        "net_transfers": "+120,317",
         "pts": 77
       }
     ],
@@ -5875,21 +5836,21 @@
         "name": "Isak",
         "team": "LIV",
         "cost": 9.3,
-        "net_transfers": "-181,886",
+        "net_transfers": "-182,126",
         "pts": 74
       },
       {
         "name": "Konsa",
         "team": "ARS",
         "cost": 4.6,
-        "net_transfers": "-173,604",
+        "net_transfers": "-173,834",
         "pts": 62
       },
       {
         "name": "N.Jackson",
         "team": "AVL",
         "cost": 7.1,
-        "net_transfers": "-127,352",
+        "net_transfers": "-127,449",
         "pts": 81
       }
     ]
@@ -6163,7 +6124,7 @@
     "team_name": "Cận VIP",
     "manager": "Trung TíT",
     "total_points": 796,
-    "overall_rank": 4652304,
+    "overall_rank": 4652305,
     "gap_to_leader": -47,
     "leader_name": "SNAL",
     "leader_pts": 847,
