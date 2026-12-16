@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'fpl-moneyball-';
-const SHELL_CACHE = 'fpl-moneyball-shell-v11';
+const SHELL_CACHE = 'fpl-moneyball-shell-v13';
 const DATA_CACHE = 'fpl-moneyball-data-v1';
 const RUNTIME_CACHE = 'fpl-moneyball-runtime-v2';
 const APP_SHELL = [

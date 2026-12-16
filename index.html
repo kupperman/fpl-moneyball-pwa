@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>124+ Premier League Analytics Hub — Live Auto-Sync</title>
-  <meta name="description" content="Trung tâm số liệu & phân tích chuyên sâu FPL 124+ League. Dữ liệu đồng bộ tự động từ Premier League API: 20 CLB Heatmap, Radar xGI 35 ngôi sao, Sa bàn 2D và Bảng Xếp Hạng Chính Thức.">
+  <title>124 NÁT FANTASY — Premier League Analytics Hub</title>
+  <meta name="description" content="Trung tâm dữ liệu và phân tích chuyên sâu cho giải 124 NÁT FANTASY. Đồng bộ tự động từ Premier League API với Heatmap 20 CLB, Radar xGI, Sa bàn 2D và bảng xếp hạng.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2230%22 fill=%22%236400b5%22/%3E%3Ctext x=%2232%22 y=%2242%22 font-size=%2230%22 text-anchor=%22middle%22 fill=%22white%22%3EF%3C/text%3E%3C/svg%3E">
   
   <!-- OpenGraph Preview -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://kupperman.github.io/fpl-moneyball-pwa/">
-  <meta property="og:title" content="⚡ 124+ FANTASY LEAGUE — ANALYTICS HUB">
+  <meta property="og:title" content="⚡ 124 NÁT FANTASY — ANALYTICS HUB">
   <meta property="og:description" content="Dữ liệu đồng bộ tự động từ FPL API: 20 CLB Heatmap, So găng Radar xGI, Sa bàn 2D & Vinh danh Nhà Hảo Tâm Turn 1.">
   <meta property="og:image" content="https://img.icons8.com/color/512/premier-league.png">
 
@@ -84,17 +84,29 @@
       position: relative; isolation: isolate; overflow: hidden; border-radius: 26px;
       border: 1px solid rgba(34, 211, 238, 0.36);
       background:
-        radial-gradient(ellipse at 50% 34%, rgba(124, 58, 237, 0.28), transparent 44%),
-        radial-gradient(ellipse at 8% 48%, rgba(6, 182, 212, 0.3), transparent 38%),
-        radial-gradient(ellipse at 92% 48%, rgba(217, 70, 239, 0.28), transparent 38%),
+        radial-gradient(ellipse at 50% 47%, rgba(251, 191, 36, 0.15), transparent 23%),
+        radial-gradient(ellipse at 3% 28%, rgba(34, 211, 238, 0.38), transparent 24%),
+        radial-gradient(ellipse at 97% 28%, rgba(217, 70, 239, 0.34), transparent 24%),
+        radial-gradient(ellipse at 50% 108%, rgba(14, 165, 233, 0.2), transparent 43%),
+        radial-gradient(ellipse at 50% 30%, rgba(124, 58, 237, 0.2), transparent 43%),
         linear-gradient(115deg, #06122c 0%, #080d24 53%, #100b2c 100%);
       box-shadow: 0 20px 48px -30px rgba(34, 211, 238, 0.75), inset 0 1px 0 rgba(255,255,255,0.1);
     }
     .manager-showcase::before {
-      content: ''; position: absolute; z-index: -1; left: 50%; top: 26px; width: min(64vw, 680px); aspect-ratio: 2.5 / 1;
+      content: ''; position: absolute; z-index: -1; left: 50%; top: 20px; width: min(72vw, 760px); aspect-ratio: 2.5 / 1;
       transform: translateX(-50%); border: 1px solid rgba(56, 189, 248, 0.32); border-bottom: 0;
       border-radius: 999px 999px 0 0; box-shadow: 0 -8px 42px rgba(34, 211, 238, 0.12), inset 0 18px 40px -35px #22d3ee;
       pointer-events: none;
+    }
+    .manager-showcase::after {
+      content: ''; position: absolute; z-index: -1; left: 50%; bottom: 9%; width: min(86%, 920px); height: 34%;
+      transform: translateX(-50%) perspective(560px) rotateX(58deg); transform-origin: center bottom;
+      border: 1px solid rgba(56, 189, 248, 0.22); border-bottom: 0; border-radius: 50% 50% 0 0;
+      background:
+        linear-gradient(90deg, transparent calc(50% - 0.5px), rgba(56, 189, 248, 0.34) 50%, transparent calc(50% + 0.5px)),
+        linear-gradient(0deg, transparent calc(50% - 0.5px), rgba(56, 189, 248, 0.24) 50%, transparent calc(50% + 0.5px)),
+        radial-gradient(ellipse at 50% 50%, transparent 0 24%, rgba(56, 189, 248, 0.26) 24.4% 24.8%, transparent 25.2%);
+      box-shadow: 0 0 42px rgba(34, 211, 238, 0.1); pointer-events: none;
     }
     .manager-showcase__top { display: grid; grid-template-columns: 60px minmax(0, 1fr) 60px; gap: 8px; align-items: center; }
     .manager-showcase__feature { display: block; width: 60px; height: 92px; object-fit: contain; object-position: center bottom; filter: drop-shadow(0 0 16px rgba(34, 211, 238, 0.34)); }
@@ -151,7 +163,7 @@
       .manager-showcase__feature { width: min(300px, 22vw); height: min(360px, 27vw); }
       .manager-showcase__center { padding-top: 0; }
       .manager-showcase__trophy { width: clamp(132px, 13vw, 188px); }
-      .manager-showcase__title { font-size: clamp(42px, 4vw, 56px); }
+      .manager-showcase__title { font-size: clamp(30px, 3.2vw, 46px); }
       .manager-showcase__tagline { font-size: 13px; }
       .manager-showcase__avatars { margin-top: 20px; }
     }
@@ -171,7 +183,7 @@
       </div>
       <div>
         <div class="flex items-center gap-2">
-          <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-white">124+ <span class="text-gold-gradient italic">LEGENDS</span></h1>
+          <h1 class="text-xs sm:text-base whitespace-nowrap font-extrabold tracking-tight text-white">124 <span class="text-gold-gradient italic">NÁT FANTASY</span></h1>
           <span class="text-[9px] font-bold px-2 py-0.5 rounded-full bg-cyan-950 text-cyan-300 border border-cyan-500/40 uppercase tracking-widest hidden sm:inline-block">LIVE SYNC 2026/27</span>
         </div>
         <p class="text-[10px] sm:text-[11px] text-slate-400 font-medium" id="sync-timestamp">Đang đồng bộ dữ liệu chính thức FPL...</p>
@@ -203,8 +215,8 @@
     <!-- TAB 1: 🏆 ĐẤU TRƯỜNG & BẢNG XẾP HẠNG -->
     <div id="tab-standings" class="tab-content space-y-5">
 
-      <!-- 124+ LEGENDS — MANAGER PORTRAITS -->
-      <section id="manager-showcase" class="manager-showcase p-3 sm:p-5" aria-label="Bảy huấn luyện viên của giải 124+">
+      <!-- 124 NÁT FANTASY — MANAGER PORTRAITS -->
+      <section id="manager-showcase" class="manager-showcase p-3 sm:p-5" aria-label="Bảy huấn luyện viên của giải 124 NÁT FANTASY">
         <div id="manager-showcase-content"></div>
       </section>
       
