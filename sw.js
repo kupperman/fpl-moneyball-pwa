@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'fpl-moneyball-';
-const SHELL_CACHE = 'fpl-moneyball-shell-v4';
+const SHELL_CACHE = 'fpl-moneyball-shell-v5';
 const DATA_CACHE = 'fpl-moneyball-data-v1';
 const RUNTIME_CACHE = 'fpl-moneyball-runtime-v2';
 const APP_SHELL = [
@@ -14,13 +14,20 @@ const APP_SHELL = [
   './tailwind.css',
   './assets/league/manager-ninh.jpg',
   './assets/league/manager-ninh-feature.webp',
+  './assets/league/manager-ninh-avatar.webp',
   './assets/league/manager-tit.jpg',
+  './assets/league/manager-tit-avatar.webp',
   './assets/league/manager-bao.jpg',
+  './assets/league/manager-bao-avatar.webp',
   './assets/league/manager-ngoc.jpg',
   './assets/league/manager-ngoc-feature.webp',
+  './assets/league/manager-ngoc-avatar.webp',
   './assets/league/manager-cuong-a.jpg',
+  './assets/league/manager-cuong-a-avatar.webp',
   './assets/league/manager-cuong-b.jpg',
+  './assets/league/manager-cuong-b-avatar.webp',
   './assets/league/manager-iken.jpg',
+  './assets/league/manager-iken-avatar.webp',
   './fonts/plus-jakarta-sans-latin-variable.woff2',
   './fonts/plus-jakarta-sans-latin-ext-variable.woff2',
   './fonts/plus-jakarta-sans-vietnamese-variable.woff2',

@@ -570,13 +570,13 @@
     }
 
     const MANAGER_PORTRAITS = {
-      'Ninh SS': 'manager-ninh.jpg',
-      'Cận VIP': 'manager-tit.jpg',
-      'Bao Bui': 'manager-bao.jpg',
-      'Ngocdao': 'manager-ngoc.jpg',
-      'SNAL': 'manager-cuong-a.jpg',
-      'XOẠC-UNITED': 'manager-cuong-b.jpg',
-      'FC K': 'manager-iken.jpg'
+      'Ninh SS': 'manager-ninh-avatar.webp',
+      'Cận VIP': 'manager-tit-avatar.webp',
+      'Bao Bui': 'manager-bao-avatar.webp',
+      'Ngocdao': 'manager-ngoc-avatar.webp',
+      'SNAL': 'manager-cuong-a-avatar.webp',
+      'XOẠC-UNITED': 'manager-cuong-b-avatar.webp',
+      'FC K': 'manager-iken-avatar.webp'
     };
 
     function renderManagerShowcase() {
@@ -669,6 +669,7 @@
         const t2Min = sortedT2.length ? sortedT2[sortedT2.length - 1].turn2_pts : 0;
         tbody.innerHTML = sortedT2.map((s, idx) => {
           const rnk = idx + 1;
+          const portrait = MANAGER_PORTRAITS[s.team];
           const isNinh = s.team === 'Ninh SS';
           const nameCls = isNinh ? 'text-blue-400' : 'text-white';
           const gapT2 = s.turn2_pts - t2Lead;
@@ -685,7 +686,10 @@
           <tr onclick="focusSpotlightTeam('${s.team}', true)" class="hover:bg-slate-800/30 cursor-pointer transition">
             <td class="px-1.5 py-2 text-center font-black ${rnk <= 2 ? 'text-cyan-400' : 'text-slate-400'} whitespace-nowrap">#${rnk}</td>
             <td class="px-1.5 py-2 whitespace-nowrap">
-              <div class="font-extrabold ${nameCls}">${s.team} <span class="text-[10px] font-semibold text-slate-300">(${getHlvLabel(s.team, s.manager)})</span></div>
+              <div class="manager-identity">
+                <img class="manager-row-avatar" src="./assets/league/${portrait}" alt="Ảnh ${getHlvLabel(s.team, s.manager)}" width="32" height="32" loading="lazy" decoding="async">
+                <span class="min-w-0"><span class="block font-extrabold ${nameCls}">${s.team}</span><span class="block text-[10px] font-semibold text-slate-300">${getHlvLabel(s.team, s.manager)}</span></span>
+              </div>
             </td>
             <td class="px-1.5 py-2 text-right font-mono-numbers font-bold text-slate-300 whitespace-nowrap">${s.gw_pts}</td>
             <td class="px-1.5 py-2 text-right font-mono-numbers font-black text-cyan-400 text-sm whitespace-nowrap">${s.turn2_pts}đ</td>
@@ -715,6 +719,7 @@
       tbody.innerHTML = DATA.league_124.map((s, idx) => {
         const dispRank = idx + 1;
         const hlv = getHlvLabel(s.team, s.manager);
+        const portrait = MANAGER_PORTRAITS[s.team];
         let rankBadge = `#${dispRank}`;
         let rowStyle = 'hover:bg-slate-800/40 cursor-pointer';
         let teamNameStyle = 'text-white';
@@ -760,11 +765,12 @@
           <tr onclick="focusSpotlightTeam('${s.team}', true)" title="Bấm để soi riêng đường biểu đồ của ${s.team} (${hlv})" class="${rowStyle} transition">
             <td class="px-1.5 py-2 text-center font-black whitespace-nowrap ${dispRank <= 2 ? 'text-amber-400' : 'text-slate-400'}">${rankBadge}</td>
             <td class="px-1.5 py-2 whitespace-nowrap">
-              <div class="flex items-center gap-1 whitespace-nowrap">
+              <div class="manager-identity">
+                <img class="manager-row-avatar" src="./assets/league/${portrait}" alt="Ảnh ${hlv}" width="32" height="32" loading="lazy" decoding="async">
                 <span class="w-2 h-2 rounded-full shrink-0" style="background-color:${teamCol}; box-shadow: 0 0 6px ${teamCol}"></span>
-                <span class="font-extrabold ${teamNameStyle}">${s.team}</span>
-                <span class="text-[10px] font-semibold text-slate-300">(${hlv})</span>
+                <span class="min-w-0"><span class="font-extrabold ${teamNameStyle}">${s.team}</span> <span class="text-[10px] font-semibold text-slate-300">(${hlv})</span>
                 ${isSpot ? '<span class="text-[9px] px-1 py-0.2 rounded bg-cyan-500/30 text-cyan-200 font-black">SOI</span>' : ''}
+                </span>
               </div>
             </td>
             <td class="px-1.5 py-2 text-center hidden sm:table-cell whitespace-nowrap">
@@ -793,11 +799,14 @@
 
       tbody.innerHTML = DATA.league_124.map(s => {
         const cm = s.chips_map || { wc: false, tc: false, bb: false, fh: false };
+        const portrait = MANAGER_PORTRAITS[s.team];
         return `
           <tr class="hover:bg-slate-800/30">
             <td class="p-1.5 text-left whitespace-nowrap">
-              <div class="font-bold text-white leading-tight">${s.team}</div>
-              <div class="text-[9px] text-slate-400 leading-tight">${getHlvLabel(s.team, s.manager)}</div>
+              <div class="manager-identity manager-identity--compact">
+                <img class="manager-row-avatar" src="./assets/league/${portrait}" alt="Ảnh ${getHlvLabel(s.team, s.manager)}" width="28" height="28" loading="lazy" decoding="async">
+                <span><span class="block font-bold text-white leading-tight">${s.team}</span><span class="block text-[9px] text-slate-400 leading-tight">${getHlvLabel(s.team, s.manager)}</span></span>
+              </div>
             </td>
             <td class="p-1.5">${chipBadge(cm.wc)}</td>
             <td class="p-1.5">${chipBadge(cm.tc)}</td>
