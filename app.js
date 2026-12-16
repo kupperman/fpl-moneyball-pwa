@@ -570,13 +570,13 @@
     }
 
     const MANAGER_PORTRAITS = {
-      'Ninh SS': 'manager-ninh-avatar.webp',
-      'Cận VIP': 'manager-tit-avatar.webp',
-      'Bao Bui': 'manager-bao-avatar.webp',
-      'Ngocdao': 'manager-ngoc-avatar.webp',
-      'SNAL': 'manager-cuong-a-avatar.webp',
-      'XOẠC-UNITED': 'manager-cuong-b-avatar.webp',
-      'FC K': 'manager-iken-avatar.webp'
+      'Ninh SS': 'manager-showcase-ninh.webp',
+      'Cận VIP': 'manager-showcase-tit.webp',
+      'Bao Bui': 'manager-showcase-bao.webp',
+      'Ngocdao': 'manager-showcase-ngoc.webp',
+      'SNAL': 'manager-showcase-snal.webp',
+      'XOẠC-UNITED': 'manager-showcase-xoac.webp',
+      'FC K': 'manager-showcase-iken.webp'
     };
 
     function renderManagerShowcase() {

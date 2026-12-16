@@ -101,12 +101,11 @@
     .manager-showcase__feature--right { filter: drop-shadow(0 0 16px rgba(217, 70, 239, 0.34)); }
     .manager-showcase__center { min-width: 0; text-align: center; }
     .manager-showcase__title { font-size: clamp(18px, 5vw, 32px); line-height: 1.04; letter-spacing: 0.035em; }
-    .manager-showcase__avatars { display: flex; justify-content: flex-start; gap: 8px; overflow-x: auto; margin: 14px -2px 0; padding: 2px 2px 8px; scrollbar-width: thin; scrollbar-color: rgba(34, 211, 238, 0.5) transparent; }
-    .manager-showcase__person { display: flex; flex: 0 0 54px; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
-    .manager-showcase__avatar { width: 46px; height: 46px; object-fit: cover; border-radius: 50%; border: 2px solid #22d3ee; padding: 2px; background: #0b1022; box-shadow: 0 0 14px rgba(34, 211, 238, 0.24); }
-    .manager-showcase__person:nth-child(2n) .manager-showcase__avatar { border-color: #c084fc; box-shadow: 0 0 14px rgba(192, 132, 252, 0.22); }
-    .manager-showcase__person-name { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 8px; font-weight: 800; color: #f8fafc; }
-    .manager-showcase__person-manager { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 7px; color: #94a3b8; }
+    .manager-showcase__avatars { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); align-items: start; gap: clamp(2px, 1vw, 10px); width: min(100%, 760px); margin: 14px auto 0; padding: 4px 2px 8px; }
+    .manager-showcase__person { display: flex; min-width: 0; flex-direction: column; align-items: center; gap: 5px; text-align: center; }
+    .manager-showcase__avatar { display: block; width: min(100%, 76px); height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: 2px solid #facc15; padding: 0; background: radial-gradient(circle at 50% 34%, #17345d 0%, #0b1022 72%); box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.55), 0 7px 18px rgba(2, 8, 23, 0.45); }
+    .manager-showcase__person-name { width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 9px; line-height: 1.2; font-weight: 800; color: #f8fafc; }
+    .manager-showcase__person-manager { width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 8px; line-height: 1.2; color: #aebbd0; }
     .manager-identity { display: flex; min-width: 0; align-items: center; gap: 7px; white-space: nowrap; }
     .manager-identity > span:last-child { min-width: 0; }
     .manager-row-avatar { width: 34px; height: 34px; flex: 0 0 auto; object-fit: cover; border-radius: 50%; border: 2px solid rgba(125, 211, 252, 0.8); padding: 1px; background: #07101f; box-shadow: 0 0 12px rgba(34, 211, 238, 0.18); }
@@ -121,10 +120,10 @@
       .manager-showcase__top { grid-template-columns: 82px minmax(0, 1fr) 82px; gap: 4px; }
       .manager-showcase__feature { width: 82px; height: 124px; }
       .manager-showcase__tagline { font-size: 7px; letter-spacing: 0.06em; white-space: normal; }
-      .manager-showcase__avatars { justify-content: space-between; gap: 0; overflow: visible; margin-left: 0; margin-right: 0; }
-      .manager-showcase__person { flex-basis: 42px; }
-      .manager-showcase__avatar { width: 38px; height: 38px; }
-      .manager-showcase__person-name { font-size: 7px; }
+      .manager-showcase__avatars { width: 100%; gap: 2px; margin: 14px auto 0; padding: 4px 0 6px; }
+      .manager-showcase__person { gap: 4px; }
+      .manager-showcase__avatar { width: min(100%, 48px); }
+      .manager-showcase__person-name { font-size: clamp(7px, 2.2vw, 9px); }
       .manager-showcase__person-manager { display: none; }
       .manager-row-avatar { width: 24px; height: 24px; border-width: 1px; padding: 0; }
       .manager-identity { gap: 4px; }
@@ -137,9 +136,9 @@
       .manager-showcase__feature { justify-self: center; width: min(220px, 100%); height: clamp(230px, 27vw, 320px); }
       .manager-showcase__center { padding-top: 12px; }
       .manager-showcase__title { font-size: clamp(30px, 4.2vw, 44px); white-space: nowrap; }
-      .manager-showcase__avatars { justify-content: center; gap: 12px; overflow: visible; margin-top: 20px; }
-      .manager-showcase__person { flex-basis: 80px; gap: 5px; }
-      .manager-showcase__avatar { width: 72px; height: 72px; }
+      .manager-showcase__avatars { gap: 12px; margin-top: 20px; }
+      .manager-showcase__person { gap: 6px; }
+      .manager-showcase__avatar { width: min(100%, 76px); }
       .manager-showcase__person-name { font-size: 10px; }
       .manager-showcase__person-manager { font-size: 8px; }
     }
