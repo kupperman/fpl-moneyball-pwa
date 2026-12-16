@@ -1,12 +1,13 @@
 const CACHE_PREFIX = 'fpl-moneyball-';
-const SHELL_CACHE = 'fpl-moneyball-shell-v17';
+const SHELL_CACHE = 'fpl-moneyball-shell-v18';
 const DATA_CACHE = 'fpl-moneyball-data-v1';
-const RUNTIME_CACHE = 'fpl-moneyball-runtime-v2';
+const RUNTIME_CACHE = 'fpl-moneyball-runtime-v3';
 const APP_SHELL = [
   './',
   './index.html',
   './ioc.html',
   './app.js',
+  './app.js?v=18',
   './vendor/chart.umd.min.js',
   './vendor/fontawesome/css/all.min.css',
   './vendor/fontawesome/webfonts/fa-solid-900.woff2',
@@ -22,6 +23,7 @@ const APP_SHELL = [
   './assets/league/manager-showcase-bao.webp',
   './assets/league/manager-ngoc.jpg',
   './assets/league/manager-ngoc-feature.webp',
+  './assets/league/manager-ngoc-feature-v18.webp',
   './assets/league/manager-showcase-ngoc.webp',
   './assets/league/manager-cuong-a.jpg',
   './assets/league/manager-showcase-snal.webp',
@@ -99,7 +101,7 @@ self.addEventListener('fetch', event => {
   if (requestUrl.protocol === 'https:' || requestUrl.origin === self.location.origin) {
     event.respondWith((async () => {
       const cache = await caches.open(RUNTIME_CACHE);
-      const cached = await cache.match(request);
+      const cached = await cache.match(request) || await caches.match(request);
       const network = fetch(request).then(async response => {
         if (response.ok || response.type === 'opaque') {
           await cache.put(request, response.clone());

@@ -606,7 +606,7 @@
           <p class="manager-showcase__tagline mt-1 text-[8px] sm:text-[11px] font-bold uppercase tracking-[0.17em] sm:tracking-[0.28em] text-slate-200">7 Managers <span class="text-amber-300">•</span> 1 Dream <span class="text-amber-300">•</span> 1 Champion</p>
           <img class="manager-showcase__trophy" src="./assets/league/manager-showcase-trophy.webp" alt="Cúp vô địch Fantasy Premier League" width="100" height="125" loading="eager" decoding="async" fetchpriority="high">
         </div>
-        <img class="manager-showcase__feature manager-showcase__feature--right" src="./assets/league/manager-ngoc-feature.webp" alt="HLV mặc áo Manchester United trên sân tập" width="158" height="220" loading="lazy" decoding="async">
+        <img class="manager-showcase__feature manager-showcase__feature--right" src="./assets/league/manager-ngoc-feature-v18.webp" alt="HLV mặc áo Manchester United trên sân tập" width="158" height="220" loading="lazy" decoding="async">
       </div>
       <div class="manager-showcase__avatars" aria-label="Ảnh đại diện từng đội trong giải">${cards}</div>`;
     }
