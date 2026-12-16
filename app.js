@@ -571,8 +571,8 @@
 
     const MANAGER_PORTRAITS = {
       'Ninh SS': 'manager-showcase-ninh.webp',
-      'Cận VIP': 'manager-showcase-tit.webp',
-      'Bao Bui': 'manager-showcase-bao.webp',
+      'Cận VIP': 'manager-showcase-bao.webp',
+      'Bao Bui': 'manager-showcase-tit.webp',
       'Ngocdao': 'manager-showcase-ngoc.webp',
       'SNAL': 'manager-showcase-snal.webp',
       'XOẠC-UNITED': 'manager-showcase-xoac.webp',
