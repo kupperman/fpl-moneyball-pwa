@@ -100,6 +100,7 @@
     .manager-showcase__feature { display: block; width: 60px; height: 92px; object-fit: contain; object-position: center bottom; filter: drop-shadow(0 0 16px rgba(34, 211, 238, 0.34)); }
     .manager-showcase__feature--right { filter: drop-shadow(0 0 16px rgba(217, 70, 239, 0.34)); }
     .manager-showcase__center { min-width: 0; text-align: center; }
+    .manager-showcase__trophy { display: block; width: 64px; height: auto; margin: 4px auto 0; object-fit: contain; filter: drop-shadow(0 10px 16px rgba(251, 191, 36, 0.34)); }
     .manager-showcase__title { font-size: clamp(18px, 5vw, 32px); line-height: 1.04; letter-spacing: 0.035em; }
     .manager-showcase__avatars { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); align-items: start; gap: clamp(2px, 1vw, 10px); width: min(100%, 760px); margin: 14px auto 0; padding: 4px 2px 8px; }
     .manager-showcase__person { display: flex; min-width: 0; flex-direction: column; align-items: center; gap: 5px; text-align: center; }
@@ -119,6 +120,7 @@
     @media (max-width: 420px) {
       .manager-showcase__top { grid-template-columns: 82px minmax(0, 1fr) 82px; gap: 4px; }
       .manager-showcase__feature { width: 82px; height: 124px; }
+      .manager-showcase__trophy { width: 64px; }
       .manager-showcase__tagline { font-size: 7px; letter-spacing: 0.06em; white-space: normal; }
       .manager-showcase__avatars { width: 100%; gap: 2px; margin: 14px auto 0; padding: 4px 0 6px; }
       .manager-showcase__person { gap: 4px; }
@@ -135,6 +137,7 @@
       .manager-showcase__top { grid-template-columns: minmax(150px, 1fr) minmax(300px, 1.8fr) minmax(150px, 1fr); gap: 10px; align-items: start; }
       .manager-showcase__feature { justify-self: center; width: min(220px, 100%); height: clamp(230px, 27vw, 320px); }
       .manager-showcase__center { align-self: center; padding-top: 0; }
+      .manager-showcase__trophy { width: clamp(108px, 14vw, 124px); margin-top: 8px; }
       .manager-showcase__title { font-size: clamp(30px, 4.2vw, 44px); white-space: nowrap; }
       .manager-showcase__avatars { gap: 12px; margin-top: 20px; }
       .manager-showcase__person { gap: 6px; }
@@ -147,6 +150,7 @@
       .manager-showcase__top { grid-template-columns: minmax(280px, 1fr) minmax(0, 1.5fr) minmax(280px, 1fr); gap: 24px; }
       .manager-showcase__feature { width: min(300px, 22vw); height: min(360px, 27vw); }
       .manager-showcase__center { padding-top: 0; }
+      .manager-showcase__trophy { width: clamp(132px, 13vw, 188px); }
       .manager-showcase__title { font-size: clamp(42px, 4vw, 56px); }
       .manager-showcase__tagline { font-size: 13px; }
       .manager-showcase__avatars { margin-top: 20px; }

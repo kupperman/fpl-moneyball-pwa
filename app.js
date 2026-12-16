@@ -574,9 +574,9 @@
       'Cận VIP': 'manager-showcase-bao.webp',
       'Bao Bui': 'manager-showcase-tit.webp',
       'Ngocdao': 'manager-showcase-ngoc.webp',
-      'SNAL': 'manager-showcase-snal.webp',
+      'SNAL': 'manager-showcase-iken.webp',
       'XOẠC-UNITED': 'manager-showcase-xoac.webp',
-      'FC K': 'manager-showcase-iken.webp'
+      'FC K': 'manager-showcase-snal.webp'
     };
 
     function renderManagerShowcase() {
@@ -600,7 +600,7 @@
           <p class="text-[9px] sm:text-[11px] font-black uppercase tracking-[0.3em] text-cyan-200">Vietnam Fantasy Premier League</p>
           <h2 class="manager-showcase__title mt-1 font-black uppercase text-white">124+ <span class="text-gold-gradient">Legends</span></h2>
           <p class="manager-showcase__tagline mt-1 text-[8px] sm:text-[11px] font-bold uppercase tracking-[0.17em] sm:tracking-[0.28em] text-slate-200">7 Managers <span class="text-amber-300">•</span> 1 Dream <span class="text-amber-300">•</span> 1 Champion</p>
-          <div class="mt-2 text-amber-300 text-xl sm:text-3xl drop-shadow-[0_0_12px_rgba(251,191,36,0.55)]" aria-hidden="true"><i class="fa-solid fa-trophy"></i></div>
+          <img class="manager-showcase__trophy" src="./assets/league/manager-showcase-trophy.webp" alt="Cúp vô địch Fantasy Premier League" width="100" height="125" loading="eager" decoding="async" fetchpriority="high">
         </div>
         <img class="manager-showcase__feature manager-showcase__feature--right" src="./assets/league/manager-ngoc-feature.webp" alt="HLV Ngọc khoanh tay" width="158" height="220" loading="lazy" decoding="async">
       </div>

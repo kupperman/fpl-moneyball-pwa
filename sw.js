@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'fpl-moneyball-';
-const SHELL_CACHE = 'fpl-moneyball-shell-v10';
+const SHELL_CACHE = 'fpl-moneyball-shell-v11';
 const DATA_CACHE = 'fpl-moneyball-data-v1';
 const RUNTIME_CACHE = 'fpl-moneyball-runtime-v2';
 const APP_SHELL = [
@@ -15,6 +15,7 @@ const APP_SHELL = [
   './assets/league/manager-ninh.jpg',
   './assets/league/manager-ninh-feature.webp',
   './assets/league/manager-showcase-ninh.webp',
+  './assets/league/manager-showcase-trophy.webp',
   './assets/league/manager-tit.jpg',
   './assets/league/manager-showcase-tit.webp',
   './assets/league/manager-bao.jpg',
