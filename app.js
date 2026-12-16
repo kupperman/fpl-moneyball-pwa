@@ -600,7 +600,7 @@
         <img class="manager-showcase__feature" src="./assets/league/manager-ninh-feature.webp" alt="HLV Ninh SS khoanh tay" width="158" height="220" loading="lazy" decoding="async">
         <div class="manager-showcase__center">
           <p class="text-[9px] sm:text-[11px] font-black uppercase tracking-[0.3em] text-cyan-200">Vietnam Fantasy Premier League</p>
-          <h2 class="manager-showcase__title mt-1 font-black uppercase text-white">124 <span class="text-gold-gradient">NÁT FANTASY</span></h2>
+          <h2 class="manager-showcase__title mt-1 font-black uppercase text-white">124 <span class="text-gold-gradient">NAT FANTASY</span></h2>
           <p class="manager-showcase__tagline mt-1 text-[8px] sm:text-[11px] font-bold uppercase tracking-[0.17em] sm:tracking-[0.28em] text-slate-200">7 Managers <span class="text-amber-300">•</span> 1 Dream <span class="text-amber-300">•</span> 1 Champion</p>
           <img class="manager-showcase__trophy" src="./assets/league/manager-showcase-trophy.webp" alt="Cúp vô địch Fantasy Premier League" width="100" height="125" loading="eager" decoding="async" fetchpriority="high">
         </div>
