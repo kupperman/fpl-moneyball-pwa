@@ -3,7 +3,6 @@
     let PRIVATE_DATA = null;
     let isVipUnlocked = false;
     let currentPosFilter = 'ALL';
-    let standingMode = 'overall';
     let countdownInterval = null;
     let radarChart = null;
     let rankChart = null;
@@ -86,7 +85,7 @@
       renderManagerShowcase();
       renderHeroCards();
       renderTurn1Awards();
-      setStandingMode(standingMode);
+      renderLeague124();
       renderChipMatrix();
       renderLeagueIOC();
       renderTurnChart();
@@ -554,23 +553,6 @@
         card('💸', 'Chuyên Gia Đi Chợ (-Hit)', 'Đam mê mua sắm bất chấp', a.hit_king, 'bg-amber-500/20 text-amber-400 border border-amber-500/30');
     }
 
-    function setStandingMode(mode) {
-      standingMode = mode;
-      const btnT2 = document.getElementById('mode-turn2');
-      const btnOv = document.getElementById('mode-overall');
-      const sub = document.getElementById('standings-subtitle');
-      if (mode === 'turn2') {
-        btnT2.className = "px-2.5 py-1 rounded-lg bg-cyan-600 text-white font-bold transition";
-        btnOv.className = "px-2.5 py-1 rounded-lg text-slate-400 hover:text-white font-bold transition";
-        sub.textContent = "Chế độ: Đua Chặng 2 (GW11 – GW19) • Toàn Giải Reset 0 – 0";
-      } else {
-        btnOv.className = "px-2.5 py-1 rounded-lg bg-cyan-600 text-white font-bold transition";
-        btnT2.className = "px-2.5 py-1 rounded-lg text-slate-400 hover:text-white font-bold transition";
-        sub.textContent = "Chế độ: Bảng Tổng Sắp Toàn Mùa Giải (GW1 – GW38)";
-      }
-      renderLeague124();
-    }
-
     const MANAGER_PORTRAITS = {
       'Ninh SS': 'manager-showcase-ninh.webp',
       'Cận VIP': 'manager-showcase-bao.webp',
@@ -606,7 +588,7 @@
           <p class="manager-showcase__tagline mt-1 text-[8px] sm:text-[11px] font-bold uppercase tracking-[0.17em] sm:tracking-[0.28em] text-slate-200">7 Managers <span class="text-amber-300">•</span> 1 Dream <span class="text-amber-300">•</span> 1 Champion</p>
           <img class="manager-showcase__trophy" src="./assets/league/manager-showcase-trophy.webp" alt="Cúp vô địch Fantasy Premier League" width="100" height="125" loading="eager" decoding="async" fetchpriority="high">
         </div>
-        <img class="manager-showcase__feature manager-showcase__feature--right" src="./assets/league/manager-ngoc-feature-v18.webp" alt="HLV mặc áo Manchester United trên sân tập" width="158" height="220" loading="lazy" decoding="async">
+        <img class="manager-showcase__feature manager-showcase__feature--right" src="./assets/league/manager-ngoc-feature-v19.webp" alt="HLV mặc áo Manchester United trên sân tập" width="158" height="220" loading="lazy" decoding="async">
       </div>
       <div class="manager-showcase__avatars" aria-label="Ảnh đại diện từng đội trong giải">${cards}</div>`;
     }
@@ -657,143 +639,98 @@
     function renderLeague124() {
       const thead = document.getElementById('league-124-thead');
       const tbody = document.getElementById('league-124-tbody');
+      if (!thead || !tbody || !Array.isArray(DATA?.league_124)) return;
 
-      if (standingMode === 'turn2') {
-        thead.innerHTML = `
-          <tr>
-            <th class="px-1.5 py-2 text-center w-12 whitespace-nowrap">Hạng</th>
-            <th class="px-1.5 py-2 whitespace-nowrap">Đội Bóng & HLV</th>
-            <th class="px-1.5 py-2 text-right whitespace-nowrap">GW${DATA.current_gw}</th>
-            <th class="px-1.5 py-2 text-right font-black text-cyan-400 whitespace-nowrap">Chặng 2</th>
-            <th class="px-1.5 py-2 text-right whitespace-nowrap">Cả Mùa</th>
-            <th class="px-1.5 py-2 text-center whitespace-nowrap">Trạng Thái Chặng 2</th>
-          </tr>
-        `;
-        const sortedT2 = [...DATA.league_124].sort((a, b) => (b.turn2_pts - a.turn2_pts) || (b.total - a.total));
-        const t2Lead = sortedT2.length ? sortedT2[0].turn2_pts : 0;
-        const t2Min = sortedT2.length ? sortedT2[sortedT2.length - 1].turn2_pts : 0;
-        tbody.innerHTML = sortedT2.map((s, idx) => {
-          const rnk = idx + 1;
-          const portrait = MANAGER_PORTRAITS[s.team];
-          const isNinh = s.team === 'Ninh SS';
-          const nameCls = isNinh ? 'text-blue-400' : 'text-white';
-          const gapT2 = s.turn2_pts - t2Lead;
-          let tagT2 = `<span class="px-2 py-0.5 rounded-full text-[10px] bg-slate-800 text-slate-300 border border-slate-700 inline-block whitespace-nowrap">${gapT2 === 0 ? 'MỐC #1' : gapT2 + 'đ'}</span>`;
-          if (rnk === 1) {
-            tagT2 = '<span class="px-2 py-0.5 rounded-full text-[10px] bg-amber-500/20 text-amber-300 font-extrabold border border-amber-500/40 inline-block whitespace-nowrap">🔥 Đỉnh Chặng 2</span>';
-          } else if (idx >= sortedT2.length - 2) {
-            tagT2 = '<span onclick="event.stopPropagation(); openHaoTamModal()" class="cursor-pointer px-2 py-0.5 rounded-full text-[10px] bg-rose-500/25 text-rose-300 font-black border border-rose-500/50 inline-block whitespace-nowrap">🎖️ Vùng Hảo Tâm</span>';
-          }
-          if (isNinh) {
-            tagT2 = `<span onclick="event.stopPropagation(); openSamsungModal()" class="cursor-pointer px-2 py-0.5 rounded-full text-[10px] bg-slate-900 text-blue-300/90 border border-blue-500/30 hover:border-blue-400 transition inline-block whitespace-nowrap">#${rnk} • +${Math.max(0, s.turn2_pts - t2Min)}đ đáy</span>`;
-          }
-          return `
-          <tr onclick="focusSpotlightTeam('${s.team}', true)" class="hover:bg-slate-800/30 cursor-pointer transition">
-            <td class="px-1.5 py-2 text-center font-black ${rnk <= 2 ? 'text-cyan-400' : 'text-slate-400'} whitespace-nowrap">#${rnk}</td>
-            <td class="px-1.5 py-2 whitespace-nowrap">
-              <div class="manager-identity">
-                <img class="manager-row-avatar" src="./assets/league/${portrait}" alt="Ảnh ${getHlvLabel(s.team, s.manager)}" width="32" height="32" loading="lazy" decoding="async">
-                <span class="min-w-0"><span class="block font-extrabold ${nameCls}">${s.team}</span><span class="block text-[10px] font-semibold text-slate-300">${getHlvLabel(s.team, s.manager)}</span></span>
-              </div>
-            </td>
-            <td class="px-1.5 py-2 text-right font-mono-numbers font-bold text-slate-300 whitespace-nowrap">${s.gw_pts}</td>
-            <td class="px-1.5 py-2 text-right font-mono-numbers font-black text-cyan-400 text-sm whitespace-nowrap">${s.turn2_pts}đ</td>
-            <td class="px-1.5 py-2 text-right font-mono-numbers text-slate-400 whitespace-nowrap">${s.total}đ</td>
-            <td class="px-1.5 py-2 text-center whitespace-nowrap">${tagT2}</td>
-          </tr>
-        `;
-        }).join('');
-        return;
+      const stage2End = Math.min(Math.max(Number(DATA.current_gw) || 11, 11), 19);
+      const subtitle = document.getElementById('standings-subtitle');
+      if (subtitle) {
+        subtitle.textContent = 'Chặng 1: GW1–GW10 • Chặng 2: GW11–GW' + stage2End + ' • Tổng mùa nằm cạnh ảnh HLV';
       }
 
-      thead.innerHTML = `
-        <tr>
-          <th class="px-1.5 py-2 text-center w-12 whitespace-nowrap">Hạng</th>
-          <th class="px-1.5 py-2 whitespace-nowrap">Đội Bóng & HLV</th>
-          <th class="px-1.5 py-2 text-center hidden sm:table-cell whitespace-nowrap">Phong Độ 3 Vòng</th>
-          <th class="px-1.5 py-2 text-right whitespace-nowrap">GW${DATA.current_gw}</th>
-          <th class="px-1.5 py-2 text-right font-black text-white whitespace-nowrap">Tổng Mùa</th>
-          <th class="px-1.5 py-2 text-right whitespace-nowrap">Cách Top 1</th>
-          <th class="px-1.5 py-2 text-center whitespace-nowrap">Trạng Thái</th>
-        </tr>
-      `;
+      thead.innerHTML =
+        '<tr>' +
+          '<th scope="col" class="px-1.5 py-2 text-center w-10 whitespace-nowrap">Hạng</th>' +
+          '<th scope="col" class="px-1.5 py-2 whitespace-nowrap">Đội bóng & HLV <span class="block text-[8px] normal-case tracking-normal text-amber-300/80">Tổng mùa</span></th>' +
+          '<th scope="col" class="px-1.5 py-2 text-right whitespace-nowrap"><span class="block font-black text-amber-300">Chặng 1</span><span class="standings-stage-range">GW1–10</span></th>' +
+          '<th scope="col" class="px-1.5 py-2 text-right whitespace-nowrap"><span class="block font-black text-cyan-300">Chặng 2</span><span class="standings-stage-range">GW11–' + stage2End + '</span></th>' +
+          '<th scope="col" class="px-1.5 py-2 text-right whitespace-nowrap">GW' + DATA.current_gw + '</th>' +
+          '<th scope="col" class="standings-status px-1.5 py-2 text-center whitespace-nowrap">Trạng thái</th>' +
+        '</tr>';
 
-      const maxPts = Math.max(...DATA.league_124.map(x => x.total), 1);
-      const minPts = Math.min(...DATA.league_124.map(x => x.total), 0);
+      const league = DATA.league_124;
+      const lowestSeasonTotal = Math.min(...league.map(item => Number(item.total) || 0));
+      const turn1Totals = league.map(item => Number(DATA.points_progression?.[item.team]?.[9]) || 0);
+      const turn2Totals = league.map(item => Number(item.turn2_pts) || 0);
+      const turn1Leader = Math.max(0, ...turn1Totals);
+      const turn2Leader = Math.max(0, ...turn2Totals);
 
-      tbody.innerHTML = DATA.league_124.map((s, idx) => {
+      tbody.innerHTML = league.map((s, idx) => {
         const dispRank = idx + 1;
         const hlv = getHlvLabel(s.team, s.manager);
         const portrait = MANAGER_PORTRAITS[s.team];
-        let rankBadge = `#${dispRank}`;
-        let rowStyle = 'hover:bg-slate-800/40 cursor-pointer';
-        let teamNameStyle = 'text-white';
-        let statusTag = '<span class="px-2.5 py-0.5 rounded-full text-[10px] bg-slate-800 text-slate-300 border border-slate-700 inline-block whitespace-nowrap">An Toàn</span>';
         const teamCol = TEAM_COLOR_MAP[s.team] || '#94a3b8';
         const isSpot = spotlightTeam === s.team;
+        const isNinh = s.team === 'Ninh SS';
+        const turn1Points = Number(DATA.points_progression?.[s.team]?.[9]) || 0;
+        const turn2Points = Number(s.turn2_pts) || 0;
+        const stage1Leader = turn1Points === turn1Leader;
+        const stage2Leader = turn2Points === turn2Leader;
+        let teamNameStyle = isNinh ? 'text-blue-400' : 'text-white';
+        let rankBadge = '#' + dispRank;
+        let rowStyle = 'hover:bg-slate-800/40 cursor-pointer';
+        let statusTag = '<span class="px-2 py-0.5 rounded-full text-[10px] bg-slate-800 text-slate-300 border border-slate-700 inline-block whitespace-nowrap">An Toàn</span>';
 
         if (dispRank === 1) {
           rankBadge = '🥇 #1';
-          statusTag = '<span class="px-2 py-0.5 rounded-full text-[10px] bg-amber-500/20 text-amber-300 font-extrabold border border-amber-500/40 inline-block whitespace-nowrap">🏆 Quán Quân</span>';
+          statusTag = '<span class="px-2 py-0.5 rounded-full text-[10px] bg-amber-500/20 text-amber-300 font-extrabold border border-amber-500/40 inline-block whitespace-nowrap">Quán Quân</span>';
         } else if (dispRank === 2) {
           rankBadge = '🥈 #2';
           rowStyle = 'bg-cyan-950/15 border-l-2 border-cyan-400 hover:bg-cyan-950/30 cursor-pointer';
-          statusTag = s.total === DATA.league_124[0]?.total
-            ? '<span class="px-2 py-0.5 rounded-full text-[10px] bg-cyan-500/20 text-cyan-300 font-extrabold border border-cyan-500/40 inline-block whitespace-nowrap">⚖️ Đồng điểm #1</span>'
-            : '<span class="px-2 py-0.5 rounded-full text-[10px] bg-cyan-500/20 text-cyan-300 font-extrabold border border-cyan-500/40 inline-block whitespace-nowrap">🥈 Á Quân</span>';
+          statusTag = Number(s.total) === Number(league[0]?.total)
+            ? '<span class="px-2 py-0.5 rounded-full text-[10px] bg-cyan-500/20 text-cyan-300 font-extrabold border border-cyan-500/40 inline-block whitespace-nowrap">Đồng điểm #1</span>'
+            : '<span class="px-2 py-0.5 rounded-full text-[10px] bg-cyan-500/20 text-cyan-300 font-extrabold border border-cyan-500/40 inline-block whitespace-nowrap">Á Quân</span>';
         } else if (dispRank === 3) {
           rankBadge = '🥉 #3';
           statusTag = '<span class="px-2 py-0.5 rounded-full text-[10px] bg-slate-800 text-slate-300 border border-slate-700 inline-block whitespace-nowrap">Top 3</span>';
         } else if (s.is_last) {
           rowStyle = 'bg-rose-950/15 hover:bg-rose-950/30 cursor-pointer';
-          statusTag = '<span onclick="event.stopPropagation(); openHaoTamModal()" class="cursor-pointer px-2 py-0.5 rounded-full text-[10px] bg-rose-500/25 text-rose-300 font-black border border-rose-500/50 inline-block whitespace-nowrap">🎖️ Hảo Tâm</span>';
+          statusTag = '<span onclick="event.stopPropagation(); openHaoTamModal()" class="cursor-pointer px-2 py-0.5 rounded-full text-[10px] bg-rose-500/25 text-rose-300 font-black border border-rose-500/50 inline-block whitespace-nowrap">Nhà Hảo Tâm</span>';
         }
 
-        // MÀU XANH SAMSUNG CHO ANH NINH (NINH SS) — TÍNH ĐỘNG THEO VÒNG MỚI NHẤT
-        if (s.team === 'Ninh SS') {
+        if (isNinh) {
           teamNameStyle = 'text-blue-400';
-          const gapBottom = Math.max(0, s.total - minPts);
-          statusTag = `<span onclick="event.stopPropagation(); openSamsungModal()" title="Bấm xem hồ sơ Xanh Samsung" class="cursor-pointer px-2 py-0.5 rounded-full text-[10px] bg-slate-900 text-blue-300/90 border border-blue-500/30 hover:border-blue-400 transition inline-block whitespace-nowrap">#${dispRank} • +${gapBottom}đ đáy</span>`;
+          const gapBottom = Math.max(0, Number(s.total) - lowestSeasonTotal);
+          statusTag = '<span onclick="event.stopPropagation(); openSamsungModal()" title="Bấm xem hồ sơ Xanh Samsung" class="cursor-pointer px-2 py-0.5 rounded-full text-[10px] bg-slate-900 text-blue-300/90 border border-blue-500/30 hover:border-blue-400 transition inline-block whitespace-nowrap">#' + dispRank + ' • +' + gapBottom + 'đ đáy</span>';
         }
 
         if (isSpot) {
           rowStyle = 'bg-cyan-500/15 border-l-4 border-cyan-400 ring-1 ring-cyan-400/40 cursor-pointer';
         }
 
-        const gwArr = (DATA.gw_points_progression && DATA.gw_points_progression[s.team]) ? DATA.gw_points_progression[s.team].slice(-3) : [];
-        const formHtml = gwArr.map(v => {
-          const c = v >= 65 ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40' : (v <= 45 ? 'bg-rose-500/20 text-rose-300 border-rose-500/40' : 'bg-slate-900 text-slate-300 border-slate-700');
-          return `<span class="px-1.5 py-0.5 rounded border text-[9px] font-mono-numbers font-bold ${c}">${v}</span>`;
-        }).join('');
-
-        const pctBar = Math.max(18, Math.round(((s.total - (minPts - 25)) / Math.max(1, maxPts - (minPts - 25))) * 100));
-
-        return `
-          <tr onclick="focusSpotlightTeam('${s.team}', true)" title="Bấm để soi riêng đường biểu đồ của ${s.team} (${hlv})" class="${rowStyle} transition">
-            <td class="px-1.5 py-2 text-center font-black whitespace-nowrap ${dispRank <= 2 ? 'text-amber-400' : 'text-slate-400'}">${rankBadge}</td>
-            <td class="px-1.5 py-2 whitespace-nowrap">
-              <div class="manager-identity">
-                <img class="manager-row-avatar" src="./assets/league/${portrait}" alt="Ảnh ${hlv}" width="32" height="32" loading="lazy" decoding="async">
-                <span class="w-2 h-2 rounded-full shrink-0" style="background-color:${teamCol}; box-shadow: 0 0 6px ${teamCol}"></span>
-                <span class="min-w-0"><span class="font-extrabold ${teamNameStyle}">${s.team}</span> <span class="text-[10px] font-semibold text-slate-300">(${hlv})</span>
-                ${isSpot ? '<span class="text-[9px] px-1 py-0.2 rounded bg-cyan-500/30 text-cyan-200 font-black">SOI</span>' : ''}
-                </span>
-              </div>
-            </td>
-            <td class="px-1.5 py-2 text-center hidden sm:table-cell whitespace-nowrap">
-              <div class="inline-flex items-center gap-1">${formHtml}</div>
-            </td>
-            <td class="px-1.5 py-2 text-right font-mono-numbers font-bold whitespace-nowrap ${s.gw_pts >= 64 ? 'text-emerald-400' : 'text-slate-300'}">${s.gw_pts}</td>
-            <td class="px-1.5 py-2 text-right whitespace-nowrap">
-              <div class="font-mono-numbers font-black text-white">${s.total}</div>
-              <div class="w-12 ml-auto bg-slate-800/90 h-1 rounded-full overflow-hidden mt-0.5">
-                <div class="h-1 rounded-full" style="width:${pctBar}%; background-color:${teamCol}"></div>
-              </div>
-            </td>
-            <td class="px-1.5 py-2 text-right font-mono-numbers text-slate-400 whitespace-nowrap">${s.gap_leader === 0 ? 'MỐC #1' : s.gap_leader + 'đ'}</td>
-            <td class="p-2.5 text-center whitespace-nowrap">${statusTag}</td>
-          </tr>
-        `;
+        const stage1Class = stage1Leader ? 'text-amber-300 font-black' : 'text-slate-300 font-bold';
+        const stage2Class = stage2Leader ? 'text-cyan-300 font-black' : 'text-slate-300 font-bold';
+        const focusAction = 'focusSpotlightTeam(&quot;' + s.team + '&quot;, true)';
+        return '<tr onclick="' + focusAction + '" title="Bấm để soi đường điểm của ' + s.team + ' (' + hlv + ')" class="' + rowStyle + ' standings-row transition">' +
+          '<td class="px-1.5 py-2 text-center font-black whitespace-nowrap ' + (dispRank <= 2 ? 'text-amber-400' : 'text-slate-400') + '">' + rankBadge + '</td>' +
+          '<td class="px-1.5 py-2 whitespace-nowrap standings-team-cell">' +
+            '<div class="manager-identity">' +
+              '<img class="manager-row-avatar" src="./assets/league/' + portrait + '" alt="Ảnh ' + hlv + '" width="32" height="32" loading="lazy" decoding="async">' +
+              '<span class="w-1.5 h-1.5 rounded-full shrink-0" aria-hidden="true" style="background-color:' + teamCol + '; box-shadow: 0 0 6px ' + teamCol + '"></span>' +
+              '<span class="min-w-0 flex-1 overflow-hidden"><span class="block truncate font-extrabold ' + teamNameStyle + '">' + s.team + '</span><span class="block truncate text-[9px] font-semibold text-slate-300">' + hlv + '</span></span>' +
+              '<span class="standings-total" aria-label="Tổng mùa ' + s.total + ' điểm"><span class="standings-total__value font-mono-numbers">' + s.total + '</span><span class="standings-total__label">MÙA</span></span>' +
+            '</div>' +
+          '</td>' +
+          '<td class="px-1.5 py-2 text-right whitespace-nowrap" title="Điểm Chặng 1">' +
+            '<span class="font-mono-numbers ' + stage1Class + '">' + turn1Points + '</span>' +
+            (stage1Leader ? '<span class="standings-stage-leader text-amber-300"> Đỉnh</span>' : '') +
+          '</td>' +
+          '<td class="px-1.5 py-2 text-right whitespace-nowrap" title="Điểm Chặng 2">' +
+            '<span class="font-mono-numbers ' + stage2Class + '">' + turn2Points + '</span>' +
+            (stage2Leader ? '<span class="standings-stage-leader text-cyan-300"> Đỉnh</span>' : '') +
+          '</td>' +
+          '<td class="px-1.5 py-2 text-right font-mono-numbers font-bold whitespace-nowrap ' + (s.gw_pts >= 64 ? 'text-emerald-400' : 'text-slate-300') + '">' + s.gw_pts + '</td>' +
+          '<td class="standings-status p-2.5 text-center whitespace-nowrap">' + statusTag + '</td>' +
+        '</tr>';
       }).join('');
     }
 
