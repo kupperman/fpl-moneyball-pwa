@@ -153,14 +153,16 @@
     function getBanterLines() {
       if (!DATA || !DATA.league_124) return [];
       const l = DATA.league_124;
-      const top1 = l[0];
-      const top2 = l[1];
+      const turn1Total = team => DATA.points_progression?.[team]?.[9] || 0;
+      const turn1Standings = [...l].sort((a, b) => turn1Total(b.team) - turn1Total(a.team));
+      const top1 = turn1Standings[0] || l[0];
+      const top2 = turn1Standings[1] || l[1];
       const ninh = l.find(x => x.team === 'Ninh SS') || l[4];
       const haoTam = l.filter(x => x.is_last).map(x => teamWithManager(x.team)).join(' & ');
       const maxBench = [...l].sort((a, b) => (b.bench_wasted || 0) - (a.bench_wasted || 0))[0];
       const maxHit = [...l].sort((a, b) => (b.total_hits || 0) - (a.total_hits || 0))[0];
       return [
-        `🏆 Chốt sổ Chặng 1: ${teamWithManager(top1.team)} (${top1.total}đ) lên ngôi nhờ nổ Bench Boost GW10 • ${teamWithManager(top2.team)} (${top2.total}đ) bám sát và còn nguyên 3 Chip hạng nặng (TC, BB, FH) cho Chặng 2!`,
+        `🏆 Chốt sổ Chặng 1: ${teamWithManager(top1.team)} (${turn1Total(top1.team)}đ) lên ngôi nhờ nổ Bench Boost GW10 • ${teamWithManager(top2.team)} (${turn1Total(top2.team)}đ) bám sát và còn nguyên 3 Chip hạng nặng (TC, BB, FH) cho Chặng 2!`,
         `🎖️ Vinh danh hai Nhà Hảo Tâm Turn 1: ${haoTam} cùng chốt sổ 535đ — cảm ơn hai sếp tài trợ kèo tổng kết!`,
         `💙 Hiệu ứng Xanh Samsung: ${teamWithManager(ninh.team)} bật mode Galaxy Ultra ở Chặng 2 — đạt ${ninh.turn2_pts || 0}đ (Toàn mùa #${getDisplayRank(ninh.team, ninh.rank)} • ${ninh.total}đ)!`,
         `🪑 Kho báu ghế dự bị: ${teamWithManager(maxBench.team)} giấu bài hơi kỹ với ${maxBench.bench_wasted}đ nằm trên băng ghế sub!`,
@@ -617,6 +619,7 @@
       const runnerUp = l124[1];
       const lastGroup = l124.filter(x => x.is_last).map(x => `${x.team} (${getHlvLabel(x.team, x.manager)})`).join(' & ');
       const lastPts = l124.find(x => x.is_last)?.total || 0;
+      const runnerUpGap = runnerUp.gap_leader === 0 ? 'Đồng điểm top 1' : `Kém ${Math.abs(runnerUp.gap_leader)}đ`;
       const t2Sorted = [...l124].sort((a, b) => (b.turn2_pts || 0) - (a.turn2_pts || 0));
       const t2Leader = t2Sorted[0];
 
@@ -637,7 +640,7 @@
           <div class="absolute -right-2 -bottom-2 opacity-10 text-5xl text-cyan-400"><i class="fa-solid fa-shield"></i></div>
           <p class="text-[10px] font-bold uppercase tracking-wider text-cyan-400">Á Quân Toàn Mùa</p>
           <p class="text-xl sm:text-2xl font-black text-cyan-gradient mt-1 truncate">${runnerUp.team} <span class="text-xs font-bold text-cyan-200/90">(${getHlvLabel(runnerUp.team, runnerUp.manager)})</span></p>
-          <span class="text-[11px] text-cyan-300 font-mono-numbers">${runnerUp.total} điểm (Kém ${Math.abs(runnerUp.gap_leader)}đ)</span>
+          <span class="text-[11px] text-cyan-300 font-mono-numbers">${runnerUp.total} điểm (${runnerUpGap})</span>
         </div>
         <div class="vip-card rounded-2xl p-4 vip-rose-glow relative overflow-hidden cursor-pointer" onclick="openHaoTamModal()">
           <div class="absolute -right-2 -bottom-2 opacity-10 text-5xl text-rose-400"><i class="fa-solid fa-medal"></i></div>
@@ -709,7 +712,7 @@
           <th class="px-1.5 py-2 whitespace-nowrap">Đội Bóng & HLV</th>
           <th class="px-1.5 py-2 text-center hidden sm:table-cell whitespace-nowrap">Phong Độ 3 Vòng</th>
           <th class="px-1.5 py-2 text-right whitespace-nowrap">GW${DATA.current_gw}</th>
-          <th class="px-1.5 py-2 text-right font-black text-white whitespace-nowrap">Tổng Điểm</th>
+          <th class="px-1.5 py-2 text-right font-black text-white whitespace-nowrap">Tổng Mùa</th>
           <th class="px-1.5 py-2 text-right whitespace-nowrap">Cách Top 1</th>
           <th class="px-1.5 py-2 text-center whitespace-nowrap">Trạng Thái</th>
         </tr>
@@ -735,7 +738,9 @@
         } else if (dispRank === 2) {
           rankBadge = '🥈 #2';
           rowStyle = 'bg-cyan-950/15 border-l-2 border-cyan-400 hover:bg-cyan-950/30 cursor-pointer';
-          statusTag = '<span class="px-2 py-0.5 rounded-full text-[10px] bg-cyan-500/20 text-cyan-300 font-extrabold border border-cyan-500/40 inline-block whitespace-nowrap">🥈 Á Quân</span>';
+          statusTag = s.total === DATA.league_124[0]?.total
+            ? '<span class="px-2 py-0.5 rounded-full text-[10px] bg-cyan-500/20 text-cyan-300 font-extrabold border border-cyan-500/40 inline-block whitespace-nowrap">⚖️ Đồng điểm #1</span>'
+            : '<span class="px-2 py-0.5 rounded-full text-[10px] bg-cyan-500/20 text-cyan-300 font-extrabold border border-cyan-500/40 inline-block whitespace-nowrap">🥈 Á Quân</span>';
         } else if (dispRank === 3) {
           rankBadge = '🥉 #3';
           statusTag = '<span class="px-2 py-0.5 rounded-full text-[10px] bg-slate-800 text-slate-300 border border-slate-700 inline-block whitespace-nowrap">Top 3</span>';

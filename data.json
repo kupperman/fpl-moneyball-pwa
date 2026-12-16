@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16 06:58 UTC",
+  "updated_at": "2026-12-16 07:14 UTC",
   "current_gw": 15,
   "next_gw": 16,
   "next_deadline": "2026-12-19T11:00:00Z",
@@ -18,7 +18,8 @@
       "team": "SNAL",
       "manager": "paper man",
       "gw_pts": 78,
-      "total": 279,
+      "total": 847,
+      "league_total": 279,
       "turn2_pts": 279,
       "chips": [
         "WILDCARD(GW6)",
@@ -41,39 +42,13 @@
       "is_last": false
     },
     {
-      "entry": 5295254,
-      "rank": 2,
-      "team": "Ninh SS",
-      "manager": "Ninh Dang",
-      "gw_pts": 57,
-      "total": 242,
-      "turn2_pts": 242,
-      "chips": [
-        "WILDCARD(GW5)"
-      ],
-      "chips_map": {
-        "wc": true,
-        "tc": false,
-        "bb": false,
-        "fh": false
-      },
-      "best_gw": 105,
-      "best_gw_num": 2,
-      "worst_gw": 35,
-      "worst_gw_num": 9,
-      "bench_wasted": 101,
-      "total_hits": 0,
-      "team_value": 101.2,
-      "gap_leader": -37,
-      "is_last": false
-    },
-    {
       "entry": 5089303,
-      "rank": 3,
+      "rank": 2,
       "team": "Bao Bui",
       "manager": "Bao Bui",
       "gw_pts": 76,
-      "total": 242,
+      "total": 847,
+      "league_total": 242,
       "turn2_pts": 242,
       "chips": [
         "WILDCARD(GW6)",
@@ -92,43 +67,17 @@
       "bench_wasted": 181,
       "total_hits": 4,
       "team_value": 104.3,
-      "gap_leader": -37,
-      "is_last": false
-    },
-    {
-      "entry": 6938534,
-      "rank": 4,
-      "team": "XOẠC-UNITED",
-      "manager": "Cường Tệ",
-      "gw_pts": 83,
-      "total": 242,
-      "turn2_pts": 242,
-      "chips": [
-        "3XC(GW10)"
-      ],
-      "chips_map": {
-        "wc": false,
-        "tc": true,
-        "bb": false,
-        "fh": false
-      },
-      "best_gw": 74,
-      "best_gw_num": 6,
-      "worst_gw": 40,
-      "worst_gw_num": 5,
-      "bench_wasted": 136,
-      "total_hits": 4,
-      "team_value": 99.9,
-      "gap_leader": -37,
+      "gap_leader": 0,
       "is_last": false
     },
     {
       "entry": 707471,
-      "rank": 5,
+      "rank": 3,
       "team": "Cận VIP",
       "manager": "Trung TíT",
       "gw_pts": 42,
-      "total": 222,
+      "total": 800,
+      "league_total": 222,
       "turn2_pts": 222,
       "chips": [
         "WILDCARD(GW6)",
@@ -147,17 +96,46 @@
       "bench_wasted": 155,
       "total_hits": 12,
       "team_value": 103.1,
-      "gap_leader": -57,
+      "gap_leader": -47,
       "is_last": false
     },
     {
-      "entry": 772578,
-      "rank": 6,
-      "team": "Ngocdao",
-      "manager": "Ngoc Dao",
-      "gw_pts": 49,
-      "total": 215,
-      "turn2_pts": 215,
+      "entry": 5295254,
+      "rank": 4,
+      "team": "Ninh SS",
+      "manager": "Ninh Dang",
+      "gw_pts": 57,
+      "total": 796,
+      "league_total": 242,
+      "turn2_pts": 242,
+      "chips": [
+        "WILDCARD(GW5)"
+      ],
+      "chips_map": {
+        "wc": true,
+        "tc": false,
+        "bb": false,
+        "fh": false
+      },
+      "best_gw": 105,
+      "best_gw_num": 2,
+      "worst_gw": 35,
+      "worst_gw_num": 9,
+      "bench_wasted": 101,
+      "total_hits": 0,
+      "team_value": 101.2,
+      "gap_leader": -51,
+      "is_last": false
+    },
+    {
+      "entry": 6938534,
+      "rank": 5,
+      "team": "XOẠC-UNITED",
+      "manager": "Cường Tệ",
+      "gw_pts": 83,
+      "total": 777,
+      "league_total": 242,
+      "turn2_pts": 242,
       "chips": [
         "3XC(GW10)"
       ],
@@ -167,23 +145,24 @@
         "bb": false,
         "fh": false
       },
-      "best_gw": 84,
-      "best_gw_num": 4,
-      "worst_gw": 33,
+      "best_gw": 74,
+      "best_gw_num": 6,
+      "worst_gw": 40,
       "worst_gw_num": 5,
-      "bench_wasted": 104,
+      "bench_wasted": 136,
       "total_hits": 4,
-      "team_value": 100.7,
-      "gap_leader": -64,
+      "team_value": 99.9,
+      "gap_leader": -70,
       "is_last": false
     },
     {
       "entry": 7511840,
-      "rank": 7,
+      "rank": 6,
       "team": "FC K",
       "manager": "iKen Dang",
       "gw_pts": 37,
-      "total": 195,
+      "total": 759,
+      "league_total": 195,
       "turn2_pts": 195,
       "chips": [
         "3XC(GW9)",
@@ -202,7 +181,35 @@
       "bench_wasted": 73,
       "total_hits": 0,
       "team_value": 99.8,
-      "gap_leader": -84,
+      "gap_leader": -88,
+      "is_last": false
+    },
+    {
+      "entry": 772578,
+      "rank": 7,
+      "team": "Ngocdao",
+      "manager": "Ngoc Dao",
+      "gw_pts": 49,
+      "total": 750,
+      "league_total": 215,
+      "turn2_pts": 215,
+      "chips": [
+        "3XC(GW10)"
+      ],
+      "chips_map": {
+        "wc": false,
+        "tc": true,
+        "bb": false,
+        "fh": false
+      },
+      "best_gw": 84,
+      "best_gw_num": 4,
+      "worst_gw": 33,
+      "worst_gw_num": 5,
+      "bench_wasted": 104,
+      "total_hits": 4,
+      "team_value": 100.7,
+      "gap_leader": -97,
       "is_last": true
     }
   ],

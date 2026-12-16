@@ -62,14 +62,20 @@ def validate_progressions(label, standings, rank_progression, points_progression
             if len(values) != current_gw or not all(isinstance(value, (int, float)) for value in values):
                 raise ValueError(f"{label} {name} progression has invalid values for {team}")
 
-    for team, total in team_totals.items():
+    for item in standings:
+        team = item["team"]
+        total = item["total"]
         cumulative = points_progression[team]
         weekly = gw_points_progression[team]
         baseline = cumulative[start_event - 2] if start_event > 1 else 0
-        league_total = cumulative[-1] - baseline if cumulative else None
-        league_weekly_total = sum(weekly[start_event - 1:])
-        if not cumulative or league_total != total or league_weekly_total != total:
-            raise ValueError(f"{label} points do not reconcile with FPL total for {team}")
+        expected_league_total = cumulative[-1] - baseline if cumulative else None
+        weekly_league_total = sum(weekly[start_event - 1:])
+        expected_turn2_total = sum(weekly[10:min(19, current_gw)])
+        if (not cumulative or total != cumulative[-1]
+                or item.get("league_total") != expected_league_total
+                or weekly_league_total != expected_league_total
+                or item.get("turn2_pts") != expected_turn2_total):
+            raise ValueError(f"{label} season, league-start, or Turn 2 totals do not reconcile for {team}")
 
 def validate_output(output, private_payload):
     required_public = (
@@ -385,6 +391,7 @@ def main():
     # 6. LEAGUE 124+ | NÁT & RANK PROGRESSION
     print("Fetching League 124+ & histories...")
     l124_res = fetch_json(f"leagues-classic/{LEAGUE_124_ID}/standings/")
+    l124_start_event = l124_res.get('league', {}).get('start_event', 1)
     l124_standings = []
     l124_squads = {}
     histories = {}
@@ -428,6 +435,8 @@ def main():
         cur_list = hist.get('current', [])
         gw_totals = {h['event']: h['total_points'] for h in cur_list}
         gw_nets = {h['event']: h['points'] - h['event_transfers_cost'] for h in cur_list}
+        prior_league_events = [h for h in cur_list if h['event'] < l124_start_event]
+        league_baseline = max(prior_league_events, key=lambda h: h['event'])['total_points'] if prior_league_events else 0
 
         eh_cur = picks_res.get('entry_history', {})
         cur_hit = eh_cur.get('event_transfers_cost', 0)
@@ -438,12 +447,14 @@ def main():
             prev_total = prev_list[-1]['total_points'] if prev_list else 0
             eff_gw_pts = live_net
             eff_total = prev_total + live_net
+            league_total = eff_total - league_baseline
             gw_totals[current_gw] = eff_total
             gw_nets[current_gw] = live_net
             t2_pts = sum((h['points'] - h['event_transfers_cost']) for h in prev_list if 11 <= h['event'] <= 19) + (live_net if 11 <= current_gw <= 19 else 0)
         else:
             eff_gw_pts = gw_nets.get(current_gw, s['event_total'])
-            eff_total = s['total']
+            eff_total = cur_list[-1]['total_points'] if cur_list else s['total'] + league_baseline
+            league_total = s['total']
             t2_pts = sum((h['points'] - h['event_transfers_cost']) for h in cur_list if 11 <= h['event'] <= 19)
 
         l124_squads[s['entry_name']]['gw_pts'] = eff_gw_pts
@@ -465,6 +476,7 @@ def main():
             "manager": s['player_name'],
             "gw_pts": eff_gw_pts,
             "total": eff_total,
+            "league_total": league_total,
             "turn2_pts": t2_pts,
             "chips": chips,
             "chips_map": {
@@ -482,7 +494,7 @@ def main():
             "team_value": last_val
         })
 
-    l124_standings.sort(key=lambda x: x['total'], reverse=True)
+    l124_standings.sort(key=lambda x: (x['total'], x['league_total']), reverse=True)
     for idx_r, item in enumerate(l124_standings, 1):
         item['rank'] = idx_r
 
@@ -523,6 +535,7 @@ def main():
     # 7. LEAGUE IOC_124 (FULL ANALYTICS FOR STANDALONE IOC PAGE & VIP VAULT)
     print("Fetching League IOC_124 & full histories...")
     ioc_res = fetch_json(f"leagues-classic/{LEAGUE_IOC_ID}/standings/")
+    ioc_start_event = ioc_res.get('league', {}).get('start_event', 1)
     ioc_standings = []
     ioc_squads = {}
     ioc_histories = {}
@@ -566,6 +579,8 @@ def main():
         cur_list = hist.get('current', [])
         gw_totals = {h['event']: h['total_points'] for h in cur_list}
         gw_nets = {h['event']: h['points'] - h['event_transfers_cost'] for h in cur_list}
+        prior_league_events = [h for h in cur_list if h['event'] < ioc_start_event]
+        league_baseline = max(prior_league_events, key=lambda h: h['event'])['total_points'] if prior_league_events else 0
 
         eh_cur = picks_res.get('entry_history', {})
         cur_hit = eh_cur.get('event_transfers_cost', 0)
@@ -576,12 +591,14 @@ def main():
             prev_total = prev_list[-1]['total_points'] if prev_list else 0
             eff_gw_pts = live_net
             eff_total = prev_total + live_net
+            league_total = eff_total - league_baseline
             gw_totals[current_gw] = eff_total
             gw_nets[current_gw] = live_net
             t2_pts = sum((h['points'] - h['event_transfers_cost']) for h in prev_list if 11 <= h['event'] <= 19) + (live_net if 11 <= current_gw <= 19 else 0)
         else:
             eff_gw_pts = gw_nets.get(current_gw, s['event_total'])
-            eff_total = s['total']
+            eff_total = cur_list[-1]['total_points'] if cur_list else s['total'] + league_baseline
+            league_total = s['total']
             t2_pts = sum((h['points'] - h['event_transfers_cost']) for h in cur_list if 11 <= h['event'] <= 19)
 
         ioc_squads[s['entry_name']]['gw_pts'] = eff_gw_pts
@@ -602,6 +619,7 @@ def main():
             "manager": s['player_name'],
             "gw_pts": eff_gw_pts,
             "total": eff_total,
+            "league_total": league_total,
             "turn2_pts": t2_pts,
             "chips": chips,
             "chips_map": {
@@ -619,7 +637,7 @@ def main():
             "team_value": last_val
         })
 
-    ioc_standings.sort(key=lambda x: x['total'], reverse=True)
+    ioc_standings.sort(key=lambda x: (x['total'], x['league_total']), reverse=True)
     for idx_r, item in enumerate(ioc_standings, 1):
         item['rank'] = idx_r
 
@@ -712,7 +730,7 @@ def main():
     private_payload = {
         "vip_vault": vip_vault,
         "league_ioc": ioc_standings,
-        "league_ioc_start_event": ioc_res.get('league', {}).get('start_event', 1),
+        "league_ioc_start_event": ioc_start_event,
         "league_ioc_squads": ioc_squads,
         "ioc_turn1_awards": ioc_turn1_awards,
         "ioc_rank_progression": ioc_rank_prog,
@@ -725,7 +743,7 @@ def main():
         "current_gw": current_gw,
         "next_gw": next_gw,
         "next_deadline": next_deadline,
-        "league_124_start_event": l124_res.get('league', {}).get('start_event', 1),
+        "league_124_start_event": l124_start_event,
         "gw_headers": [f"GW{g}" for g in gw_range],
         "league_124": l124_standings,
         "league_124_squads": l124_squads,
