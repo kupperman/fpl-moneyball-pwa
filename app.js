@@ -594,7 +594,9 @@
           <span class="manager-showcase__person-manager">${esc(manager)}</span>
         </div>`;
       }).join('');
-      container.innerHTML = `<div class="manager-showcase__top">
+      container.innerHTML = `<div class="manager-showcase__floodlight manager-showcase__floodlight--left" aria-hidden="true"></div>
+      <div class="manager-showcase__floodlight manager-showcase__floodlight--right" aria-hidden="true"></div>
+      <div class="manager-showcase__top">
         <img class="manager-showcase__feature" src="./assets/league/manager-ninh-feature.webp" alt="HLV Ninh SS khoanh tay" width="158" height="220" loading="lazy" decoding="async">
         <div class="manager-showcase__center">
           <p class="text-[9px] sm:text-[11px] font-black uppercase tracking-[0.3em] text-cyan-200">Vietnam Fantasy Premier League</p>
