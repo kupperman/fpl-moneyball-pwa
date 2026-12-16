@@ -83,6 +83,7 @@
       selectedReplayGw = DATA.current_gw || 10;
       startCountdown();
       startBanterTicker();
+      renderManagerShowcase();
       renderHeroCards();
       renderTurn1Awards();
       setStandingMode(standingMode);
@@ -566,6 +567,44 @@
         sub.textContent = "Chế độ: Bảng Tổng Sắp Toàn Mùa Giải (GW1 – GW38)";
       }
       renderLeague124();
+    }
+
+    const MANAGER_PORTRAITS = {
+      'Ninh SS': 'manager-ninh.jpg',
+      'Cận VIP': 'manager-tit.jpg',
+      'Bao Bui': 'manager-bao.jpg',
+      'Ngocdao': 'manager-ngoc.jpg',
+      'SNAL': 'manager-cuong-a.jpg',
+      'XOẠC-UNITED': 'manager-cuong-b.jpg',
+      'FC K': 'manager-iken.jpg'
+    };
+
+    function renderManagerShowcase() {
+      const container = document.getElementById('manager-showcase-content');
+      if (!container || !Array.isArray(DATA?.league_124)) return;
+      const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
+      const teamOrder = ['Ninh SS', 'Cận VIP', 'Bao Bui', 'Ngocdao', 'SNAL', 'XOẠC-UNITED', 'FC K'];
+      const shortTeam = { 'Ninh SS': 'Ninh', 'Cận VIP': 'Cận VIP', 'Bao Bui': 'Bao', 'Ngocdao': 'Ngọc', 'SNAL': 'SNAL', 'XOẠC-UNITED': 'XOẠC', 'FC K': 'FC K' };
+      const cards = teamOrder.map(team => DATA.league_124.find(entry => entry.team === team)).filter(Boolean).map(entry => {
+        const image = MANAGER_PORTRAITS[entry.team];
+        const manager = getHlvLabel(entry.team, entry.manager);
+        return `<div class="manager-showcase__person" title="${esc(entry.team)} — ${esc(manager)}">
+          <img class="manager-showcase__avatar" src="./assets/league/${image}" alt="${esc(manager)}" width="72" height="72" loading="lazy" decoding="async">
+          <span class="manager-showcase__person-name">${esc(shortTeam[entry.team] || entry.team)}</span>
+          <span class="manager-showcase__person-manager">${esc(manager)}</span>
+        </div>`;
+      }).join('');
+      container.innerHTML = `<div class="manager-showcase__top">
+        <img class="manager-showcase__feature" src="./assets/league/manager-ninh-feature.webp" alt="HLV Ninh SS khoanh tay" width="158" height="220" loading="lazy" decoding="async">
+        <div class="manager-showcase__center">
+          <p class="text-[9px] sm:text-[11px] font-black uppercase tracking-[0.3em] text-cyan-200">Vietnam Fantasy Premier League</p>
+          <h2 class="manager-showcase__title mt-1 font-black uppercase text-white">124+ <span class="text-gold-gradient">Legends</span></h2>
+          <p class="manager-showcase__tagline mt-1 text-[8px] sm:text-[11px] font-bold uppercase tracking-[0.17em] sm:tracking-[0.28em] text-slate-200">7 Managers <span class="text-amber-300">•</span> 1 Dream <span class="text-amber-300">•</span> 1 Champion</p>
+          <div class="mt-2 text-amber-300 text-xl sm:text-3xl drop-shadow-[0_0_12px_rgba(251,191,36,0.55)]" aria-hidden="true"><i class="fa-solid fa-trophy"></i></div>
+        </div>
+        <img class="manager-showcase__feature manager-showcase__feature--right" src="./assets/league/manager-ngoc-feature.webp" alt="HLV Ngọc khoanh tay" width="158" height="220" loading="lazy" decoding="async">
+      </div>
+      <div class="manager-showcase__avatars" aria-label="Ảnh đại diện từng đội trong giải">${cards}</div>`;
     }
 
     function renderHeroCards() {
