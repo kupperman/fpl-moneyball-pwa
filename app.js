@@ -1679,7 +1679,12 @@
       currentPosFilter = pos;
       ['ALL', 'FWD', 'MID', 'DEF', 'GKP'].forEach(p => {
         const btn = document.getElementById('btn-filter-' + p);
-        if (btn) btn.className = p === pos ? "px-2.5 py-1 rounded-lg bg-cyan-600 text-white font-bold text-[11px]" : "px-2.5 py-1 rounded-lg text-slate-400 hover:text-white text-[11px]";
+        if (btn) {
+          btn.className = p === pos
+            ? "market-filter-button px-2.5 py-1 rounded-lg bg-cyan-600 text-white font-bold text-[11px]"
+            : "market-filter-button px-2.5 py-1 rounded-lg text-slate-400 hover:text-white text-[11px]";
+          btn.setAttribute('aria-pressed', String(p === pos));
+        }
       });
       renderMarketTable();
     }
@@ -1725,7 +1730,7 @@
           : 'Lọc theo vị trí hoặc tìm tên cầu thủ để tra cứu phong độ & tỷ lệ sở hữu';
       }
 
-      document.getElementById('market-table-body').innerHTML = filtered.map(p => isVipUnlocked ? `
+      document.getElementById('market-table-body').innerHTML = filtered.length ? filtered.map(p => isVipUnlocked ? `
         <tr class="hover:bg-slate-800/40 transition">
           <td class="p-2.5 font-bold text-white">${p.name}</td>
           <td class="p-2.5 text-slate-400 font-mono text-[11px]">${p.pos} • ${p.team}</td>
@@ -1746,7 +1751,7 @@
           <td class="p-2.5 text-right font-mono-numbers">${p.form}</td>
           <td class="p-2.5 text-right font-mono-numbers text-slate-400">${p.selected_by}%</td>
         </tr>
-      `).join('');
+      `).join('') : `<tr><td colspan="${isVipUnlocked ? 9 : 6}" class="p-6 text-center text-slate-400">Không tìm thấy cầu thủ phù hợp. Hãy thử tên hoặc vị trí khác.</td></tr>`;
     }
 
     function renderFixtureTable() {
@@ -1838,23 +1843,25 @@
 
     // NAVIGATION & AUTH
     function switchTab(tabId) {
+      const targetTab = document.getElementById('tab-' + tabId);
+      if (!targetTab) return;
       document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
-      document.querySelectorAll('nav button').forEach(el => {
+      document.querySelectorAll('#main-navigation button').forEach(el => {
         el.classList.remove('text-cyan-400', 'text-amber-400');
         el.classList.add('text-slate-400');
+        el.removeAttribute('aria-current');
       });
-      document.getElementById('tab-' + tabId).classList.remove('hidden');
+      targetTab.classList.remove('hidden');
       const activeNav = document.getElementById('nav-' + tabId);
       if (activeNav) {
         activeNav.classList.remove('text-slate-400');
         activeNav.classList.add(tabId === 'vip-vault' ? 'text-amber-400' : 'text-cyan-400');
         activeNav.setAttribute('aria-current', 'page');
       }
-      document.querySelectorAll('#main-navigation button').forEach(button => {
-        if (button !== activeNav) button.removeAttribute('aria-current');
-      });
       if (tabId === 'market' && DATA) updateComparison();
       if (tabId === 'pitch' && DATA) renderPitchView();
+      if (window.scrollY > 120) window.scrollTo({ top: 0, behavior: 'instant' });
+      requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
     }
 
     function handleVipButton() { isVipUnlocked ? switchTab('vip-vault') : togglePasswordModal(); }

@@ -170,6 +170,71 @@
     #league-124-tbody tr { border-bottom: 1px solid rgba(148, 163, 184, 0.08); }
     #league-124-tbody tr:hover { background-color: rgba(30, 64, 94, 0.32); }
     #chip-matrix-tbody tr:hover { background-color: rgba(30, 64, 94, 0.28); }
+    .app-navigation {
+      position: sticky; top: 64px; z-index: 40; display: flex; align-items: center; gap: 6px;
+      width: min(calc(100% - 48px), 1280px); margin: 0 auto; padding: 8px;
+      border: 1px solid rgba(34, 211, 238, 0.22); border-top: 0; border-radius: 0 0 18px 18px;
+      background: linear-gradient(180deg, rgba(8, 16, 32, 0.98), rgba(7, 13, 27, 0.94));
+      box-shadow: 0 12px 28px -22px rgba(34, 211, 238, 0.65);
+      transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+    }
+    .app-navigation button {
+      display: flex; flex: 1 1 0; flex-direction: row; align-items: center; justify-content: center; gap: 9px;
+      min-width: 0; min-height: 44px; padding: 7px 12px; border-radius: 12px;
+    }
+    .app-navigation button.hidden { display: none; }
+    .app-navigation button[aria-current="page"] { background: rgba(8, 145, 178, 0.16); box-shadow: inset 0 0 0 1px rgba(34, 211, 238, 0.2); }
+    .app-navigation button[aria-current="page"] i { filter: drop-shadow(0 0 5px currentColor); }
+    .app-navigation button i { margin: 0; }
+    .app-navigation button:focus-visible,
+    .market-filter-button:focus-visible,
+    .table-scroll-shell:focus-visible,
+    #player-search:focus-visible { outline: 2px solid #67e8f9; outline-offset: 2px; }
+    .table-scroll-shell {
+      max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin;
+      scrollbar-color: rgba(34, 211, 238, 0.42) rgba(15, 23, 42, 0.72);
+    }
+    .table-scroll-shell:focus-visible { outline: 2px solid #22d3ee; outline-offset: 2px; }
+    .market-data-table { min-width: 640px; }
+    .fixture-data-table { min-width: 790px; }
+    .vault-data-table { min-width: 500px; }
+    .chip-data-table { min-width: 410px; }
+    .pain-data-table { min-width: 580px; }
+    .table-scroll-hint { display: none; }
+    .market-filter-button { min-height: 44px; }
+    @media (max-width: 767px) {
+      body.pb-24 { padding-bottom: calc(6.25rem + env(safe-area-inset-bottom)); }
+      .app-navigation {
+        position: fixed; top: auto; bottom: calc(10px + env(safe-area-inset-bottom)); left: 50%; z-index: 60;
+        width: min(95%, 640px); margin: 0; padding: 6px 7px; transform: translateX(-50%);
+        border: 1px solid rgba(34, 211, 238, 0.28); border-radius: 18px;
+        background: rgba(7, 13, 27, 0.96); box-shadow: 0 12px 34px rgba(0, 0, 0, 0.55), 0 0 24px -16px rgba(34, 211, 238, 0.7);
+        backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      }
+      .app-navigation button { flex-direction: column; gap: 3px; min-height: 48px; padding: 5px 2px; font-size: 9px; line-height: 1.15; }
+      .app-navigation button i { font-size: 14px; }
+      .table-scroll-hint { display: block; }
+      .table-scroll-shell table { width: max-content; }
+      .fixture-data-table th:first-child, .fixture-data-table td:first-child { position: sticky; left: 0; z-index: 2; background: #0c1526; }
+      .fixture-data-table thead th:first-child { z-index: 3; background: #050b18; }
+      .chip-data-table th:first-child, .chip-data-table td:first-child,
+      .pain-data-table th:first-child, .pain-data-table td:first-child { position: sticky; left: 0; z-index: 2; background: #0c1526; }
+      .chip-data-table thead th:first-child, .pain-data-table thead th:first-child { z-index: 3; background: #050b18; }
+      .market-filter-button { min-height: 44px; }
+    }
+    @media (max-width: 360px) {
+      header { padding-right: 10px; padding-left: 10px; }
+      header .w-10.h-10 { width: 36px; height: 36px; }
+      header h1 { font-size: 11px; }
+      header #vip-label { font-size: 10px; }
+      header button[onclick="handleVipButton()"] { gap: 5px; padding-right: 8px; padding-left: 8px; }
+    }
+    @media (min-width: 768px) {
+      body.pb-24 { padding-bottom: 24px; }
+      .app-navigation button[aria-current="page"] { color: #67e8f9; }
+      .app-navigation button#nav-vip-vault[aria-current="page"] { color: #fbbf24; background: rgba(180, 83, 9, 0.16); box-shadow: inset 0 0 0 1px rgba(251, 191, 36, 0.24); }
+      .table-scroll-hint { display: none; }
+    }
     @media (max-width: 420px) {
       .manager-showcase__floodlight { width: 18px; height: 30px; opacity: 0.3; }
       .manager-showcase__trophy { width: 58px; }
@@ -263,7 +328,10 @@
       .standings-stage-score { font-size: 18px; }
       .standings-total__value { font-size: 17px; }
     }
-    @media (prefers-reduced-motion: reduce) { .manager-showcase * { scroll-behavior: auto !important; transition-duration: 0.01ms !important; } }
+    @media (prefers-reduced-motion: reduce) {
+      .manager-showcase *, .app-navigation *, .vip-card, .pitch-player { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+      .manager-showcase__person:hover, .manager-showcase__person:hover .manager-showcase__avatar, .pitch-player:hover { transform: none; }
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col pb-24 text-slate-100">
@@ -280,18 +348,18 @@
       <div>
         <div class="flex items-center gap-2">
           <h1 class="text-xs sm:text-base whitespace-nowrap font-extrabold tracking-tight text-white">124 <span class="text-gold-gradient italic">NAT FANTASY</span></h1>
-          <span class="text-[9px] font-bold px-2 py-0.5 rounded-full bg-cyan-950 text-cyan-300 border border-cyan-500/40 uppercase tracking-widest hidden sm:inline-block">LIVE SYNC 2026/27</span>
+          <span class="text-[9px] font-bold px-2 py-0.5 rounded-full bg-cyan-950 text-cyan-300 border border-cyan-500/40 uppercase tracking-widest hidden sm:inline-block">FPL 2026/27</span>
         </div>
         <p class="text-[10px] sm:text-[11px] text-slate-400 font-medium" id="sync-timestamp">Đang đồng bộ dữ liệu chính thức FPL...</p>
       </div>
     </div>
 
     <div class="flex items-center space-x-2">
-      <button onclick="handleVipButton()" class="text-xs bg-slate-900/90 hover:bg-slate-800 text-slate-200 px-3 py-2 rounded-xl border border-amber-500/40 flex items-center gap-1.5 transition shadow-md">
+      <button onclick="handleVipButton()" class="min-h-[44px] text-xs bg-slate-900/90 hover:bg-slate-800 text-slate-200 px-3 py-2 rounded-xl border border-amber-500/40 flex items-center gap-1.5 transition shadow-md">
         <i class="fa-solid fa-lock text-amber-400" id="vip-icon"></i>
         <span id="vip-label" class="font-bold text-xs">VIP Vault</span>
       </button>
-      <button onclick="loadLiveData()" aria-label="Làm mới dữ liệu" title="Làm mới dữ liệu" class="text-xs bg-gradient-to-r from-cyan-600 to-indigo-600 hover:from-cyan-500 hover:to-indigo-500 text-white p-2.5 rounded-xl flex items-center shadow-lg shadow-cyan-500/25 transition">
+      <button onclick="loadLiveData()" aria-label="Làm mới dữ liệu" title="Làm mới dữ liệu" class="min-w-[44px] min-h-[44px] justify-center text-xs bg-gradient-to-r from-cyan-600 to-indigo-600 hover:from-cyan-500 hover:to-indigo-500 text-white p-2.5 rounded-xl flex items-center shadow-lg shadow-cyan-500/25 transition">
         <i class="fa-solid fa-arrows-rotate" id="refresh-icon"></i>
       </button>
     </div>
@@ -304,6 +372,25 @@
       <div id="live-banter-ticker" class="text-slate-300 font-medium truncate">Đang tải điểm tin nóng giải 124+ | NÁT...</div>
     </div>
   </div>
+
+  <!-- PRIMARY TAB NAVIGATION: top subnav on desktop, thumb dock on mobile -->
+  <nav id="main-navigation" aria-label="Điều hướng chính" class="app-navigation vip-card shadow-2xl">
+    <button type="button" onclick="switchTab('standings')" id="nav-standings" aria-current="page" class="flex flex-col items-center text-cyan-400 text-[11px] font-bold px-3 py-1 rounded-xl transition">
+      <i class="fa-solid fa-trophy text-sm mb-0.5"></i><span>Đấu trường</span>
+    </button>
+    <button type="button" onclick="switchTab('pitch')" id="nav-pitch" class="flex flex-col items-center text-slate-400 hover:text-cyan-400 text-[11px] font-bold px-3 py-1 rounded-xl transition">
+      <i class="fa-solid fa-futbol text-sm mb-0.5"></i><span>Sa bàn 2D</span>
+    </button>
+    <button type="button" onclick="switchTab('market')" id="nav-market" class="flex flex-col items-center text-slate-400 hover:text-cyan-400 text-[11px] font-bold px-3 py-1 rounded-xl transition">
+      <i class="fa-solid fa-chart-line text-sm mb-0.5"></i><span>Market Radar</span>
+    </button>
+    <button type="button" onclick="switchTab('fixtures')" id="nav-fixtures" class="flex flex-col items-center text-slate-400 hover:text-cyan-400 text-[11px] font-bold px-3 py-1 rounded-xl transition">
+      <i class="fa-solid fa-calendar-days text-sm mb-0.5"></i><span>Heatmap 20 CLB</span>
+    </button>
+    <button type="button" onclick="switchTab('vip-vault')" id="nav-vip-vault" class="hidden flex-col items-center text-amber-400 text-[11px] font-bold px-3 py-1 rounded-xl transition">
+      <i class="fa-solid fa-user-secret text-sm mb-0.5"></i><span>Tác chiến</span>
+    </button>
+  </nav>
 
   <!-- MAIN CONTAINER -->
   <main id="app-main" tabindex="-1" class="flex-1 max-w-7xl w-full mx-auto p-3 sm:p-6 space-y-5">
@@ -378,8 +465,9 @@
               <span><i class="fa-solid fa-microchip text-purple-400 mr-1.5"></i> KHO CHIP PHASE 1 (HẠN GW19)</span>
               <span class="text-[9px] text-slate-400 font-normal">Xanh = Còn • Đỏ = Đã bắn</span>
             </h3>
-            <div class="w-full overflow-x-hidden">
-              <table class="w-full text-center text-[11px] text-slate-300">
+            <p class="table-scroll-hint mb-2 text-[10px] text-slate-400">Vuốt ngang để xem trạng thái chip và giá trị đầy đủ.</p>
+            <div class="table-scroll-shell rounded-lg" role="region" aria-label="Ma trận chip của bảy huấn luyện viên" tabindex="0">
+              <table class="chip-data-table w-full text-center text-[11px] text-slate-300">
                 <thead class="text-[9px] text-slate-400 uppercase bg-slate-950/60">
                   <tr>
                     <th class="p-1.5 text-left">Đội</th>
@@ -571,8 +659,9 @@
               </div>
               <span class="text-[10px] px-2 py-0.5 rounded-full bg-rose-950/70 text-rose-300 border border-rose-500/30 font-bold">Số Liệu Thật 100%</span>
             </div>
-            <div class="w-full overflow-x-hidden">
-              <table class="w-full text-left text-xs text-slate-300">
+            <p class="table-scroll-hint mb-2 text-[10px] text-slate-400">Vuốt ngang bảng để xem đủ các chỉ số từng HLV.</p>
+            <div class="table-scroll-shell rounded-lg" role="region" aria-label="Hồ sơ điểm tốt, điểm xấu và điểm dự bị của bảy huấn luyện viên" tabindex="0">
+              <table class="pain-data-table w-full text-left text-xs text-slate-300">
                 <thead class="bg-slate-950/70 text-[10px] text-slate-400 uppercase border-b border-slate-800">
                   <tr>
                     <th class="p-2">HLV / Đội</th>
@@ -658,7 +747,7 @@
         </div>
 
         <!-- CỘT PHẢI: 3 CARD PHÂN TÍCH ĐẦY ĐẶN KHÔNG MỘT KHOẢNG TRỐNG -->
-        <div class="lg:col-span-5 space-y-4 flex flex-col justify-between">
+        <div class="lg:col-span-5 space-y-4 flex flex-col">
           
           <!-- CARD 1: PLAYER TACTICAL INSPECTOR -->
           <div class="vip-card rounded-2xl p-4 border border-cyan-500/30" id="pitch-inspector-card">
@@ -773,7 +862,7 @@
         </div>
 
         <!-- HEAD-TO-HEAD & WATCHDOG -->
-        <div class="lg:col-span-6 vip-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between space-y-4">
+        <div class="lg:col-span-6 vip-card rounded-2xl p-4 sm:p-5 flex flex-col space-y-4">
           <div>
             <div class="flex items-center justify-between mb-3">
               <h3 class="text-sm font-extrabold text-white flex items-center gap-2">
@@ -817,18 +906,19 @@
             <p class="text-[11px] text-slate-400" id="market-table-subtitle">Lọc theo vị trí hoặc tìm tên cầu thủ để tra cứu phong độ & tỷ lệ sở hữu</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <input type="text" id="player-search" oninput="renderMarketTable()" placeholder="Tìm cầu thủ..." class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1 text-xs text-white focus:outline-none focus:border-cyan-500 w-36">
-            <div class="flex items-center space-x-1 bg-slate-950 p-1 rounded-xl border border-slate-800 text-xs">
-              <button onclick="filterPlayerPos('ALL')" id="btn-filter-ALL" class="px-2.5 py-1 rounded-lg bg-cyan-600 text-white font-bold text-[11px]">Tất Cả</button>
-              <button onclick="filterPlayerPos('FWD')" id="btn-filter-FWD" class="px-2.5 py-1 rounded-lg text-slate-400 hover:text-white text-[11px]">FWD</button>
-              <button onclick="filterPlayerPos('MID')" id="btn-filter-MID" class="px-2.5 py-1 rounded-lg text-slate-400 hover:text-white text-[11px]">MID</button>
-              <button onclick="filterPlayerPos('DEF')" id="btn-filter-DEF" class="px-2.5 py-1 rounded-lg text-slate-400 hover:text-white text-[11px]">DEF</button>
-              <button onclick="filterPlayerPos('GKP')" id="btn-filter-GKP" class="px-2.5 py-1 rounded-lg text-slate-400 hover:text-white text-[11px]">GKP</button>
+            <input type="search" id="player-search" oninput="renderMarketTable()" aria-label="Tìm cầu thủ theo tên hoặc câu lạc bộ" placeholder="Tìm cầu thủ..." class="min-h-[44px] w-full sm:w-36 bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1 text-xs text-white focus:outline-none focus:border-cyan-500">
+            <div class="flex flex-wrap items-center justify-between sm:justify-start gap-1 bg-slate-950 p-1 rounded-xl border border-slate-800 text-xs">
+              <button type="button" onclick="filterPlayerPos('ALL')" id="btn-filter-ALL" aria-pressed="true" class="market-filter-button px-2.5 py-1 rounded-lg bg-cyan-600 text-white font-bold text-[11px]">Tất Cả</button>
+              <button type="button" onclick="filterPlayerPos('FWD')" id="btn-filter-FWD" aria-pressed="false" class="market-filter-button px-2.5 py-1 rounded-lg text-slate-400 hover:text-white text-[11px]">FWD</button>
+              <button type="button" onclick="filterPlayerPos('MID')" id="btn-filter-MID" aria-pressed="false" class="market-filter-button px-2.5 py-1 rounded-lg text-slate-400 hover:text-white text-[11px]">MID</button>
+              <button type="button" onclick="filterPlayerPos('DEF')" id="btn-filter-DEF" aria-pressed="false" class="market-filter-button px-2.5 py-1 rounded-lg text-slate-400 hover:text-white text-[11px]">DEF</button>
+              <button type="button" onclick="filterPlayerPos('GKP')" id="btn-filter-GKP" aria-pressed="false" class="market-filter-button px-2.5 py-1 rounded-lg text-slate-400 hover:text-white text-[11px]">GKP</button>
             </div>
           </div>
         </div>
-        <div class="w-full overflow-x-hidden">
-          <table class="w-full text-left text-xs text-slate-300">
+        <p class="table-scroll-hint mb-2 text-[10px] text-slate-400">Vuốt ngang bảng để xem đủ các chỉ số.</p>
+        <div class="table-scroll-shell rounded-lg" role="region" aria-label="Bảng dữ liệu 35 cầu thủ" tabindex="0">
+          <table class="market-data-table w-full text-left text-xs text-slate-300">
             <thead class="bg-slate-950/70 text-[10px] text-slate-400 uppercase tracking-wider border-b border-slate-800" id="market-table-head"></thead>
             <tbody id="market-table-body" class="divide-y divide-slate-800/50"></tbody>
           </table>
@@ -846,7 +936,7 @@
             </h2>
             <p class="text-[11px] text-slate-400">Xếp từ CLB lịch thơm nhất đến khó nhất kèm top ngôi sao ghi điểm từng đội</p>
           </div>
-          <div class="flex items-center space-x-1 text-[9px] font-bold">
+          <div class="flex flex-wrap items-center gap-1.5 text-[9px] font-bold">
             <span class="badge-diff-1 px-1.5 py-0.5 rounded">1: Cực Mềm</span>
             <span class="badge-diff-2 px-1.5 py-0.5 rounded">2: Mềm</span>
             <span class="badge-diff-3 px-1.5 py-0.5 rounded">3: Vừa</span>
@@ -854,8 +944,9 @@
             <span class="badge-diff-5 px-1.5 py-0.5 rounded">5: Rất Khó</span>
           </div>
         </div>
-        <div class="w-full overflow-x-hidden">
-          <table class="w-full text-left text-xs text-slate-300">
+        <p class="table-scroll-hint mb-2 text-[10px] text-slate-400">Vuốt ngang để xem trọn lịch GW và mức độ khó.</p>
+        <div class="table-scroll-shell rounded-lg" role="region" aria-label="Heatmap lịch thi đấu 20 câu lạc bộ" tabindex="0">
+          <table class="fixture-data-table w-full text-left text-xs text-slate-300">
             <thead class="bg-slate-950/70 text-[10px] text-slate-400 uppercase tracking-wider border-b border-slate-800" id="fixture-thead"></thead>
             <tbody id="fixture-table-body" class="divide-y divide-slate-800/50"></tbody>
           </table>
@@ -885,8 +976,9 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
           <div class="lg:col-span-7 bg-slate-950/80 p-4 rounded-xl border border-slate-800">
             <h4 class="text-xs font-bold text-cyan-400 mb-3 flex items-center gap-2"><i class="fa-solid fa-users"></i> Đội Hình Thực Tế 15 Cầu Thủ Hiện Tại</h4>
-            <div class="w-full overflow-x-hidden">
-              <table class="w-full text-left text-xs text-slate-300">
+            <p class="table-scroll-hint mb-2 text-[10px] text-slate-400">Vuốt ngang bảng đội hình để xem đủ giá và điểm.</p>
+            <div class="table-scroll-shell rounded-lg" role="region" aria-label="Đội hình VIP 15 cầu thủ" tabindex="0">
+              <table class="vault-data-table w-full text-left text-xs text-slate-300">
                 <thead class="text-[10px] text-slate-400 border-b border-slate-800 uppercase">
                   <tr><th class="p-1.5">Vị Trí</th><th class="p-1.5">Cầu Thủ</th><th class="p-1.5 text-right">Giá</th><th class="p-1.5 text-right">Điểm Mùa</th></tr>
                 </thead>
@@ -917,8 +1009,9 @@
               <span class="text-[10px] bg-slate-900 text-slate-300 font-mono px-2 py-1 rounded-lg border border-slate-700">ID: 155330</span>
             </div>
           </div>
-          <div class="w-full overflow-x-hidden">
-            <table class="w-full text-left text-xs text-slate-300">
+          <p class="table-scroll-hint mb-2 text-[10px] text-slate-400">Vuốt ngang bảng giải công ty để xem đủ cột.</p>
+          <div class="table-scroll-shell rounded-lg" role="region" aria-label="Bảng xếp hạng giải IOC-124" tabindex="0">
+            <table class="vault-data-table w-full text-left text-xs text-slate-300">
               <thead class="bg-slate-900/80 text-[10px] text-slate-400 uppercase tracking-wider border-b border-slate-800">
                 <tr>
                   <th class="p-2.5 text-center w-12">Hạng</th>
@@ -936,25 +1029,6 @@
     </div>
 
   </main>
-
-  <!-- FLOATING GLASS DOCK NAVIGATION -->
-  <nav id="main-navigation" aria-label="Điều hướng chính" class="fixed bottom-3 left-1/2 -translate-x-1/2 w-[95%] max-w-xl z-50 vip-card rounded-2xl border border-cyan-500/25 py-2 px-3 flex justify-around items-center shadow-2xl">
-    <button onclick="switchTab('standings')" id="nav-standings" aria-current="page" class="flex flex-col items-center text-cyan-400 text-[11px] font-bold px-3 py-1 rounded-xl transition">
-      <i class="fa-solid fa-trophy text-sm mb-0.5"></i><span>Đấu trường</span>
-    </button>
-    <button onclick="switchTab('pitch')" id="nav-pitch" class="flex flex-col items-center text-slate-400 hover:text-cyan-400 text-[11px] font-bold px-3 py-1 rounded-xl transition">
-      <i class="fa-solid fa-futbol text-sm mb-0.5"></i><span>Sa bàn 2D</span>
-    </button>
-    <button onclick="switchTab('market')" id="nav-market" class="flex flex-col items-center text-slate-400 hover:text-cyan-400 text-[11px] font-bold px-3 py-1 rounded-xl transition">
-      <i class="fa-solid fa-chart-line text-sm mb-0.5"></i><span>Market Radar</span>
-    </button>
-    <button onclick="switchTab('fixtures')" id="nav-fixtures" class="flex flex-col items-center text-slate-400 hover:text-cyan-400 text-[11px] font-bold px-3 py-1 rounded-xl transition">
-      <i class="fa-solid fa-calendar-days text-sm mb-0.5"></i><span>Heatmap 20 CLB</span>
-    </button>
-    <button onclick="switchTab('vip-vault')" id="nav-vip-vault" class="hidden flex-col items-center text-amber-400 text-[11px] font-bold px-3 py-1 rounded-xl transition">
-      <i class="fa-solid fa-user-secret text-sm mb-0.5"></i><span>Tác chiến</span>
-    </button>
-  </nav>
 
   <!-- MODAL NHÀ HẢO TÂM -->
   <div id="haotam-modal" class="fixed inset-0 bg-black/85 z-50 hidden flex items-center justify-center p-4">
@@ -1007,6 +1081,6 @@
   </div>
 
   <script>window.HUB_MODE = '124';</script>
-  <script src='app.js?v=22'></script>
+  <script src='app.js?v=23'></script>
 </body>
 </html>
