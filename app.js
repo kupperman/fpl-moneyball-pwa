@@ -579,7 +579,6 @@
         const manager = getHlvLabel(entry.team, entry.manager);
         return `<figure class="manager-showcase__feature-card ${index === 1 ? 'manager-showcase__feature-card--right' : ''}">
           <img class="manager-showcase__feature" src="./assets/league/${profile.image}" alt="${esc(manager)} — ${esc(profile.team)}" width="300" height="340" loading="lazy" decoding="async">
-          <figcaption class="manager-showcase__feature-caption"><span>${esc(profile.team)}</span><span>${esc(manager)}</span></figcaption>
         </figure>`;
       });
       const cards = teamOrder.map(team => DATA.league_124.find(entry => entry.team === team)).filter(Boolean).map(entry => {
