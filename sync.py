@@ -46,7 +46,9 @@ def encrypt_vault(payload, passphrase):
         "ciphertext": encode(ciphertext)
     }
 
-def validate_progressions(label, standings, rank_progression, points_progression, gw_points_progression, current_gw):
+def validate_progressions(label, standings, rank_progression, points_progression, gw_points_progression, current_gw, start_event=1):
+    if not isinstance(start_event, int) or not 1 <= start_event <= current_gw:
+        raise ValueError(f"{label} has an invalid start event")
     team_totals = {item["team"]: item["total"] for item in standings}
     expected_teams = set(team_totals)
     for name, series_map in (
@@ -63,7 +65,10 @@ def validate_progressions(label, standings, rank_progression, points_progression
     for team, total in team_totals.items():
         cumulative = points_progression[team]
         weekly = gw_points_progression[team]
-        if not cumulative or cumulative[-1] != total or sum(weekly) != total:
+        baseline = cumulative[start_event - 2] if start_event > 1 else 0
+        league_total = cumulative[-1] - baseline if cumulative else None
+        league_weekly_total = sum(weekly[start_event - 1:])
+        if not cumulative or league_total != total or league_weekly_total != total:
             raise ValueError(f"{label} points do not reconcile with FPL total for {team}")
 
 def validate_output(output, private_payload):
@@ -92,7 +97,8 @@ def validate_output(output, private_payload):
 
     validate_progressions(
         "124+", output["league_124"], output["rank_progression"],
-        output["points_progression"], output["gw_points_progression"], output["current_gw"]
+        output["points_progression"], output["gw_points_progression"], output["current_gw"],
+        output.get("league_124_start_event", 1)
     )
 
     timestamp = datetime.strptime(output["updated_at"], "%Y-%m-%d %H:%M UTC").replace(tzinfo=timezone.utc)
@@ -111,7 +117,7 @@ def validate_output(output, private_payload):
     validate_progressions(
         "IOC", private_payload["league_ioc"], private_payload["ioc_rank_progression"],
         private_payload["ioc_points_progression"], private_payload["ioc_gw_points_progression"],
-        output["current_gw"]
+        output["current_gw"], private_payload.get("league_ioc_start_event", 1)
     )
 
     forbidden = required_private
@@ -706,6 +712,7 @@ def main():
     private_payload = {
         "vip_vault": vip_vault,
         "league_ioc": ioc_standings,
+        "league_ioc_start_event": ioc_res.get('league', {}).get('start_event', 1),
         "league_ioc_squads": ioc_squads,
         "ioc_turn1_awards": ioc_turn1_awards,
         "ioc_rank_progression": ioc_rank_prog,
@@ -718,6 +725,7 @@ def main():
         "current_gw": current_gw,
         "next_gw": next_gw,
         "next_deadline": next_deadline,
+        "league_124_start_event": l124_res.get('league', {}).get('start_event', 1),
         "gw_headers": [f"GW{g}" for g in gw_range],
         "league_124": l124_standings,
         "league_124_squads": l124_squads,
