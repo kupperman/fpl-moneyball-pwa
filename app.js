@@ -569,6 +569,19 @@
       const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
       const teamOrder = ['Ninh SS', 'Cận VIP', 'Bao Bui', 'Ngocdao', 'SNAL', 'XOẠC-UNITED', 'FC K'];
       const shortTeam = { 'Ninh SS': 'Ninh', 'Cận VIP': 'Cận VIP', 'Bao Bui': 'Bao', 'Ngocdao': 'Ngọc', 'SNAL': 'SNAL', 'XOẠC-UNITED': 'XOẠC', 'FC K': 'FC K' };
+      const featuredTeams = [
+        { team: 'Ninh SS', image: 'manager-ninh-feature.webp' },
+        { team: 'XOẠC-UNITED', image: 'manager-ngoc-feature-v19.webp' }
+      ];
+      const featured = featuredTeams.map((profile, index) => {
+        const entry = DATA.league_124.find(item => item.team === profile.team);
+        if (!entry) return '';
+        const manager = getHlvLabel(entry.team, entry.manager);
+        return `<figure class="manager-showcase__feature-card ${index === 1 ? 'manager-showcase__feature-card--right' : ''}">
+          <img class="manager-showcase__feature" src="./assets/league/${profile.image}" alt="${esc(manager)} — ${esc(profile.team)}" width="300" height="340" loading="lazy" decoding="async">
+          <figcaption class="manager-showcase__feature-caption"><span>${esc(profile.team)}</span><span>${esc(manager)}</span></figcaption>
+        </figure>`;
+      });
       const cards = teamOrder.map(team => DATA.league_124.find(entry => entry.team === team)).filter(Boolean).map(entry => {
         const image = MANAGER_PORTRAITS[entry.team];
         const manager = getHlvLabel(entry.team, entry.manager);
@@ -581,16 +594,18 @@
       container.innerHTML = `<div class="manager-showcase__floodlight manager-showcase__floodlight--left" aria-hidden="true"></div>
       <div class="manager-showcase__floodlight manager-showcase__floodlight--right" aria-hidden="true"></div>
       <div class="manager-showcase__top">
-        <img class="manager-showcase__feature" src="./assets/league/manager-ninh-feature.webp" alt="HLV Ninh SS khoanh tay" width="158" height="220" loading="lazy" decoding="async">
+        ${featured[0]}
         <div class="manager-showcase__center">
           <p class="text-[9px] sm:text-[11px] font-black uppercase tracking-[0.3em] text-cyan-200">Vietnam Fantasy Premier League</p>
           <h2 class="manager-showcase__title mt-1 font-black uppercase text-white">124 <span class="text-gold-gradient">NAT FANTASY</span></h2>
-          <p class="manager-showcase__tagline mt-1 text-[8px] sm:text-[11px] font-bold uppercase tracking-[0.17em] sm:tracking-[0.28em] text-slate-200">7 Managers <span class="text-amber-300">•</span> 1 Dream <span class="text-amber-300">•</span> 1 Champion</p>
+          <p class="manager-showcase__tagline mt-1 text-[8px] sm:text-[11px] font-bold uppercase tracking-[0.17em] sm:tracking-[0.28em] text-slate-200">7 HLV <span class="text-amber-300">•</span> 1 Giải Đấu <span class="text-amber-300">•</span> 1 Nhà Vô Địch</p>
           <img class="manager-showcase__trophy" src="./assets/league/manager-showcase-trophy.webp" alt="Cúp vô địch Fantasy Premier League" width="100" height="125" loading="eager" decoding="async" fetchpriority="high">
         </div>
-        <img class="manager-showcase__feature manager-showcase__feature--right" src="./assets/league/manager-ngoc-feature-v19.webp" alt="HLV mặc áo Manchester United trên sân tập" width="158" height="220" loading="lazy" decoding="async">
+        ${featured[1]}
       </div>
-      <div class="manager-showcase__avatars" aria-label="Ảnh đại diện từng đội trong giải">${cards}</div>`;
+      <div class="manager-showcase__roster">
+        <div class="manager-showcase__avatars" aria-label="Ảnh đại diện 7 đội trong giải">${cards}</div>
+      </div>`;
     }
 
     function renderHeroCards() {
@@ -643,18 +658,17 @@
 
       const stage2End = Math.min(Math.max(Number(DATA.current_gw) || 11, 11), 19);
       const subtitle = document.getElementById('standings-subtitle');
-      if (subtitle) {
-        subtitle.textContent = 'Chặng 1: GW1–GW10 • Chặng 2: GW11–GW' + stage2End + ' • Tổng mùa nằm cạnh ảnh HLV';
-      }
+      if (subtitle) subtitle.textContent = 'Tổng mùa = Chặng 1 + Chặng 2';
 
       thead.innerHTML =
         '<tr>' +
-          '<th scope="col" class="px-1.5 py-2 text-center w-10 whitespace-nowrap">Hạng</th>' +
-          '<th scope="col" class="px-1.5 py-2 whitespace-nowrap">Đội bóng & HLV <span class="block text-[8px] normal-case tracking-normal text-amber-300/80">Tổng mùa</span></th>' +
-          '<th scope="col" class="px-1.5 py-2 text-right whitespace-nowrap"><span class="block font-black text-amber-300">Chặng 1</span><span class="standings-stage-range">GW1–10</span></th>' +
-          '<th scope="col" class="px-1.5 py-2 text-right whitespace-nowrap"><span class="block font-black text-cyan-300">Chặng 2</span><span class="standings-stage-range">GW11–' + stage2End + '</span></th>' +
-          '<th scope="col" class="px-1.5 py-2 text-right whitespace-nowrap">GW' + DATA.current_gw + '</th>' +
-          '<th scope="col" class="standings-status px-1.5 py-2 text-center whitespace-nowrap">Trạng thái</th>' +
+          '<th scope="col" rowspan="2" class="px-2 py-2 text-center whitespace-nowrap">Hạng</th>' +
+          '<th scope="col" rowspan="2" class="px-2 py-2 text-left whitespace-nowrap">Đội / HLV</th>' +
+          '<th scope="colgroup" colspan="2" class="standings-group-heading px-2 py-2 text-center">ĐIỂM THEO CHẶNG</th>' +
+        '</tr>' +
+        '<tr>' +
+          '<th scope="col" class="px-2 py-2 text-right whitespace-nowrap"><span class="standings-stage-title text-amber-300">Chặng 1</span><span class="standings-stage-range">GW1–10</span></th>' +
+          '<th scope="col" class="px-2 py-2 text-right whitespace-nowrap"><span class="standings-stage-title text-cyan-300">Chặng 2</span><span class="standings-stage-range">GW11–' + stage2End + '</span></th>' +
         '</tr>';
 
       const league = DATA.league_124;
@@ -675,61 +689,56 @@
         const turn2Points = Number(s.turn2_pts) || 0;
         const stage1Leader = turn1Points === turn1Leader;
         const stage2Leader = turn2Points === turn2Leader;
-        let teamNameStyle = isNinh ? 'text-blue-400' : 'text-white';
         let rankBadge = '#' + dispRank;
         let rowStyle = 'hover:bg-slate-800/40 cursor-pointer';
-        let statusTag = '<span class="px-2 py-0.5 rounded-full text-[10px] bg-slate-800 text-slate-300 border border-slate-700 inline-block whitespace-nowrap">An Toàn</span>';
+        let identityNote = '';
 
         if (dispRank === 1) {
-          rankBadge = '🥇 #1';
-          statusTag = '<span class="px-2 py-0.5 rounded-full text-[10px] bg-amber-500/20 text-amber-300 font-extrabold border border-amber-500/40 inline-block whitespace-nowrap">Quán Quân</span>';
+          rankBadge = '#1';
         } else if (dispRank === 2) {
-          rankBadge = '🥈 #2';
+          rankBadge = '#2';
           rowStyle = 'bg-cyan-950/15 border-l-2 border-cyan-400 hover:bg-cyan-950/30 cursor-pointer';
-          statusTag = Number(s.total) === Number(league[0]?.total)
-            ? '<span class="px-2 py-0.5 rounded-full text-[10px] bg-cyan-500/20 text-cyan-300 font-extrabold border border-cyan-500/40 inline-block whitespace-nowrap">Đồng điểm #1</span>'
-            : '<span class="px-2 py-0.5 rounded-full text-[10px] bg-cyan-500/20 text-cyan-300 font-extrabold border border-cyan-500/40 inline-block whitespace-nowrap">Á Quân</span>';
+          if (Number(s.total) === Number(league[0]?.total)) {
+            identityNote = '<span class="standings-note standings-note--tie">Đồng điểm dẫn đầu</span>';
+          }
         } else if (dispRank === 3) {
-          rankBadge = '🥉 #3';
-          statusTag = '<span class="px-2 py-0.5 rounded-full text-[10px] bg-slate-800 text-slate-300 border border-slate-700 inline-block whitespace-nowrap">Top 3</span>';
+          rankBadge = '#3';
         } else if (s.is_last) {
           rowStyle = 'bg-rose-950/15 hover:bg-rose-950/30 cursor-pointer';
-          statusTag = '<span onclick="event.stopPropagation(); openHaoTamModal()" class="cursor-pointer px-2 py-0.5 rounded-full text-[10px] bg-rose-500/25 text-rose-300 font-black border border-rose-500/50 inline-block whitespace-nowrap">Nhà Hảo Tâm</span>';
+          identityNote = '<button type="button" onclick="event.stopPropagation(); openHaoTamModal()" class="standings-note standings-note--charity">Nhà Hảo Tâm</button>';
         }
 
         if (isNinh) {
-          teamNameStyle = 'text-blue-400';
           const gapBottom = Math.max(0, Number(s.total) - lowestSeasonTotal);
-          statusTag = '<span onclick="event.stopPropagation(); openSamsungModal()" title="Bấm xem hồ sơ Xanh Samsung" class="cursor-pointer px-2 py-0.5 rounded-full text-[10px] bg-slate-900 text-blue-300/90 border border-blue-500/30 hover:border-blue-400 transition inline-block whitespace-nowrap">#' + dispRank + ' • +' + gapBottom + 'đ đáy</span>';
+          identityNote = '<button type="button" onclick="event.stopPropagation(); openSamsungModal()" title="Mở hồ sơ Xanh Samsung" class="standings-note standings-note--ninh">Xanh Samsung · +' + gapBottom + 'đ đáy</button>';
         }
 
         if (isSpot) {
           rowStyle = 'bg-cyan-500/15 border-l-4 border-cyan-400 ring-1 ring-cyan-400/40 cursor-pointer';
         }
 
-        const stage1Class = stage1Leader ? 'text-amber-300 font-black' : 'text-slate-300 font-bold';
-        const stage2Class = stage2Leader ? 'text-cyan-300 font-black' : 'text-slate-300 font-bold';
         const focusAction = 'focusSpotlightTeam(&quot;' + s.team + '&quot;, true)';
         return '<tr onclick="' + focusAction + '" title="Bấm để soi đường điểm của ' + s.team + ' (' + hlv + ')" class="' + rowStyle + ' standings-row transition">' +
           '<td class="px-1.5 py-2 text-center font-black whitespace-nowrap ' + (dispRank <= 2 ? 'text-amber-400' : 'text-slate-400') + '">' + rankBadge + '</td>' +
           '<td class="px-1.5 py-2 whitespace-nowrap standings-team-cell">' +
             '<div class="manager-identity">' +
+              '<span class="standings-rank-mobile ' + (dispRank <= 2 ? 'is-top-rank' : '') + '" aria-hidden="true">' + rankBadge + '</span>' +
               '<img class="manager-row-avatar" src="./assets/league/' + portrait + '" alt="Ảnh ' + hlv + '" width="32" height="32" loading="lazy" decoding="async">' +
               '<span class="w-1.5 h-1.5 rounded-full shrink-0" aria-hidden="true" style="background-color:' + teamCol + '; box-shadow: 0 0 6px ' + teamCol + '"></span>' +
-              '<span class="min-w-0 flex-1 overflow-hidden"><span class="block truncate font-extrabold ' + teamNameStyle + '">' + s.team + '</span><span class="block truncate text-[9px] font-semibold text-slate-300">' + hlv + '</span></span>' +
-              '<span class="standings-total" aria-label="Tổng mùa ' + s.total + ' điểm"><span class="standings-total__value font-mono-numbers">' + s.total + '</span><span class="standings-total__label">MÙA</span></span>' +
+              '<span class="manager-identity__labels"><span class="manager-identity__team ' + (isNinh ? 'text-blue-300' : 'text-white') + '">' + s.team + '</span><span class="manager-identity__coach">' + hlv + '</span>' + (identityNote ? '<span class="manager-identity__note">' + identityNote + '</span>' : '') + '</span>' +
+              '<span class="standings-total" aria-label="Tổng mùa ' + s.total + ' điểm"><span class="standings-total__label">TỔNG MÙA</span><span class="standings-total__value font-mono-numbers">' + s.total + '</span></span>' +
             '</div>' +
           '</td>' +
-          '<td class="px-1.5 py-2 text-right whitespace-nowrap" title="Điểm Chặng 1">' +
-            '<span class="font-mono-numbers ' + stage1Class + '">' + turn1Points + '</span>' +
-            (stage1Leader ? '<span class="standings-stage-leader text-amber-300"> Đỉnh</span>' : '') +
+          '<td data-stage-label="CHẶNG 1 · GW1–10" class="standings-stage-cell standings-stage-cell--turn1' + (stage1Leader ? ' is-leader' : '') + ' px-2 py-2 text-right" title="Điểm Chặng 1">' +
+            '<span class="standings-stage-mobile-label">Chặng 1 · GW1–10</span>' +
+            '<span class="standings-stage-score font-mono-numbers">' + turn1Points + '</span>' +
+            '<span class="standings-stage-leader text-amber-300"' + (stage1Leader ? '' : ' aria-hidden="true"') + '>' + (stage1Leader ? 'DẪN ĐẦU' : '&nbsp;') + '</span>' +
           '</td>' +
-          '<td class="px-1.5 py-2 text-right whitespace-nowrap" title="Điểm Chặng 2">' +
-            '<span class="font-mono-numbers ' + stage2Class + '">' + turn2Points + '</span>' +
-            (stage2Leader ? '<span class="standings-stage-leader text-cyan-300"> Đỉnh</span>' : '') +
+          '<td data-stage-label="CHẶNG 2 · GW11–' + stage2End + '" class="standings-stage-cell standings-stage-cell--turn2' + (stage2Leader ? ' is-leader' : '') + ' px-2 py-2 text-right" title="Điểm Chặng 2">' +
+            '<span class="standings-stage-mobile-label">Chặng 2 · GW11–' + stage2End + '</span>' +
+            '<span class="standings-stage-score font-mono-numbers">' + turn2Points + '</span>' +
+            '<span class="standings-stage-leader text-cyan-300"' + (stage2Leader ? '' : ' aria-hidden="true"') + '>' + (stage2Leader ? 'DẪN ĐẦU' : '&nbsp;') + '</span>' +
           '</td>' +
-          '<td class="px-1.5 py-2 text-right font-mono-numbers font-bold whitespace-nowrap ' + (s.gw_pts >= 64 ? 'text-emerald-400' : 'text-slate-300') + '">' + s.gw_pts + '</td>' +
-          '<td class="standings-status p-2.5 text-center whitespace-nowrap">' + statusTag + '</td>' +
         '</tr>';
       }).join('');
     }
