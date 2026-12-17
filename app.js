@@ -652,7 +652,7 @@
       const teamOrder = ['Ninh SS', 'Cận VIP', 'Bao Bui', 'Ngocdao', 'SNAL', 'XOẠC-UNITED', 'FC K'];
       const featuredTeams = [
         { team: 'Ninh SS', image: 'manager-ninh-feature.webp' },
-        { team: 'XOẠC-UNITED', image: 'manager-ngoc-feature-v19.webp' }
+        { team: 'Ngocdao', image: 'manager-ngoc-suit-feature.png' }
       ];
       const featured = featuredTeams.map((profile, index) => {
         const entry = DATA.league_124.find(item => item.team === profile.team);
