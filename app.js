@@ -118,7 +118,7 @@
     const HLV_LABEL_MAP = {
       'Bao Bui': 'HLV Bảo',
       'Cận VIP': 'HLV Tít',
-      'SNAL': 'HLV Cường',
+      'SNAL': 'HLV Cương',
       'FC K': 'HLV iKen',
       'Ninh SS': 'HLV Ninh',
       'Ngocdao': 'HLV Ngọc',
