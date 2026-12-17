@@ -117,8 +117,8 @@
 
     const HLV_LABEL_MAP = {
       'Bao Bui': 'HLV Bảo',
-      'Cận VIP': 'HLV TíT',
-      'SNAL': 'HLV Cương',
+      'Cận VIP': 'HLV Tít',
+      'SNAL': 'HLV Cường',
       'FC K': 'HLV iKen',
       'Ninh SS': 'HLV Ninh',
       'Ngocdao': 'HLV Ngọc',
@@ -161,20 +161,33 @@
       if (!DATA || !DATA.league_124) return [];
       const l = DATA.league_124;
       const turn1Total = team => DATA.points_progression?.[team]?.[9] || 0;
-      const turn1Standings = [...l].sort((a, b) => turn1Total(b.team) - turn1Total(a.team));
-      const top1 = turn1Standings[0] || l[0];
-      const top2 = turn1Standings[1] || l[1];
-      const ninh = l.find(x => x.team === 'Ninh SS') || l[4];
-      const haoTam = l.filter(x => x.is_last).map(x => teamWithManager(x.team)).join(' & ');
+      const hlvName = item => item ? getHlvLabel(item.team, item.manager) : 'HLV';
+      const seasonStandings = [...l].sort((a, b) => (b.total || 0) - (a.total || 0));
+      const top1 = seasonStandings[0] || l[0];
+      const top2 = seasonStandings[1] || l[1];
+      const turn1Bottom = [...l].sort((a, b) => turn1Total(a.team) - turn1Total(b.team)).slice(0, 2);
       const maxBench = [...l].sort((a, b) => (b.bench_wasted || 0) - (a.bench_wasted || 0))[0];
       const maxHit = [...l].sort((a, b) => (b.total_hits || 0) - (a.total_hits || 0))[0];
+      const turn2Standings = [...l].sort((a, b) => (b.turn2_pts || 0) - (a.turn2_pts || 0));
+      const turn2Leader = turn2Standings[0];
+      const turn2Runner = turn2Standings[1];
+      const currentGw = Number(DATA.current_gw || 0);
+      const currentGwIndex = Math.max(0, currentGw - 1);
+      const gwPoints = team => DATA.gw_points_progression?.[team]?.[currentGwIndex] || 0;
+      const gwLeader = [...l].sort((a, b) => gwPoints(b.team) - gwPoints(a.team))[0];
+      const top1Total = Number(top1?.total || 0);
+      const top2Total = Number(top2?.total || 0);
+      const leadersLine = top1Total === top2Total
+        ? `🏆 ${hlvName(top1)} và ${hlvName(top2)} cùng ${top1Total}đ — bảng điểm hòa tới mức chiếc cúp xin vào phòng VAR!`
+        : `🏆 ${hlvName(top1)} dẫn đầu ${top1Total}đ, ${hlvName(top2)} bám đuổi ${top2Total}đ — cúp vàng vừa trao đã nghe tiếng bước chân phía sau!`;
+      const turn1BottomNames = turn1Bottom.map(item => `${hlvName(item)} ${turn1Total(item.team)}đ`).join(' và ');
       return [
-        `🏆 Chốt sổ Chặng 1: ${teamWithManager(top1.team)} (${turn1Total(top1.team)}đ) lên ngôi nhờ nổ Bench Boost GW10 • ${teamWithManager(top2.team)} (${turn1Total(top2.team)}đ) bám sát và còn nguyên 3 Chip hạng nặng (TC, BB, FH) cho Chặng 2!`,
-        `🎖️ Vinh danh hai Nhà Hảo Tâm Turn 1: ${haoTam} cùng chốt sổ 535đ — cảm ơn hai sếp tài trợ kèo tổng kết!`,
-        `💙 Hiệu ứng Xanh Samsung: ${teamWithManager(ninh.team)} bật mode Galaxy Ultra ở Chặng 2 — đạt ${ninh.turn2_pts || 0}đ (Toàn mùa #${getDisplayRank(ninh.team, ninh.rank)} • ${ninh.total}đ)!`,
-        `🪑 Kho báu ghế dự bị: ${teamWithManager(maxBench.team)} giấu bài hơi kỹ với ${maxBench.bench_wasted}đ nằm trên băng ghế sub!`,
-        `💸 Đầu tư chuyển nhượng: ${teamWithManager(maxHit.team)} mạnh tay chi -${maxHit.total_hits}đ phí đi chợ (-Hit) để nâng cấp đội hình!`,
-        `⚡ Chặng 2 (GW11 – GW19) chính thức RESET điểm chặng về 0 – 0! Mọi HLV phải xả sạch 4 Chip Phase 1 trước Deadline GW19!`
+        leadersLine,
+        `⚽ GW${currentGw}: ${hlvName(gwLeader)} nổ ${gwPoints(gwLeader?.team)}đ — điểm bay như pháo hoa, hàng xóm tưởng giao thừa!`,
+        `🪑 Ghế sub ${hlvName(maxBench)} có mỏ vàng ${maxBench?.bench_wasted || 0}đ — deadline đóng cửa, giờ đào bằng… ánh mắt!`,
+        `💸 ${hlvName(maxHit)} trừ ${maxHit?.total_hits || 0}đ phí hit — chuyến đi chợ chưa rõ lời, hóa đơn giao tận nhà!`,
+        `🎖️ Chặng 1: ${turn1BottomNames} nhận danh hiệu Nhà Hảo Tâm — bảng điểm chốt sổ, menu tổng kết lên sóng!`,
+        `🔥 Chặng 2: ${hlvName(turn2Leader)} dẫn ${turn2Leader?.turn2_pts || 0}đ, ${hlvName(turn2Runner)} bám ${turn2Runner?.turn2_pts || 0}đ — cúp chưa dám đặt bàn ăn mừng!`
       ];
     }
 
