@@ -636,12 +636,12 @@
     }
 
     const MANAGER_PORTRAITS = {
-      'Ninh SS': 'manager-showcase-ninh.webp',
-      'Cận VIP': 'manager-showcase-bao.webp',
-      'Bao Bui': 'manager-showcase-tit.webp',
-      'Ngocdao': 'manager-showcase-ngoc.webp',
-      'SNAL': 'manager-showcase-iken.webp',
-      'XOẠC-UNITED': 'manager-showcase-xoac.webp',
+      'Ninh SS': 'manager-ninh-premium.jpg',
+      'Cận VIP': 'manager-tit-premium.jpg',
+      'Bao Bui': 'manager-bao-premium.jpg',
+      'Ngocdao': 'manager-ngoc-premium.jpg',
+      'SNAL': 'manager-cuong-premium.jpg',
+      'XOẠC-UNITED': 'manager-te-premium.jpg',
       'FC K': 'manager-iken-premium-portrait.png'
     };
 
