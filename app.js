@@ -642,7 +642,7 @@
       'Ngocdao': 'manager-ngoc-premium.jpg',
       'SNAL': 'manager-cuong-premium.jpg',
       'XOẠC-UNITED': 'manager-te-premium.jpg',
-      'FC K': 'manager-iken-premium-portrait.png'
+      'FC K': 'manager-iken-premium-zoom.jpg'
     };
 
     function renderManagerShowcase() {

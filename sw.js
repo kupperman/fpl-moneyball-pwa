@@ -1,13 +1,13 @@
 const CACHE_PREFIX = 'fpl-moneyball-';
-const SHELL_CACHE = 'fpl-moneyball-shell-v32';
+const SHELL_CACHE = 'fpl-moneyball-shell-v33';
 const DATA_CACHE = 'fpl-moneyball-data-v1';
-const RUNTIME_CACHE = 'fpl-moneyball-runtime-v15';
+const RUNTIME_CACHE = 'fpl-moneyball-runtime-v16';
 const APP_SHELL = [
   './',
   './index.html',
   './ioc.html',
   './app.js',
-  './app.js?v=32',
+  './app.js?v=33',
   './assets/league/124-nat-fantasy-crest.svg',
   './assets/league/124-nat-fantasy-icon-192.png',
   './assets/league/124-nat-fantasy-icon-512.png',
@@ -34,6 +34,7 @@ const APP_SHELL = [
   './assets/league/manager-iken.jpg',
   './assets/league/manager-iken-suit-front.png',
   './assets/league/manager-iken-premium-portrait.png',
+  './assets/league/manager-iken-premium-zoom.jpg',
   './assets/league/manager-ninh-premium.jpg',
   './assets/league/manager-tit-premium.jpg',
   './assets/league/manager-bao-premium.jpg',
