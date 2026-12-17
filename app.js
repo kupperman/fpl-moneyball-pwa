@@ -650,7 +650,7 @@
 
     const MANAGER_PORTRAITS = {
       'Ninh SS': 'manager-ninh-premium.jpg',
-      'Cận VIP': 'manager-tit-chelsea-stadium.jpg',
+      'Cận VIP': 'manager-tit-navy-closeup.jpg',
       'Bao Bui': 'manager-bao-premium.jpg',
       'Ngocdao': 'manager-ngoc-premium.jpg',
       'SNAL': 'manager-cuong-premium.jpg',
