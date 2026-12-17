@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'fpl-moneyball-';
-const SHELL_CACHE = 'fpl-moneyball-shell-v23';
+const SHELL_CACHE = 'fpl-moneyball-shell-v24';
 const DATA_CACHE = 'fpl-moneyball-data-v1';
 const RUNTIME_CACHE = 'fpl-moneyball-runtime-v7';
 const APP_SHELL = [
@@ -7,7 +7,7 @@ const APP_SHELL = [
   './index.html',
   './ioc.html',
   './app.js',
-  './app.js?v=23',
+  './app.js?v=24',
   './vendor/chart.umd.min.js',
   './vendor/fontawesome/css/all.min.css',
   './vendor/fontawesome/webfonts/fa-solid-900.woff2',

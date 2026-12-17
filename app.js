@@ -568,7 +568,6 @@
       if (!container || !Array.isArray(DATA?.league_124)) return;
       const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
       const teamOrder = ['Ninh SS', 'Cận VIP', 'Bao Bui', 'Ngocdao', 'SNAL', 'XOẠC-UNITED', 'FC K'];
-      const shortTeam = { 'Ninh SS': 'Ninh', 'Cận VIP': 'Cận VIP', 'Bao Bui': 'Bao', 'Ngocdao': 'Ngọc', 'SNAL': 'SNAL', 'XOẠC-UNITED': 'XOẠC', 'FC K': 'FC K' };
       const featuredTeams = [
         { team: 'Ninh SS', image: 'manager-ninh-feature.webp' },
         { team: 'XOẠC-UNITED', image: 'manager-ngoc-feature-v19.webp' }
@@ -586,8 +585,7 @@
         const manager = getHlvLabel(entry.team, entry.manager);
         return `<div class="manager-showcase__person" title="${esc(entry.team)} — ${esc(manager)}">
           <img class="manager-showcase__avatar" src="./assets/league/${image}" alt="${esc(manager)}" width="72" height="72" loading="lazy" decoding="async">
-          <span class="manager-showcase__person-name">${esc(shortTeam[entry.team] || entry.team)}</span>
-          <span class="manager-showcase__person-manager">${esc(manager)}</span>
+          <span class="manager-showcase__coach-name">${esc(manager)}</span>
         </div>`;
       }).join('');
       container.innerHTML = `<div class="manager-showcase__floodlight manager-showcase__floodlight--left" aria-hidden="true"></div>
