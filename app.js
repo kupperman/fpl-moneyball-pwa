@@ -76,6 +76,11 @@
     let selectedReplayGw = 10;
     let gwReplayTimer = null;
     let banterTickerTimer = null;
+    let banterTickerDueAt = 0;
+    let banterTickerRemainingMs = 12000;
+    let banterTickerLines = [];
+    let banterTickerIndex = 0;
+    let banterTickerResizeFrame = 0;
 
     function renderAll() {
       if (!DATA) return;
@@ -171,17 +176,91 @@
       ];
     }
 
+    function syncBanterTickerPause() {
+      const root = document.getElementById('live-banter-strip');
+      if (!root) return;
+      const paused = document.hidden || root.matches(':hover') || root.contains(document.activeElement);
+      const wasPaused = root.classList.contains('is-paused');
+      root.classList.toggle('is-paused', paused);
+      if (paused && !wasPaused && banterTickerTimer) {
+        clearTimeout(banterTickerTimer);
+        banterTickerTimer = null;
+        banterTickerRemainingMs = Math.max(0, banterTickerDueAt - Date.now());
+      } else if (!paused && wasPaused && !banterTickerTimer && banterTickerLines.length) {
+        scheduleBanterTickerAdvance(banterTickerRemainingMs, false);
+      }
+    }
+
+    function scheduleBanterTickerAdvance(delayMs, resetProgress = true) {
+      const root = document.getElementById('live-banter-strip');
+      const progress = document.getElementById('live-banter-progress');
+      if (banterTickerTimer) clearTimeout(banterTickerTimer);
+      banterTickerRemainingMs = delayMs;
+      if (resetProgress && progress) {
+        progress.style.setProperty('--ticker-duration', `${delayMs}ms`);
+        progress.classList.remove('is-running');
+        void progress.offsetWidth;
+        progress.classList.add('is-running');
+      }
+      if (!root || root.classList.contains('is-paused')) return;
+      banterTickerDueAt = Date.now() + delayMs;
+      banterTickerTimer = setTimeout(() => {
+        banterTickerTimer = null;
+        banterTickerIndex = (banterTickerIndex + 1) % banterTickerLines.length;
+        showBanterTickerLine(banterTickerIndex);
+      }, delayMs);
+    }
+
+    function showBanterTickerLine(index) {
+      const root = document.getElementById('live-banter-strip');
+      const viewport = document.getElementById('live-banter-viewport');
+      const message = document.getElementById('live-banter-ticker');
+      const counter = document.getElementById('live-banter-counter');
+      if (!root || !viewport || !message || !banterTickerLines.length) return;
+
+      message.classList.remove('is-visible', 'is-scrolling');
+      message.style.removeProperty('--ticker-offset');
+      message.style.removeProperty('--ticker-scroll-duration');
+      message.textContent = banterTickerLines[index];
+      message.title = banterTickerLines[index];
+      if (counter) counter.textContent = `${String(index + 1).padStart(2, '0')} / ${String(banterTickerLines.length).padStart(2, '0')}`;
+      void message.offsetWidth;
+
+      const overflow = Math.max(0, message.scrollWidth - viewport.clientWidth);
+      const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+      const scrollMs = !reducedMotion && overflow > 8 ? Math.ceil((overflow / 34) * 1000) : 0;
+      if (scrollMs) {
+        message.style.setProperty('--ticker-offset', `${-overflow}px`);
+        message.style.setProperty('--ticker-scroll-duration', `${scrollMs}ms`);
+        message.classList.add('is-scrolling');
+      } else {
+        message.classList.add('is-visible');
+      }
+      scheduleBanterTickerAdvance(Math.max(12000, scrollMs + 4500));
+    }
+
     function startBanterTicker() {
-      if (banterTickerTimer) clearInterval(banterTickerTimer);
-      const lines = getBanterLines();
-      const el = document.getElementById('live-banter-ticker');
-      if (!el || !lines.length) return;
-      let idx = 0;
-      el.textContent = lines[0];
-      banterTickerTimer = setInterval(() => {
-        idx = (idx + 1) % lines.length;
-        el.textContent = lines[idx];
-      }, 4800);
+      const root = document.getElementById('live-banter-strip');
+      banterTickerLines = getBanterLines();
+      banterTickerIndex = 0;
+      if (banterTickerTimer) clearTimeout(banterTickerTimer);
+      banterTickerTimer = null;
+      if (!root || !banterTickerLines.length) return;
+
+      if (!root.dataset.pauseEventsBound) {
+        root.addEventListener('pointerenter', syncBanterTickerPause);
+        root.addEventListener('pointerleave', syncBanterTickerPause);
+        root.addEventListener('focusin', syncBanterTickerPause);
+        root.addEventListener('focusout', () => requestAnimationFrame(syncBanterTickerPause));
+        document.addEventListener('visibilitychange', syncBanterTickerPause);
+        window.addEventListener('resize', () => {
+          cancelAnimationFrame(banterTickerResizeFrame);
+          banterTickerResizeFrame = requestAnimationFrame(() => showBanterTickerLine(banterTickerIndex));
+        }, { passive: true });
+        root.dataset.pauseEventsBound = 'true';
+      }
+      syncBanterTickerPause();
+      showBanterTickerLine(banterTickerIndex);
     }
 
     function renderGwReplay(gwNum) {
