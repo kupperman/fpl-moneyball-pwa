@@ -642,7 +642,7 @@
       'Ngocdao': 'manager-showcase-ngoc.webp',
       'SNAL': 'manager-showcase-iken.webp',
       'XOẠC-UNITED': 'manager-showcase-xoac.webp',
-      'FC K': 'manager-showcase-snal.webp'
+      'FC K': 'manager-iken-suit-front.png'
     };
 
     function renderManagerShowcase() {
