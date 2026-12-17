@@ -5,17 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>124 NAT FANTASY — Premier League Analytics Hub</title>
   <meta name="description" content="Trung tâm dữ liệu và phân tích chuyên sâu cho giải 124 NAT FANTASY. Đồng bộ tự động từ Premier League API với Heatmap 20 CLB, Radar xGI, Sa bàn 2D và bảng xếp hạng.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2230%22 fill=%22%236400b5%22/%3E%3Ctext x=%2232%22 y=%2242%22 font-size=%2230%22 text-anchor=%22middle%22 fill=%22white%22%3EF%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="./assets/league/124-nat-fantasy-crest.svg">
   
   <!-- OpenGraph Preview -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://kupperman.github.io/fpl-moneyball-pwa/">
   <meta property="og:title" content="⚡ 124 NAT FANTASY — ANALYTICS HUB">
   <meta property="og:description" content="Dữ liệu đồng bộ tự động từ FPL API: 20 CLB Heatmap, So găng Radar xGI, Sa bàn 2D & Vinh danh Nhà Hảo Tâm Turn 1.">
-  <meta property="og:image" content="https://img.icons8.com/color/512/premier-league.png">
+  <meta property="og:image" content="https://kupperman.github.io/fpl-moneyball-pwa/assets/league/124-nat-fantasy-icon-512.png">
 
   <link rel="manifest" href="./manifest.json">
-  <meta name="theme-color" content="#060911">
+  <meta name="theme-color" content="#071326">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   
@@ -50,6 +50,19 @@
       border-color: rgba(56, 189, 248, 0.38);
       box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.72), 0 0 18px -12px rgba(34, 211, 238, 0.36), inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
     }
+    .app-header { min-width: 0; gap: 12px; padding: 10px 16px; }
+    .app-header__brand { display: flex; flex: 1 1 auto; align-items: center; gap: 10px; min-width: 0; }
+    .app-header__logo { display: block; flex: 0 0 auto; width: 42px; height: 42px; filter: drop-shadow(0 0 12px rgba(34, 211, 238, 0.2)); }
+    .app-header__copy { flex: 1 1 auto; min-width: 0; }
+    .app-header__title { margin: 0; color: #f8fafc; font-size: clamp(15px, 1.1vw, 16px); font-weight: 900; letter-spacing: -0.045em; line-height: 1.05; white-space: nowrap; }
+    .app-header__title span { color: #fbbf24; font-style: italic; letter-spacing: -0.02em; }
+    .app-header__title span + span { margin-left: 0.12em; }
+    .app-header__meta { display: flex; align-items: center; gap: 7px; min-width: 0; margin-top: 4px; }
+    .app-header__season { flex: 0 0 auto; padding: 3px 7px; border: 1px solid rgba(34, 211, 238, 0.36); border-radius: 999px; background: rgba(8, 47, 73, 0.62); color: #a5f3fc; font-size: 8px; font-weight: 900; letter-spacing: 0.07em; line-height: 1; white-space: nowrap; }
+    .app-header__online-dot { flex: 0 0 auto; width: 6px; height: 6px; border-radius: 50%; background: #34d399; box-shadow: 0 0 8px rgba(52, 211, 153, 0.65); }
+    .app-header__sync { flex: 1 1 auto; min-width: 0; margin: 0; overflow: hidden; color: #94a3b8; font-size: 10px; font-weight: 600; line-height: 1.2; text-overflow: ellipsis; white-space: nowrap; }
+    .app-header__actions { display: flex; flex: 0 0 auto; align-items: center; gap: 8px; }
+    .app-header__vip-button { justify-content: center; }
     .broadcast-ticker {
       position: relative; isolation: isolate; overflow: hidden;
       border-bottom: 1px solid rgba(34, 211, 238, 0.18);
@@ -298,15 +311,29 @@
       .market-filter-button { min-height: 44px; }
     }
     @media (max-width: 360px) {
-      header { padding-right: 10px; padding-left: 10px; }
-      header .w-10.h-10 { width: 36px; height: 36px; }
-      header h1 { font-size: 11px; }
-      header #vip-label { font-size: 10px; }
-      header button[onclick="handleVipButton()"] { gap: 5px; padding-right: 8px; padding-left: 8px; }
+      .app-header { padding-right: 8px; padding-left: 8px; gap: 6px; }
+      .app-header__brand { gap: 7px; }
+      .app-header__logo { width: 34px; height: 34px; }
+      .app-header__title { font-size: 12px; }
+      .app-header__meta { gap: 5px; margin-top: 3px; }
+      .app-header__season { padding: 3px 5px; font-size: 7px; letter-spacing: 0.04em; }
+      .app-header__sync { font-size: 8px; }
+      .app-header__actions { gap: 5px; }
       .broadcast-ticker__inner { gap: 7px; padding-right: 9px; padding-left: 9px; }
       .broadcast-ticker__brand { gap: 5px; padding: 6px 8px; font-size: 8px; }
       .broadcast-ticker__counter { font-size: 8px; }
       .broadcast-ticker__message { font-size: 10px; }
+    }
+    @media (max-width: 520px) {
+      .app-header { padding: 8px 10px; gap: 8px; }
+      .app-header__brand { gap: 8px; }
+      .app-header__logo { width: 38px; height: 38px; }
+      .app-header__title { font-size: clamp(12px, 3.3vw, 15px); }
+      .app-header__meta { gap: 6px; margin-top: 3px; }
+      .app-header__sync { font-size: 9px; }
+      .app-header__actions { gap: 6px; }
+      .app-header__vip-button { width: 44px; min-width: 44px; padding: 0 !important; }
+      .app-header__vip-button #vip-label { display: none; }
     }
     @media (min-width: 768px) {
       body.pb-24 { padding-bottom: 24px; }
@@ -422,23 +449,21 @@
   <div class="bg-ambient"></div>
 
   <!-- HEADER -->
-  <header class="sticky top-0 z-50 vip-card border-b border-slate-800/80 px-4 sm:px-6 py-3 flex items-center justify-between">
-    <div class="flex items-center space-x-3">
-      <div class="relative">
-        <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-cyan-500 via-indigo-600 to-fuchsia-600 flex items-center justify-center font-black text-white text-base shadow-lg shadow-indigo-500/25">124</div>
-        <span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 bg-emerald-500 border-2 border-slate-900 rounded-full animate-pulse"></span>
-      </div>
-      <div>
-        <div class="flex items-center gap-2">
-          <h1 class="text-xs sm:text-base whitespace-nowrap font-extrabold tracking-tight text-white">124 <span class="text-gold-gradient italic">NAT FANTASY</span></h1>
-          <span class="text-[9px] font-bold px-2 py-0.5 rounded-full bg-cyan-950 text-cyan-300 border border-cyan-500/40 uppercase tracking-widest hidden sm:inline-block">FPL 2026/27</span>
+  <header class="app-header sticky top-0 z-50 vip-card border-b border-slate-800/80 flex items-center justify-between">
+    <div class="app-header__brand">
+      <img class="app-header__logo" src="./assets/league/124-nat-fantasy-crest.svg" width="42" height="42" alt="Huy hiệu 124 NAT FANTASY">
+      <div class="app-header__copy">
+        <h1 class="app-header__title">124 <span>NAT</span> <span>FANTASY</span></h1>
+        <div class="app-header__meta">
+          <span class="app-header__online-dot" aria-hidden="true"></span>
+          <span class="app-header__season">FPL 2026/27</span>
+          <p class="app-header__sync" id="sync-timestamp">Đang đồng bộ dữ liệu chính thức FPL...</p>
         </div>
-        <p class="text-[10px] sm:text-[11px] text-slate-400 font-medium" id="sync-timestamp">Đang đồng bộ dữ liệu chính thức FPL...</p>
       </div>
     </div>
 
-    <div class="flex items-center space-x-2">
-      <button onclick="handleVipButton()" class="min-h-[44px] text-xs bg-slate-900/90 hover:bg-slate-800 text-slate-200 px-3 py-2 rounded-xl border border-amber-500/40 flex items-center gap-1.5 transition shadow-md">
+    <div class="app-header__actions">
+      <button id="vip-header-button" onclick="handleVipButton()" aria-label="Mở VIP Vault" title="VIP Vault" class="app-header__vip-button min-h-[44px] text-xs bg-slate-900/90 hover:bg-slate-800 text-slate-200 px-3 py-2 rounded-xl border border-amber-500/40 flex items-center gap-1.5 transition shadow-md">
         <i class="fa-solid fa-lock text-amber-400" id="vip-icon"></i>
         <span id="vip-label" class="font-bold text-xs">VIP Vault</span>
       </button>
@@ -1181,6 +1206,6 @@
   </div>
 
   <script>window.HUB_MODE = '124';</script>
-  <script src='app.js?v=26'></script>
+  <script src='app.js?v=27'></script>
 </body>
 </html>

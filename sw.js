@@ -1,13 +1,16 @@
 const CACHE_PREFIX = 'fpl-moneyball-';
-const SHELL_CACHE = 'fpl-moneyball-shell-v26';
+const SHELL_CACHE = 'fpl-moneyball-shell-v27';
 const DATA_CACHE = 'fpl-moneyball-data-v1';
-const RUNTIME_CACHE = 'fpl-moneyball-runtime-v9';
+const RUNTIME_CACHE = 'fpl-moneyball-runtime-v10';
 const APP_SHELL = [
   './',
   './index.html',
   './ioc.html',
   './app.js',
-  './app.js?v=26',
+  './app.js?v=27',
+  './assets/league/124-nat-fantasy-crest.svg',
+  './assets/league/124-nat-fantasy-icon-192.png',
+  './assets/league/124-nat-fantasy-icon-512.png',
   './vendor/chart.umd.min.js',
   './vendor/fontawesome/css/all.min.css',
   './vendor/fontawesome/webfonts/fa-solid-900.woff2',

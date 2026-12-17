@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <title>Huy hiệu 124 NAT FANTASY</title>
+  <defs>
+    <linearGradient id="shield" x1="19" y1="12" x2="104" y2="116" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#13294A"/>
+      <stop offset="1" stop-color="#070D1B"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="38" y1="20" x2="91" y2="69" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF1A8"/>
+      <stop offset=".52" stop-color="#F4BC3F"/>
+      <stop offset="1" stop-color="#D97706"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="25" y1="17" x2="104" y2="107" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#67E8F9"/>
+      <stop offset=".48" stop-color="#FDE68A"/>
+      <stop offset="1" stop-color="#C084FC"/>
+    </linearGradient>
+    <filter id="glow" x="6" y="3" width="116" height="123" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+  </defs>
+  <path d="M64 7 111 23v36c0 27-18 48-47 63C35 107 17 86 17 59V23L64 7Z" fill="url(#edge)" opacity=".22" filter="url(#glow)"/>
+  <path d="M64 8 109 23v35c0 26-17 45-45 60C36 103 19 84 19 58V23L64 8Z" fill="url(#shield)" stroke="url(#gold)" stroke-width="3"/>
+  <path d="M64 15 102 28v30c0 21-14 37-38 50-24-13-38-29-38-50V28l38-13Z" stroke="#67E8F9" stroke-opacity=".54" stroke-width="1.5"/>
+  <path d="M47 27h34v6c0 10-6 17-15 20v6h10v6H52v-6h10v-6c-9-3-15-10-15-20v-6Z" fill="url(#gold)"/>
+  <path d="M47 31h-8v6c0 7 4 12 12 14m30-20h8v6c0 7-4 12-12 14" stroke="url(#gold)" stroke-linecap="round" stroke-width="3"/>
+  <path d="M57 68h14l5 5H52l5-5Z" fill="url(#gold)"/>
+  <text x="64" y="98" fill="#F8FAFC" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="900" letter-spacing="-1.7" text-anchor="middle">124</text>
+  <circle cx="64" cy="107" r="2.2" fill="#67E8F9"/>
+</svg>

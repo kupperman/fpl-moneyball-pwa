@@ -84,7 +84,9 @@
 
     function renderAll() {
       if (!DATA) return;
-      document.getElementById('sync-timestamp').textContent = `Đồng bộ tự động: ${DATA.updated_at} • Sau GW${DATA.current_gw}`;
+      const syncLabel = document.getElementById('sync-timestamp');
+      syncLabel.textContent = `Đồng bộ tự động: ${DATA.updated_at} • Sau GW${DATA.current_gw}`;
+      syncLabel.title = syncLabel.textContent;
       selectedReplayGw = DATA.current_gw || 10;
       startCountdown();
       startBanterTicker();
