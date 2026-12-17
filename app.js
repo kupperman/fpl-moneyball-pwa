@@ -4,6 +4,7 @@
     let isVipUnlocked = false;
     let currentPosFilter = 'ALL';
     let countdownInterval = null;
+    let selectedVipGw = null;
     let radarChart = null;
     let rankChart = null;
 
@@ -1786,57 +1787,204 @@
       }).join('');
     }
 
+    function selectVipGameweek(gameweek) {
+      selectedVipGw = Number(gameweek);
+      renderVipVault();
+      document.querySelector('#vip-fixture-outlook button[aria-pressed="true"]')?.focus();
+    }
+
     function renderVipVault() {
-      const v = DATA.vip_vault;
+      const v = DATA?.vip_vault;
+      const statsGrid = document.getElementById('vip-stats-grid');
+      const chipsGrid = document.getElementById('vip-chips-grid');
+      const squadBody = document.getElementById('vip-squad-tbody');
+      const fixtureOutlook = document.getElementById('vip-fixture-outlook');
+      const fixtureSummary = document.getElementById('vip-fixture-summary');
+      const strategyNotes = document.getElementById('vip-strategy-notes');
+      if (!statsGrid || !chipsGrid || !squadBody) return;
       if (!v) {
-        document.getElementById('vip-stats-grid').innerHTML = '<div class="text-xs text-slate-400">Vault đang được mã hóa. Hãy mở khóa sau khi dữ liệu mã hóa được đồng bộ.</div>';
-        document.getElementById('vip-chips-grid').innerHTML = '';
-        document.getElementById('vip-squad-tbody').innerHTML = '';
+        statsGrid.innerHTML = '<div class="text-xs text-slate-400">Vault đang được mã hóa. Hãy mở khóa sau khi dữ liệu mã hóa được đồng bộ.</div>';
+        chipsGrid.innerHTML = '';
+        squadBody.innerHTML = '';
+        if (fixtureOutlook) fixtureOutlook.innerHTML = '';
+        if (fixtureSummary) fixtureSummary.innerHTML = '';
+        if (strategyNotes) strategyNotes.innerHTML = '';
         return;
       }
-      document.getElementById('vip-stats-grid').innerHTML = `
+
+      const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, char => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[char]));
+      const currentGw = Number(DATA.current_gw) || 0;
+      const nextGw = Number(DATA.next_gw) || currentGw + 1;
+      const chipDeadlineGw = 19;
+      const chips = Array.isArray(v.phase1_chips) ? v.phase1_chips : [];
+      const unusedChips = chips.filter(chip => !chip.used);
+      const roundsLeft = Math.max(0, chipDeadlineGw - nextGw + 1);
+      const chipWindowLabel = unusedChips.length === 0
+        ? 'Đã dùng đủ chip Phase 1'
+        : nextGw <= chipDeadlineGw
+          ? `Còn ${roundsLeft} lượt: GW${nextGw}–GW${chipDeadlineGw}`
+          : `Đã qua GW${chipDeadlineGw}: còn ${unusedChips.length} chip chưa dùng`;
+      const leaderName = escapeHtml(v.leader_name || '—');
+      const overallRank = Number(v.overall_rank);
+      const totalPoints = Number(v.total_points);
+      const gapToLeader = Number(v.gap_to_leader);
+      const bankItb = Number(v.bank_itb);
+      const formatNumber = value => Number.isFinite(value) ? value.toLocaleString('vi-VN') : '—';
+      const formatMoney = value => Number.isFinite(value) ? value.toFixed(1) : '—';
+
+      statsGrid.innerHTML = `
         <div class="bg-slate-950/90 p-3 rounded-xl border border-slate-800">
           <span class="text-[10px] uppercase font-bold text-slate-400">Tổng Điểm / Rank</span>
-          <p class="text-xl font-black text-cyan-400 font-mono-numbers">${v.total_points}đ</p>
-          <span class="text-[10px] text-slate-400">#${v.overall_rank.toLocaleString()}</span>
+          <p class="text-xl font-black text-cyan-400 font-mono-numbers">${formatNumber(totalPoints)}đ</p>
+          <span class="text-[10px] text-slate-400">#${formatNumber(overallRank)}</span>
         </div>
         <div class="bg-slate-950/90 p-3 rounded-xl border border-slate-800">
           <span class="text-[10px] uppercase font-bold text-slate-400">Ngân Sách Dư (ITB)</span>
-          <p class="text-xl font-black text-emerald-400 font-mono-numbers">£${v.bank_itb}m</p>
-          <span class="text-[10px] text-slate-400">Tiền mặt sẵn sàng</span>
+          <p class="text-xl font-black text-emerald-400 font-mono-numbers">£${formatMoney(bankItb)}m</p>
+          <span class="text-[10px] text-slate-400">Tiền mặt theo dữ liệu đồng bộ</span>
         </div>
         <div class="bg-slate-950/90 p-3 rounded-xl border border-slate-800">
-          <span class="text-[10px] uppercase font-bold text-slate-400">Cách Top 1 (${v.leader_name})</span>
-          <p class="text-xl font-black text-amber-400 font-mono-numbers">${v.gap_to_leader}đ</p>
-          <span class="text-[10px] text-slate-400">Bao mới nổ Bench Boost GW10</span>
+          <span class="text-[10px] uppercase font-bold text-slate-400">Chênh Lệch Với #1 (${leaderName})</span>
+          <p class="text-xl font-black text-amber-400 font-mono-numbers">${Number.isFinite(gapToLeader) ? `${gapToLeader > 0 ? '+' : ''}${gapToLeader}` : '—'}đ</p>
+          <span class="text-[10px] text-slate-400">Bảng 124+ | NÁT</span>
         </div>
         <div class="bg-slate-950/90 p-3 rounded-xl border border-slate-800">
-          <span class="text-[10px] uppercase font-bold text-slate-400">Còn Lại Phase 1</span>
-          <p class="text-xl font-black text-purple-400 font-mono-numbers">3 Chip</p>
-          <span class="text-[10px] text-rose-400 font-bold">Hạn chót GW19!</span>
+          <span class="text-[10px] uppercase font-bold text-slate-400">Chip Phase 1 Còn Lại</span>
+          <p class="text-xl font-black text-purple-400 font-mono-numbers">${unusedChips.length} Chip</p>
+          <span class="text-[10px] text-rose-300 font-bold">${escapeHtml(chipWindowLabel)}</span>
         </div>
       `;
 
-      document.getElementById('vip-chips-grid').innerHTML = v.phase1_chips.map(c => `
-        <div class="p-2.5 rounded-xl border ${c.used ? 'bg-slate-900/40 border-slate-800 opacity-60' : 'bg-emerald-950/20 border-emerald-500/40'}">
-          <p class="text-[10px] text-slate-400">${c.name}</p>
-          <p class="text-xs font-black mt-0.5 ${c.used ? 'text-slate-500 line-through' : 'text-emerald-400'}">${c.used ? 'ĐÃ KÍCH HOẠT' : 'SẴN SÀNG'}</p>
-        </div>
-      `).join('');
+      chipsGrid.innerHTML = chips.map(chip => {
+        const expired = !chip.used && nextGw > chipDeadlineGw;
+        const status = chip.used ? 'ĐÃ DÙNG' : expired ? 'QUÁ HẠN' : 'SẴN SÀNG';
+        const tone = chip.used || expired
+          ? 'bg-slate-900/45 border-slate-800 opacity-75 text-slate-400'
+          : 'bg-emerald-950/20 border-emerald-500/40 text-emerald-300';
+        return `
+          <div class="p-2.5 rounded-xl border ${tone}">
+            <p class="text-[10px]">${escapeHtml(chip.name)}</p>
+            <p class="text-xs font-black mt-0.5">${status}</p>
+          </div>
+        `;
+      }).join('');
 
-      document.getElementById('vip-squad-tbody').innerHTML = v.squad.map(p => `
-        <tr class="${p.is_bench ? 'opacity-60 bg-slate-900/40' : ''}">
-          <td class="p-1.5 font-mono text-[10px] text-slate-400">${p.is_bench ? 'SUB' : p.pos}</td>
-          <td class="p-1.5 font-bold text-white">${p.name} ${p.is_captain ? '<span class="text-amber-400">(C)</span>' : (p.is_vc ? '<span class="text-cyan-400">(VC)</span>' : '')} <span class="text-[10px] text-slate-400">(${p.team})</span></td>
-          <td class="p-1.5 text-right font-mono-numbers">£${p.cost}m</td>
-          <td class="p-1.5 text-right font-mono-numbers font-bold text-emerald-400">${p.pts}đ</td>
-        </tr>
-      `).join('');
+      const squad = Array.isArray(v.squad) ? v.squad : [];
+      const fixtureRows = Array.isArray(DATA.fixtures) ? DATA.fixtures : [];
+      const fixturesByTeam = new Map(fixtureRows.map(row => [String(row.short || '').toUpperCase(), row]));
+      const getFixture = (player, index) => {
+        const row = fixturesByTeam.get(String(player.team || '').toUpperCase());
+        const match = row?.matches?.[index];
+        if (!match?.opp) return null;
+        const diff = Number(match.diff);
+        return { opp: String(match.opp), diff: Number.isFinite(diff) ? diff : null };
+      };
+      const roundLabels = Array.isArray(DATA.gw_headers) ? DATA.gw_headers : [];
+      const targetRounds = roundLabels.map((label, index) => {
+        const parsed = Number(String(label).match(/\d+/)?.[0]);
+        return { label: String(label), gw: Number.isFinite(parsed) ? parsed : nextGw + index, index };
+      });
+      if (!targetRounds.length) {
+        const matchCount = Math.max(0, ...fixtureRows.map(row => Array.isArray(row.matches) ? row.matches.length : 0));
+        for (let index = 0; index < matchCount; index++) targetRounds.push({ label: `GW${nextGw + index}`, gw: nextGw + index, index });
+      }
+      let selectedIndex = targetRounds.findIndex(round => round.gw === selectedVipGw);
+      if (selectedIndex < 0) {
+        selectedIndex = targetRounds.findIndex(round => round.gw === nextGw);
+        if (selectedIndex < 0) selectedIndex = 0;
+      }
+      const selectedRound = targetRounds[selectedIndex] || { label: `GW${nextGw}`, gw: nextGw, index: 0 };
+      selectedVipGw = selectedRound.gw;
+      const roundData = (round) => squad.map(player => ({ player, fixture: getFixture(player, round.index) }));
+      const summarizeRound = round => {
+        const rows = roundData(round);
+        const scheduled = rows.filter(row => row.fixture);
+        const rated = scheduled.filter(row => Number.isFinite(row.fixture.diff));
+        const favorable = rated.filter(row => row.fixture.diff >= 1 && row.fixture.diff <= 2);
+        const starters = favorable.filter(row => !row.player.is_bench);
+        const bench = favorable.filter(row => row.player.is_bench);
+        const avg = rated.length ? rated.reduce((sum, row) => sum + row.fixture.diff, 0) / rated.length : null;
+        return { rows, scheduled, rated, favorable, starters, bench, avg };
+      };
+      const selectedSummary = summarizeRound(selectedRound);
 
-      document.getElementById('vip-strategy-notes').innerHTML = `
-        <p>• <b>Sự thật về Bao Bui (605đ):</b> Hắn vừa kích hoạt <b>Bench Boost ở GW10</b> (+19đ dự bị) nên mới vọt lên cách mình ${Math.abs(v.gap_to_leader)}đ. Ngược lại, <b>Cận VIP vẫn còn nguyên 3 Chip (TC, BB, FH)</b> trong tay để phản công ở Chặng 2!</p>
-        <p>• <b>Kế hoạch xả Chip Phase 1 (Từ GW11–GW19):</b> Với ${v.bank_itb}m trong ngân hàng, giữ nguyên 3 Chip còn lại để dồn hỏa lực vào các vòng có lịch đấu xanh ngắt (Aston Villa FDR 2.2, Brighton 2.8) và bung Bench Boost vào giai đoạn Boxing Day.</p>
-      `;
+      if (fixtureOutlook) {
+        fixtureOutlook.innerHTML = targetRounds.map(round => {
+          const summary = summarizeRound(round);
+          const avg = summary.avg === null ? '—' : summary.avg.toFixed(1);
+          return `
+            <button type="button" class="vip-fixture-button" onclick="selectVipGameweek(${round.gw})" aria-pressed="${round.gw === selectedRound.gw}" aria-label="${escapeHtml(round.label)}, FDR trung bình ${avg}, ${summary.favorable.length} cầu thủ có FDR từ 1 đến 2">
+              <span class="vip-fixture-button__gw">${escapeHtml(round.label)}</span>
+              <span class="vip-fixture-button__avg">FDR ${avg}</span>
+              <span class="vip-fixture-button__good">${summary.favorable.length}/${squad.length} thuận</span>
+            </button>
+          `;
+        }).join('');
+      }
+      const fixtureStats = [
+        ['Có Lịch', `${selectedSummary.scheduled.length}/${squad.length}`, 'Cầu thủ có đối thủ'],
+        ['FDR Trung Bình', selectedSummary.avg === null ? '—' : selectedSummary.avg.toFixed(1), 'Trên lịch đã có FDR'],
+        ['Đá Chính FDR 1–2', `${selectedSummary.starters.length}/11`, 'Thuận lịch'],
+        ['Dự Bị FDR 1–2', `${selectedSummary.bench.length}/4`, 'Thuận lịch']
+      ];
+      if (fixtureSummary) {
+        fixtureSummary.innerHTML = fixtureStats.map(([label, value, hint]) => `
+          <div class="vip-insight-card">
+            <p class="vip-insight-label">${label}</p>
+            <p class="vip-insight-value font-mono-numbers">${value}</p>
+            <p class="mt-1 text-[9px] text-slate-400">${hint}</p>
+          </div>
+        `).join('');
+      }
+      const selectedLabel = document.getElementById('vip-fixture-selected');
+      const fixtureColumnLabel = document.getElementById('vip-fixture-column-gw');
+      if (selectedLabel) selectedLabel.textContent = `${selectedRound.label} · ${selectedSummary.scheduled.length}/${squad.length} cầu thủ có lịch`;
+      if (fixtureColumnLabel) fixtureColumnLabel.textContent = selectedRound.label;
+
+      const positionCounts = ['DEF', 'MID', 'FWD'].map(position => squad.filter(player => !player.is_bench && player.pos === position).length);
+      const formationBadge = document.getElementById('vip-formation-badge');
+      if (formationBadge) formationBadge.textContent = `${positionCounts.join('-')} · ${squad.filter(player => !player.is_bench).length} đá chính / ${squad.filter(player => player.is_bench).length} dự bị`;
+      squadBody.innerHTML = squad.map(player => {
+        const fixture = getFixture(player, selectedRound.index);
+        const diff = fixture?.diff;
+        const safeDiff = Number.isFinite(diff) && diff >= 1 && diff <= 5 ? diff : null;
+        const fixtureMarkup = fixture
+          ? `<span class="vip-fixture-pill ${safeDiff ? `badge-diff-${safeDiff}` : 'bg-slate-700 text-slate-200'}">${escapeHtml(fixture.opp)}</span><span class="ml-1 text-[9px] text-slate-400">${safeDiff ? `FDR ${safeDiff}` : 'chưa có FDR'}</span>`
+          : '<span class="text-[10px] text-slate-500">Chưa có lịch</span>';
+        const role = player.is_bench ? 'SUB' : escapeHtml(player.pos || '—');
+        const captain = player.is_captain ? '<span class="ml-1 rounded bg-amber-400/15 px-1 text-[9px] font-black text-amber-300">C</span>'
+          : player.is_vc ? '<span class="ml-1 rounded bg-cyan-400/15 px-1 text-[9px] font-black text-cyan-300">VC</span>' : '';
+        const cost = Number(player.cost);
+        const points = Number(player.pts);
+        return `
+          <tr class="${player.is_bench ? 'opacity-70 bg-slate-900/40' : ''}">
+            <td class="p-1.5 font-mono text-[10px] text-slate-400">${role}</td>
+            <td class="p-1.5"><span class="font-bold text-white">${escapeHtml(player.name)}${captain}</span><span class="block text-[10px] text-slate-400">${escapeHtml(player.team)}</span></td>
+            <td class="p-1.5 whitespace-nowrap">${fixtureMarkup}</td>
+            <td class="p-1.5 text-right font-mono-numbers">£${formatMoney(cost)}m</td>
+            <td class="p-1.5 text-right font-mono-numbers font-bold text-emerald-400">${formatNumber(points)}đ</td>
+          </tr>
+        `;
+      }).join('');
+
+      if (strategyNotes) {
+        const goodStarting = selectedSummary.starters.map(row => row.player.name).filter(Boolean);
+        const goodBench = selectedSummary.bench.map(row => row.player.name).filter(Boolean);
+        const captain = squad.find(player => player.is_captain);
+        const viceCaptain = squad.find(player => player.is_vc);
+        const listNames = names => names.length ? names.slice(0, 5).map(escapeHtml).join(', ') + (names.length > 5 ? ` và ${names.length - 5} người khác` : '') : 'Chưa có cầu thủ ở ngưỡng FDR 1–2.';
+        strategyNotes.innerHTML = `
+          <div class="grid grid-cols-2 gap-2">
+            <div class="vip-insight-card"><p class="vip-insight-label">C / VC ĐỘI HÌNH GW${currentGw || '—'}</p><p class="mt-1 text-sm font-black text-white">${escapeHtml(captain?.name || '—')}</p><p class="text-[10px] text-slate-400">VC: ${escapeHtml(viceCaptain?.name || '—')}</p></div>
+            <div class="vip-insight-card"><p class="vip-insight-label">Chip Phase 1</p><p class="mt-1 text-sm font-black text-amber-300">${unusedChips.length} còn lại</p><p class="text-[10px] text-slate-400">${escapeHtml(chipWindowLabel)}</p></div>
+          </div>
+          <div class="vip-insight-card"><p class="vip-insight-label">Đá chính thuận lịch · ${selectedRound.label}</p><p class="mt-1 text-[11px] leading-relaxed text-slate-200">${listNames(goodStarting)}</p></div>
+          <div class="vip-insight-card"><p class="vip-insight-label">Dự bị thuận lịch · ${selectedRound.label}</p><p class="mt-1 text-[11px] leading-relaxed text-slate-200">${listNames(goodBench)}</p></div>
+          <p class="px-1 text-[10px] leading-relaxed text-slate-400">Đội hình, C/VC và điểm lấy từ kỳ FPL gần nhất đã đồng bộ. Lịch và FDR lấy từ dữ liệu hiện có; không tự sinh dự báo điểm hay đề xuất chuyển nhượng.</p>
+        `;
+      }
     }
 
     // NAVIGATION & AUTH

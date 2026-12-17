@@ -197,6 +197,27 @@
     .market-data-table { min-width: 640px; }
     .fixture-data-table { min-width: 790px; }
     .vault-data-table { min-width: 500px; }
+    .vip-squad-table { min-width: 610px; }
+    .vip-fixture-outlook {
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; max-width: 100%;
+      overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin;
+      scrollbar-color: rgba(34, 211, 238, 0.42) rgba(15, 23, 42, 0.72);
+    }
+    .vip-fixture-button {
+      display: flex; min-width: 0; min-height: 62px; flex-direction: column; align-items: flex-start; justify-content: center;
+      gap: 3px; padding: 8px 10px; border: 1px solid rgba(71, 85, 105, 0.72); border-radius: 12px;
+      background: rgba(15, 23, 42, 0.72); text-align: left; transition: border-color 160ms ease, background-color 160ms ease, transform 160ms ease;
+    }
+    .vip-fixture-button:hover { border-color: rgba(34, 211, 238, 0.5); transform: translateY(-1px); }
+    .vip-fixture-button[aria-pressed="true"] { border-color: rgba(34, 211, 238, 0.82); background: linear-gradient(145deg, rgba(8, 145, 178, 0.24), rgba(15, 23, 42, 0.9)); box-shadow: inset 0 0 0 1px rgba(34, 211, 238, 0.16), 0 0 18px -12px rgba(34, 211, 238, 0.8); }
+    .vip-fixture-button:focus-visible { outline: 2px solid #67e8f9; outline-offset: 2px; }
+    .vip-fixture-button__gw { color: #cbd5e1; font-size: 10px; font-weight: 800; }
+    .vip-fixture-button__avg { color: #f8fafc; font: 800 12px 'JetBrains Mono', monospace; }
+    .vip-fixture-button__good { color: #94a3b8; font-size: 9px; font-weight: 700; white-space: nowrap; }
+    .vip-fixture-pill { display: inline-flex; align-items: center; gap: 4px; padding: 3px 6px; border-radius: 7px; font-size: 9px; font-weight: 800; line-height: 1.2; white-space: nowrap; }
+    .vip-insight-card { min-width: 0; padding: 11px 12px; border: 1px solid rgba(71, 85, 105, 0.56); border-radius: 12px; background: rgba(15, 23, 42, 0.5); }
+    .vip-insight-label { color: #94a3b8; font-size: 9px; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase; }
+    .vip-insight-value { margin-top: 4px; color: #f8fafc; font-size: 17px; font-weight: 900; line-height: 1.1; }
     .chip-data-table { min-width: 410px; }
     .pain-data-table { min-width: 580px; }
     .table-scroll-hint { display: none; }
@@ -214,6 +235,8 @@
       .app-navigation button i { font-size: 14px; }
       .table-scroll-hint { display: block; }
       .table-scroll-shell table { width: max-content; }
+      .vip-fixture-outlook { grid-template-columns: repeat(5, minmax(86px, 1fr)); padding: 2px; }
+      .vip-fixture-button { min-height: 58px; padding: 7px 8px; }
       .fixture-data-table th:first-child, .fixture-data-table td:first-child { position: sticky; left: 0; z-index: 2; background: #0c1526; }
       .fixture-data-table thead th:first-child { z-index: 3; background: #050b18; }
       .chip-data-table th:first-child, .chip-data-table td:first-child,
@@ -233,6 +256,10 @@
       .app-navigation button[aria-current="page"] { color: #67e8f9; }
       .app-navigation button#nav-vip-vault[aria-current="page"] { color: #fbbf24; background: rgba(180, 83, 9, 0.16); box-shadow: inset 0 0 0 1px rgba(251, 191, 36, 0.24); }
       .table-scroll-hint { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .vip-fixture-button { transition: none; }
+      .vip-fixture-button:hover { transform: none; }
     }
     @media (max-width: 420px) {
       .manager-showcase__floodlight { width: 18px; height: 30px; opacity: 0.3; }
@@ -969,14 +996,27 @@
         <div id="vip-stats-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center"></div>
         <div id="vip-chips-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center"></div>
 
+        <section class="bg-slate-950/65 p-4 rounded-xl border border-cyan-500/25 space-y-3" aria-labelledby="vip-fixture-title">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+            <h3 id="vip-fixture-title" class="text-xs font-black text-cyan-300 flex items-center gap-2"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i> BẢN ĐỒ LỊCH ĐẤU ĐỘI HÌNH</h3>
+            <span id="vip-fixture-selected" class="text-[10px] text-slate-400 font-bold">Chọn GW để xem lịch</span>
+          </div>
+          <p class="text-[10px] leading-relaxed text-slate-400">Chọn một trong 5 vòng kế tiếp để xem lịch của 15 cầu thủ và mức FDR. FDR 1–2 được đánh dấu thuận lịch; đây không phải dự báo điểm.</p>
+          <div id="vip-fixture-outlook" class="vip-fixture-outlook" role="group" aria-label="Chọn vòng để xem lịch đội hình" tabindex="0"></div>
+          <div id="vip-fixture-summary" class="grid grid-cols-2 md:grid-cols-4 gap-2" aria-live="polite"></div>
+        </section>
+
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
           <div class="lg:col-span-7 bg-slate-950/80 p-4 rounded-xl border border-slate-800">
-            <h4 class="text-xs font-bold text-cyan-400 mb-3 flex items-center gap-2"><i class="fa-solid fa-users"></i> Đội Hình Thực Tế 15 Cầu Thủ Hiện Tại</h4>
-            <p class="table-scroll-hint mb-2 text-[10px] text-slate-400">Vuốt ngang bảng đội hình để xem đủ giá và điểm.</p>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <h4 class="text-xs font-bold text-cyan-400 flex items-center gap-2"><i class="fa-solid fa-users" aria-hidden="true"></i> ĐỘI HÌNH 15 CẦU THỦ</h4>
+              <span id="vip-formation-badge" class="text-[10px] font-bold text-slate-300 bg-slate-900 border border-slate-700 rounded-full px-2.5 py-1">—</span>
+            </div>
+            <p class="table-scroll-hint mb-2 text-[10px] text-slate-400">Vuốt ngang để xem lịch, giá và điểm.</p>
             <div class="table-scroll-shell rounded-lg" role="region" aria-label="Đội hình VIP 15 cầu thủ" tabindex="0">
-              <table class="vault-data-table w-full text-left text-xs text-slate-300">
+              <table class="vault-data-table vip-squad-table w-full text-left text-xs text-slate-300">
                 <thead class="text-[10px] text-slate-400 border-b border-slate-800 uppercase">
-                  <tr><th class="p-1.5">Vị Trí</th><th class="p-1.5">Cầu Thủ</th><th class="p-1.5 text-right">Giá</th><th class="p-1.5 text-right">Điểm Mùa</th></tr>
+                  <tr><th class="p-1.5">Vị Trí</th><th class="p-1.5">Cầu Thủ / CLB</th><th class="p-1.5">Lịch <span id="vip-fixture-column-gw">GW</span></th><th class="p-1.5 text-right">Giá</th><th class="p-1.5 text-right">Điểm Mùa</th></tr>
                 </thead>
                 <tbody id="vip-squad-tbody" class="divide-y divide-slate-800/40"></tbody>
               </table>
@@ -984,7 +1024,7 @@
           </div>
 
           <div class="lg:col-span-5 bg-slate-950/80 p-4 rounded-xl border border-purple-800/40 space-y-3">
-            <h4 class="text-xs font-bold text-purple-400 flex items-center gap-2"><i class="fa-solid fa-bolt"></i> Chiến Lược Nước Rút Chặng 2 (GW11 – GW19)</h4>
+            <h4 class="text-xs font-bold text-purple-300 flex items-center gap-2"><i class="fa-solid fa-crosshairs" aria-hidden="true"></i> TÓM TẮT TÁC CHIẾN</h4>
             <div id="vip-strategy-notes" class="text-xs text-slate-300 space-y-2 leading-relaxed"></div>
           </div>
         </div>
@@ -1077,6 +1117,6 @@
   </div>
 
   <script>window.HUB_MODE = '124';</script>
-  <script src='app.js?v=24'></script>
+  <script src='app.js?v=25'></script>
 </body>
 </html>
