@@ -163,7 +163,7 @@
       return `${formatLeagueTeamName(teamName)} (${hlv})`;
     }
 
-    function getTurn1DiamondSponsors() {
+    function getTurn1Benefactors() {
       const league = DATA?.league_124;
       if (!Array.isArray(league) || !DATA?.points_progression) return [];
       const scored = league.map(item => ({
@@ -175,6 +175,16 @@
       return scored.filter(item => item.turn1Score === lowestScore);
     }
 
+    function getSeasonDiamondSponsors() {
+      const league = DATA?.league_124;
+      if (!Array.isArray(league) || !league.length) return [];
+      const scored = league.map(item => ({ ...item, seasonScore: Number(item.total) }))
+        .filter(item => Number.isFinite(item.seasonScore));
+      if (!scored.length) return [];
+      const lowestScore = Math.min(...scored.map(item => item.seasonScore));
+      return scored.filter(item => item.seasonScore === lowestScore);
+    }
+
     function getBanterLines() {
       if (!DATA || !DATA.league_124) return [];
       const l = DATA.league_124;
@@ -182,7 +192,7 @@
       const seasonStandings = [...l].sort((a, b) => (b.total || 0) - (a.total || 0));
       const top1 = seasonStandings[0] || l[0];
       const top2 = seasonStandings[1] || l[1];
-      const turn1DiamondSponsors = getTurn1DiamondSponsors();
+      const turn1Benefactors = getTurn1Benefactors();
       const maxBench = [...l].sort((a, b) => (b.bench_wasted || 0) - (a.bench_wasted || 0))[0];
       const maxHit = [...l].sort((a, b) => (b.total_hits || 0) - (a.total_hits || 0))[0];
       const turn2Standings = [...l].sort((a, b) => (b.turn2_pts || 0) - (a.turn2_pts || 0));
@@ -197,17 +207,17 @@
       const leadersLine = top1Total === top2Total
         ? `🏆 ${hlvName(top1)} và ${hlvName(top2)} cùng ${top1Total}đ — bảng điểm hòa tới mức chiếc cúp xin vào phòng VAR!`
         : `🏆 ${hlvName(top1)} dẫn đầu ${top1Total}đ, ${hlvName(top2)} bám đuổi ${top2Total}đ — cúp vàng vừa trao đã nghe tiếng bước chân phía sau!`;
-      const turn1DiamondNames = turn1DiamondSponsors.map(item => hlvName(item)).join(' và ');
-      const turn1LowestScore = turn1DiamondSponsors[0]?.turn1Score;
-      const turn1DiamondLine = turn1DiamondSponsors.length
-        ? `💎 Chặng 1: ${turn1DiamondNames} cùng chạm ${turn1LowestScore}đ — BTC trao ${turn1DiamondSponsors.length} suất Nhà Tài Trợ Kim Cương, cúp chưa kịp lau đã có người đứng tên!`
-        : '💎 Chặng 1: BTC đang chờ đủ dữ liệu GW10 để chốt Nhà Tài Trợ Kim Cương.';
+      const turn1BenefactorNames = turn1Benefactors.map(item => hlvName(item)).join(' và ');
+      const turn1LowestScore = turn1Benefactors[0]?.turn1Score;
+      const turn1BenefactorLine = turn1Benefactors.length
+        ? `🎖️ Chặng 1: ${turn1BenefactorNames} cùng ${turn1LowestScore}đ — đồng điểm thì đồng danh hiệu Nhà Hảo Tâm, khỏi cần VAR chia cúp!`
+        : '🎖️ Chặng 1: BTC đang chờ đủ dữ liệu GW10 để chốt danh hiệu Nhà Hảo Tâm.';
       return [
         leadersLine,
         `⚽ GW${currentGw}: ${hlvName(gwLeader)} nổ ${gwPoints(gwLeader?.team)}đ — điểm bay như pháo hoa, hàng xóm tưởng giao thừa!`,
         `🪑 Ghế sub ${hlvName(maxBench)} có mỏ vàng ${maxBench?.bench_wasted || 0}đ — deadline đóng cửa, giờ đào bằng… ánh mắt!`,
         `💸 ${hlvName(maxHit)} trừ ${maxHit?.total_hits || 0}đ phí hit — chuyến đi chợ chưa rõ lời, hóa đơn giao tận nhà!`,
-        turn1DiamondLine,
+        turn1BenefactorLine,
         `🔥 Chặng 2: ${hlvName(turn2Leader)} dẫn ${turn2Leader?.turn2_pts || 0}đ, ${hlvName(turn2Runner)} bám ${turn2Runner?.turn2_pts || 0}đ — cúp chưa dám đặt bàn ăn mừng!`
       ];
     }
@@ -727,8 +737,8 @@
       const stg = getStageInfo(gw);
       const leader = l124[0];
       const runnerUp = l124[1];
-      const diamondSponsors = getTurn1DiamondSponsors();
-      const diamondScore = diamondSponsors[0]?.turn1Score;
+      const diamondSponsors = getSeasonDiamondSponsors();
+      const diamondScore = diamondSponsors[0]?.seasonScore;
       const diamondNames = diamondSponsors.map(item => getHlvLabel(item.team, item.manager)).join(' • ');
       const runnerUpGap = runnerUp.gap_leader === 0 ? 'Đồng điểm top 1' : `Kém ${Math.abs(runnerUp.gap_leader)}đ`;
       const t2Sorted = [...l124].sort((a, b) => (b.turn2_pts || 0) - (a.turn2_pts || 0));
@@ -753,13 +763,13 @@
           <p class="text-xl sm:text-2xl font-black text-cyan-gradient mt-1 truncate">${formatLeagueTeamName(runnerUp.team)} <span class="text-xs font-bold text-cyan-200/90">(${getHlvLabel(runnerUp.team, runnerUp.manager)})</span></p>
           <span class="text-[11px] text-cyan-300 font-mono-numbers">${runnerUp.total} điểm (${runnerUpGap})</span>
         </div>
-        <div class="vip-card rounded-2xl p-4 vip-cyan-glow relative overflow-hidden cursor-pointer" onclick="openHaoTamModal()" title="Xem danh sách đồng tài trợ kim cương Chặng 1">
+        <div class="vip-card rounded-2xl p-4 vip-cyan-glow relative overflow-hidden cursor-pointer" onclick="openDiamondSponsorModal()" title="Xem HLV có tổng điểm thấp nhất mùa">
           <div class="absolute -right-2 -bottom-2 opacity-10 text-5xl text-cyan-300"><i class="fa-solid fa-gem"></i></div>
           <div class="flex justify-between items-start">
-            <p class="text-[10px] font-bold uppercase tracking-wider text-cyan-300">Nhà tài trợ kim cương · Chặng 1</p>
+            <p class="text-[10px] font-bold uppercase tracking-wider text-cyan-300">Nhà tài trợ kim cương · Cuối bảng</p>
             <i class="fa-solid fa-circle-info text-cyan-300 text-xs"></i>
           </div>
-          <p class="text-2xl font-black text-gold-gradient mt-1">${diamondScore ?? '—'} <span class="text-sm">đ/người</span></p>
+          <p class="text-2xl font-black text-gold-gradient mt-1">${diamondScore ?? '—'} <span class="text-sm">đ mùa</span></p>
           <span class="block truncate text-[11px] text-cyan-200 font-medium" title="${diamondNames}">${diamondSponsors.length} HLV · ${diamondNames || 'Chưa có dữ liệu'}</span>
         </div>
       `;
@@ -778,19 +788,20 @@
         '<tr>' +
           '<th scope="col" rowspan="2" class="px-2 py-2 text-center whitespace-nowrap">Hạng</th>' +
           '<th scope="col" rowspan="2" class="px-2 py-2 text-left whitespace-nowrap">Đội / HLV</th>' +
-          '<th scope="col" rowspan="2" class="px-2 py-2 text-right whitespace-nowrap">Tổng mùa</th>' +
+          '<th scope="col" rowspan="2" class="standings-total-heading px-2 py-2 text-center whitespace-nowrap">Tổng mùa</th>' +
           '<th scope="colgroup" colspan="2" class="standings-group-heading px-2 py-2 text-center">ĐIỂM THEO CHẶNG</th>' +
         '</tr>' +
         '<tr>' +
-          '<th scope="col" class="px-2 py-2 text-right whitespace-nowrap"><span class="standings-stage-title text-amber-300">Chặng 1</span><span class="standings-stage-range">GW1–10</span></th>' +
-          '<th scope="col" class="px-2 py-2 text-right whitespace-nowrap"><span class="standings-stage-title text-cyan-300">Chặng 2</span><span class="standings-stage-range">GW11–' + stage2End + '</span></th>' +
+          '<th scope="col" class="standings-stage-heading px-2 py-2 text-center whitespace-nowrap"><span class="standings-stage-title text-amber-300">Chặng 1</span><span class="standings-stage-range">GW1–10</span></th>' +
+          '<th scope="col" class="standings-stage-heading px-2 py-2 text-center whitespace-nowrap"><span class="standings-stage-title text-cyan-300">Chặng 2</span><span class="standings-stage-range">GW11–' + stage2End + '</span></th>' +
         '</tr>';
 
       const league = DATA.league_124;
       const lowestSeasonTotal = Math.min(...league.map(item => Number(item.total) || 0));
       const turn1Totals = league.map(item => Number(DATA.points_progression?.[item.team]?.[9]) || 0);
       const turn2Totals = league.map(item => Number(item.turn2_pts) || 0);
-      const diamondSponsorTeams = new Set(getTurn1DiamondSponsors().map(item => item.team));
+      const diamondSponsorTeams = new Set(getSeasonDiamondSponsors().map(item => item.team));
+      const stage1BenefactorTeams = new Set(getTurn1Benefactors().map(item => item.team));
       const turn1Leader = Math.max(0, ...turn1Totals);
       const turn2Leader = Math.max(0, ...turn2Totals);
 
@@ -806,6 +817,7 @@
         const stage1Leader = turn1Points === turn1Leader;
         const stage2Leader = turn2Points === turn2Leader;
         const isDiamondSponsor = diamondSponsorTeams.has(s.team);
+        const isStage1Benefactor = stage1BenefactorTeams.has(s.team);
         let rankBadge = '#' + dispRank;
         let rowStyle = 'hover:bg-slate-800/40 cursor-pointer';
         let identityNote = '';
@@ -820,7 +832,7 @@
           }
         } else if (dispRank === 3) {
           rankBadge = '#3';
-        } else if (s.is_last) {
+        } else if (isDiamondSponsor) {
           rowStyle = 'bg-rose-950/15 hover:bg-rose-950/30 cursor-pointer';
         }
 
@@ -829,8 +841,12 @@
           identityNote = '<button type="button" onclick="event.stopPropagation(); openSamsungModal()" title="Mở hồ sơ Xanh Samsung" class="standings-note standings-note--ninh">Xanh Samsung · +' + gapBottom + 'đ đáy</button>';
         }
 
+        if (isStage1Benefactor) {
+          identityNote += (identityNote ? ' ' : '') + '<button type="button" onclick="event.stopPropagation(); openHaoTamModal()" title="Điểm thấp nhất Chặng 1 · GW1–GW10; đồng điểm được vinh danh như nhau" class="standings-note standings-note--charity">Nhà Hảo Tâm</button>';
+        }
+
         if (isDiamondSponsor) {
-          identityNote += '<button type="button" onclick="event.stopPropagation(); openHaoTamModal()" title="Đồng điểm thấp nhất Chặng 1 · GW1–GW10" class="standings-note standings-note--charity">Tài trợ kim cương</button>';
+          identityNote += (identityNote ? ' ' : '') + '<button type="button" onclick="event.stopPropagation(); openDiamondSponsorModal()" title="Tổng điểm mùa thấp nhất hiện tại" class="standings-note standings-note--diamond">Tài trợ kim cương</button>';
         }
 
         if (isSpot) {
@@ -848,15 +864,15 @@
               '<span class="manager-identity__labels"><span class="manager-identity__team ' + (isNinh ? 'text-blue-300' : 'text-white') + '">' + formatLeagueTeamName(s.team) + '</span><span class="manager-identity__coach">' + hlv + '</span>' + (identityNote ? '<span class="manager-identity__note">' + identityNote + '</span>' : '') + '</span>' +
             '</div>' +
           '</td>' +
-          '<td data-column-label="Tổng mùa" class="standings-total-cell px-2 py-2">' +
+          '<td data-column-label="Tổng mùa" class="standings-total-cell px-2 py-2 text-center">' +
             '<span class="standings-total" aria-label="Tổng mùa ' + s.total + ' điểm"><span class="standings-total__label">TỔNG MÙA</span><span class="standings-total__value font-mono-numbers">' + s.total + '</span></span>' +
           '</td>' +
-          '<td data-stage-label="CHẶNG 1 · GW1–10" class="standings-stage-cell standings-stage-cell--turn1' + (stage1Leader ? ' is-leader' : '') + ' px-2 py-2 text-right" title="Điểm Chặng 1">' +
+          '<td data-stage-label="CHẶNG 1 · GW1–10" class="standings-stage-cell standings-stage-cell--turn1' + (stage1Leader ? ' is-leader' : '') + ' px-2 py-2 text-center" title="Điểm Chặng 1">' +
             '<span class="standings-stage-mobile-label">Chặng 1 · GW1–10</span>' +
             '<span class="standings-stage-score font-mono-numbers">' + turn1Points + '</span>' +
             '<span class="standings-stage-leader text-amber-300"' + (stage1Leader ? '' : ' aria-hidden="true"') + '>' + (stage1Leader ? 'DẪN ĐẦU' : '&nbsp;') + '</span>' +
           '</td>' +
-          '<td data-stage-label="CHẶNG 2 · GW11–' + stage2End + '" class="standings-stage-cell standings-stage-cell--turn2' + (stage2Leader ? ' is-leader' : '') + ' px-2 py-2 text-right" title="Điểm Chặng 2">' +
+          '<td data-stage-label="CHẶNG 2 · GW11–' + stage2End + '" class="standings-stage-cell standings-stage-cell--turn2' + (stage2Leader ? ' is-leader' : '') + ' px-2 py-2 text-center" title="Điểm Chặng 2">' +
             '<span class="standings-stage-mobile-label">Chặng 2 · GW11–' + stage2End + '</span>' +
             '<span class="standings-stage-score font-mono-numbers">' + turn2Points + '</span>' +
             '<span class="standings-stage-leader text-cyan-300"' + (stage2Leader ? '' : ' aria-hidden="true"') + '>' + (stage2Leader ? 'DẪN ĐẦU' : '&nbsp;') + '</span>' +
@@ -2214,18 +2230,46 @@
       }
     }
     function renderHaoTamModal() {
-      const sponsors = getTurn1DiamondSponsors();
+      const benefactors = getTurn1Benefactors();
       const intro = document.getElementById('haotam-modal-intro');
       const list = document.getElementById('haotam-modal-sponsors');
       const button = document.getElementById('haotam-modal-close');
       if (!intro || !list || !button) return;
       list.replaceChildren();
-      if (!sponsors.length) {
+      if (!benefactors.length) {
         intro.textContent = 'Chưa có đủ dữ liệu để chốt danh sách Chặng 1.';
         button.textContent = 'Đóng';
         return;
       }
-      intro.textContent = `${sponsors.length} HLV đồng điểm thấp nhất Chặng 1 (GW1–GW10), cùng được vinh danh Nhà Tài Trợ Kim Cương:`;
+      intro.textContent = `${benefactors.length} HLV cùng điểm thấp nhất Chặng 1 (GW1–GW10), cùng được vinh danh Nhà Hảo Tâm:`;
+      benefactors.forEach(item => {
+        const row = document.createElement('p');
+        row.className = 'flex items-center justify-between gap-3 rounded-xl bg-slate-900/80 px-3 py-2 text-left';
+        const coach = document.createElement('b');
+        coach.className = 'text-white';
+        coach.textContent = getHlvLabel(item.team, item.manager);
+        const points = document.createElement('span');
+        points.className = 'shrink-0 font-mono-numbers text-rose-300';
+        points.textContent = `${item.turn1Score} điểm · Chặng 1`;
+        row.append(coach, points);
+        list.append(row);
+      });
+      button.textContent = `Xin đa tạ ${benefactors.length} Nhà Hảo Tâm 🎖️`;
+    }
+
+    function renderDiamondSponsorModal() {
+      const sponsors = getSeasonDiamondSponsors();
+      const intro = document.getElementById('diamond-modal-intro');
+      const list = document.getElementById('diamond-modal-sponsors');
+      const button = document.getElementById('diamond-modal-close');
+      if (!intro || !list || !button) return;
+      list.replaceChildren();
+      if (!sponsors.length) {
+        intro.textContent = 'Chưa có đủ dữ liệu tổng mùa để xác định nhà tài trợ kim cương.';
+        button.textContent = 'Đóng';
+        return;
+      }
+      intro.textContent = `${sponsors.length} HLV đang có tổng điểm thấp nhất mùa; cùng nhận danh hiệu Nhà Tài Trợ Kim Cương:`;
       sponsors.forEach(item => {
         const row = document.createElement('p');
         row.className = 'flex items-center justify-between gap-3 rounded-xl bg-slate-900/80 px-3 py-2 text-left';
@@ -2233,19 +2277,24 @@
         coach.className = 'text-white';
         coach.textContent = getHlvLabel(item.team, item.manager);
         const points = document.createElement('span');
-        points.className = 'shrink-0 font-mono-numbers text-cyan-300';
-        points.textContent = `${item.turn1Score} điểm`;
+        points.className = 'shrink-0 font-mono-numbers text-amber-300';
+        points.textContent = `${item.seasonScore} điểm mùa`;
         row.append(coach, points);
         list.append(row);
       });
-      button.textContent = `Xin đa tạ ${sponsors.length} nhà tài trợ kim cương 💎`;
+      button.textContent = `BTC xin ghi nhận ${sponsors.length} nhà tài trợ 💎`;
     }
 
     function openHaoTamModal() {
       renderHaoTamModal();
       document.getElementById('haotam-modal')?.classList.remove('hidden');
     }
+    function openDiamondSponsorModal() {
+      renderDiamondSponsorModal();
+      document.getElementById('diamond-sponsor-modal')?.classList.remove('hidden');
+    }
     function closeHaoTamModal() { document.getElementById('haotam-modal').classList.add('hidden'); }
+    function closeDiamondSponsorModal() { document.getElementById('diamond-sponsor-modal').classList.add('hidden'); }
     function openSamsungModal() {
       const modal = document.getElementById('samsung-modal');
       if (!modal) return;
