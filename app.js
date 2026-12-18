@@ -172,7 +172,13 @@
       })).filter(item => Number.isFinite(item.turn1Score));
       if (!scored.length) return [];
       const lowestScore = Math.min(...scored.map(item => item.turn1Score));
-      return scored.filter(item => item.turn1Score === lowestScore);
+      const tiedAtBottom = scored.filter(item => item.turn1Score === lowestScore);
+      const diamondTeams = new Set(getSeasonDiamondSponsors().map(item => item.team));
+      const candidates = tiedAtBottom.filter(item => !diamondTeams.has(item.team));
+      const eligible = candidates.length ? candidates : tiedAtBottom;
+      eligible.sort((a, b) => (Number(a.total) || 0) - (Number(b.total) || 0)
+        || getHlvLabel(a.team, a.manager).localeCompare(getHlvLabel(b.team, b.manager), 'vi'));
+      return eligible.slice(0, 1);
     }
 
     function getSeasonDiamondSponsors() {
@@ -207,10 +213,9 @@
       const leadersLine = top1Total === top2Total
         ? `🏆 ${hlvName(top1)} và ${hlvName(top2)} cùng ${top1Total}đ — bảng điểm hòa tới mức chiếc cúp xin vào phòng VAR!`
         : `🏆 ${hlvName(top1)} dẫn đầu ${top1Total}đ, ${hlvName(top2)} bám đuổi ${top2Total}đ — cúp vàng vừa trao đã nghe tiếng bước chân phía sau!`;
-      const turn1BenefactorNames = turn1Benefactors.map(item => hlvName(item)).join(' và ');
-      const turn1LowestScore = turn1Benefactors[0]?.turn1Score;
-      const turn1BenefactorLine = turn1Benefactors.length
-        ? `🎖️ Chặng 1: ${turn1BenefactorNames} cùng ${turn1LowestScore}đ — đồng điểm thì đồng danh hiệu Nhà Hảo Tâm, khỏi cần VAR chia cúp!`
+      const turn1Benefactor = turn1Benefactors[0];
+      const turn1BenefactorLine = turn1Benefactor
+        ? `🎖️ Chặng 1: ${hlvName(turn1Benefactor)} nhận suất Nhà Hảo Tâm duy nhất ở mốc ${turn1Benefactor.turn1Score}đ — BTC trao một huy hiệu, khỏi cần VAR!`
         : '🎖️ Chặng 1: BTC đang chờ đủ dữ liệu GW10 để chốt danh hiệu Nhà Hảo Tâm.';
       return [
         leadersLine,
@@ -842,7 +847,7 @@
         }
 
         if (isStage1Benefactor) {
-          identityNote += (identityNote ? ' ' : '') + '<button type="button" onclick="event.stopPropagation(); openHaoTamModal()" title="Điểm thấp nhất Chặng 1 · GW1–GW10; đồng điểm được vinh danh như nhau" class="standings-note standings-note--charity">Nhà Hảo Tâm</button>';
+          identityNote += (identityNote ? ' ' : '') + '<button type="button" onclick="event.stopPropagation(); openHaoTamModal()" title="Đại diện duy nhất nhóm đồng điểm thấp nhất Chặng 1; HLV bét tổng mùa nhận Kim cương" class="standings-note standings-note--charity">Nhà Hảo Tâm</button>';
         }
 
         if (isDiamondSponsor) {
@@ -2241,7 +2246,7 @@
         button.textContent = 'Đóng';
         return;
       }
-      intro.textContent = `${benefactors.length} HLV cùng điểm thấp nhất Chặng 1 (GW1–GW10), cùng được vinh danh Nhà Hảo Tâm:`;
+      intro.textContent = 'Suất Nhà Hảo Tâm duy nhất dành cho đại diện nhóm đồng điểm thấp nhất Chặng 1 (GW1–GW10):';
       benefactors.forEach(item => {
         const row = document.createElement('p');
         row.className = 'flex items-center justify-between gap-3 rounded-xl bg-slate-900/80 px-3 py-2 text-left';
@@ -2254,7 +2259,7 @@
         row.append(coach, points);
         list.append(row);
       });
-      button.textContent = `Xin đa tạ ${benefactors.length} Nhà Hảo Tâm 🎖️`;
+      button.textContent = 'Xin đa tạ Nhà Hảo Tâm 🎖️';
     }
 
     function renderDiamondSponsorModal() {
