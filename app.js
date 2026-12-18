@@ -865,7 +865,7 @@
             '</div>' +
           '</td>' +
           '<td data-column-label="Tổng mùa" class="standings-total-cell px-2 py-2 text-center">' +
-            '<span class="standings-total" aria-label="Tổng mùa ' + s.total + ' điểm"><span class="standings-total__label">TỔNG MÙA</span><span class="standings-total__value font-mono-numbers">' + s.total + '</span></span>' +
+            '<span class="standings-total" aria-label="Tổng mùa ' + s.total + ' điểm"><span class="standings-total__value font-mono-numbers">' + s.total + '</span></span>' +
           '</td>' +
           '<td data-stage-label="CHẶNG 1 · GW1–10" class="standings-stage-cell standings-stage-cell--turn1' + (stage1Leader ? ' is-leader' : '') + ' px-2 py-2 text-center" title="Điểm Chặng 1">' +
             '<span class="standings-stage-mobile-label">Chặng 1 · GW1–10</span>' +
