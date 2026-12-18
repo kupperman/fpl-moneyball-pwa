@@ -136,6 +136,12 @@
       return rawManager.startsWith('HLV ') ? rawManager : `HLV ${rawManager}`;
     }
 
+    function formatLeagueTeamName(teamName) {
+      const name = String(teamName ?? '').trim();
+      if (!name) return '';
+      return /^FC\b/i.test(name) ? name : `FC ${name}`;
+    }
+
     function getDisplayRank(teamName, fallbackRank) {
       if (DATA && DATA.league_124) {
         const idx = DATA.league_124.findIndex(x => x.team === teamName);
@@ -154,7 +160,7 @@
 
     function teamWithManager(teamName) {
       const hlv = getHlvLabel(teamName, DATA?.league_124?.find(x => x.team === teamName)?.manager);
-      return `${teamName} (${hlv})`;
+      return `${formatLeagueTeamName(teamName)} (${hlv})`;
     }
 
     function getBanterLines() {
@@ -318,14 +324,14 @@
           <div class="p-2.5 rounded-xl bg-emerald-950/25 border border-emerald-500/40 flex items-center justify-between">
             <div>
               <span class="text-[9px] font-black uppercase text-emerald-400 block">👑 Vua Vòng GW${gwNum}</span>
-              <b class="text-xs text-white">${mvp.team}</b> <span class="text-[10px] text-slate-300 font-semibold">(${mvp.hlv})</span>
+              <b class="text-xs text-white">${formatLeagueTeamName(mvp.team)}</b> <span class="text-[10px] text-slate-300 font-semibold">(${mvp.hlv})</span>
             </div>
             <span class="text-sm font-black font-mono-numbers text-emerald-300">${mvp.pts}đ</span>
           </div>
           <div class="p-2.5 rounded-xl bg-rose-950/25 border border-rose-500/40 flex items-center justify-between">
             <div>
               <span class="text-[9px] font-black uppercase text-rose-400 block">🧊 Đóng Băng GW${gwNum}</span>
-              <b class="text-xs text-white">${worst.team}</b> <span class="text-[10px] text-slate-300 font-semibold">(${worst.hlv})</span>
+              <b class="text-xs text-white">${formatLeagueTeamName(worst.team)}</b> <span class="text-[10px] text-slate-300 font-semibold">(${worst.hlv})</span>
             </div>
             <span class="text-sm font-black font-mono-numbers text-rose-300">${worst.pts}đ</span>
           </div>
@@ -339,7 +345,7 @@
           return `
             <div onclick="focusSpotlightTeam('${e.team}', false)" class="cursor-pointer group">
               <div class="flex justify-between items-center text-[11px] mb-0.5 gap-2">
-                <span class="font-bold text-white group-hover:text-cyan-300 transition truncate">${idx === 0 ? '🔥 ' : ''}${e.team} <span class="text-slate-300 font-semibold">(${e.hlv})</span> <span class="text-[10px] text-slate-400 font-semibold">• #${e.rnk} • Tổng ${e.cumPts}đ</span></span>
+                <span class="font-bold text-white group-hover:text-cyan-300 transition truncate">${idx === 0 ? '🔥 ' : ''}${formatLeagueTeamName(e.team)} <span class="text-slate-300 font-semibold">(${e.hlv})</span> <span class="text-[10px] text-slate-400 font-semibold">• #${e.rnk} • Tổng ${e.cumPts}đ</span></span>
                 <span class="font-mono-numbers font-extrabold text-white shrink-0">${e.pts}đ</span>
               </div>
               <div class="w-full bg-slate-900 rounded-full h-2 overflow-hidden border border-slate-800/80">
@@ -401,7 +407,7 @@
           <tr onclick="focusSpotlightTeam('${s.team}', true)" class="hover:bg-slate-800/40 cursor-pointer transition">
             <td class="p-2 whitespace-nowrap">
               <div class="flex items-center gap-1.5 font-extrabold text-white">
-                <span class="w-2 h-2 rounded-full shrink-0" style="background-color:${col}"></span><span>${s.team}</span><span class="text-[11px] font-semibold text-slate-400">(${hlv})</span>
+                <span class="w-2 h-2 rounded-full shrink-0" style="background-color:${col}"></span><span>${formatLeagueTeamName(s.team)}</span><span class="text-[11px] font-semibold text-slate-400">(${hlv})</span>
               </div>
               <span class="text-[10px] text-slate-400 pl-3.5">Giá trị đội hình: <b class="text-amber-300 font-mono-numbers">£${s.team_value}m</b></span>
             </td>
@@ -432,7 +438,7 @@
       const sA = document.getElementById('clash-manager-a');
       const sB = document.getElementById('clash-manager-b');
       if (!sA || !sB || !DATA) return;
-      const opts = DATA.league_124.map((s, idx) => `<option value="${s.team}">${s.team} (${getHlvLabel(s.team, s.manager)}) — #${idx + 1}</option>`).join('');
+      const opts = DATA.league_124.map((s, idx) => `<option value="${s.team}">${formatLeagueTeamName(s.team)} (${getHlvLabel(s.team, s.manager)}) — #${idx + 1}</option>`).join('');
       sA.innerHTML = opts;
       sB.innerHTML = opts;
       if (DATA.league_124.length >= 2) {
@@ -672,13 +678,13 @@
         if (!entry) return '';
         const manager = getHlvLabel(entry.team, entry.manager);
         return `<figure class="manager-showcase__feature-card ${index === 1 ? 'manager-showcase__feature-card--right' : ''}">
-          <img class="manager-showcase__feature" src="./assets/league/${profile.image}" alt="${esc(manager)} — ${esc(profile.team)}" width="300" height="340" loading="lazy" decoding="async">
+          <img class="manager-showcase__feature" src="./assets/league/${profile.image}" alt="${esc(manager)} — ${esc(formatLeagueTeamName(profile.team))}" width="300" height="340" loading="lazy" decoding="async">
         </figure>`;
       });
       const cards = teamOrder.map(team => DATA.league_124.find(entry => entry.team === team)).filter(Boolean).map(entry => {
         const image = MANAGER_PORTRAITS[entry.team];
         const manager = getHlvLabel(entry.team, entry.manager);
-        return `<div class="manager-showcase__person" title="${esc(entry.team)} — ${esc(manager)}">
+        return `<div class="manager-showcase__person" title="${esc(formatLeagueTeamName(entry.team))} — ${esc(manager)}">
           <img class="manager-showcase__avatar" src="./assets/league/${image}" alt="${esc(manager)}" width="72" height="72" loading="lazy" decoding="async">
           <span class="manager-showcase__coach-name">${esc(manager)}</span>
         </div>`;
@@ -706,7 +712,7 @@
       const stg = getStageInfo(gw);
       const leader = l124[0];
       const runnerUp = l124[1];
-      const lastGroup = l124.filter(x => x.is_last).map(x => `${x.team} (${getHlvLabel(x.team, x.manager)})`).join(' & ');
+      const lastGroup = l124.filter(x => x.is_last).map(x => `${formatLeagueTeamName(x.team)} (${getHlvLabel(x.team, x.manager)})`).join(' & ');
       const lastPts = l124.find(x => x.is_last)?.total || 0;
       const runnerUpGap = runnerUp.gap_leader === 0 ? 'Đồng điểm top 1' : `Kém ${Math.abs(runnerUp.gap_leader)}đ`;
       const t2Sorted = [...l124].sort((a, b) => (b.turn2_pts || 0) - (a.turn2_pts || 0));
@@ -717,18 +723,18 @@
           <div class="absolute -right-2 -bottom-2 opacity-10 text-5xl text-cyan-400"><i class="fa-solid fa-flag-checkered"></i></div>
           <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Chặng ${stg.num} (GW${stg.start}–GW${stg.end})</p>
           <p class="text-2xl font-black text-emerald-400 mt-1">VÒNG GW${gw}</p>
-          <span class="text-[11px] text-slate-400 font-mono-numbers">Đỉnh Chặng ${stg.num}: ${t2Leader ? t2Leader.team + ' (' + t2Leader.turn2_pts + 'đ)' : '-'}</span>
+          <span class="text-[11px] text-slate-400 font-mono-numbers">Đỉnh Chặng ${stg.num}: ${t2Leader ? formatLeagueTeamName(t2Leader.team) + ' (' + t2Leader.turn2_pts + 'đ)' : '-'}</span>
         </div>
         <div class="vip-card rounded-2xl p-4 vip-gold-glow relative overflow-hidden">
           <div class="absolute -right-2 -bottom-2 opacity-10 text-5xl text-amber-400"><i class="fa-solid fa-crown"></i></div>
           <p class="text-[10px] font-bold uppercase tracking-wider text-amber-400">Dẫn Đầu Toàn Mùa</p>
-          <p class="text-xl sm:text-2xl font-black text-gold-gradient mt-1 truncate">${leader.team} <span class="text-xs font-bold text-amber-200/90">(${getHlvLabel(leader.team, leader.manager)})</span></p>
+          <p class="text-xl sm:text-2xl font-black text-gold-gradient mt-1 truncate">${formatLeagueTeamName(leader.team)} <span class="text-xs font-bold text-amber-200/90">(${getHlvLabel(leader.team, leader.manager)})</span></p>
           <span class="text-[11px] text-amber-300 font-mono-numbers">${leader.total} điểm (GW${gw}: ${leader.gw_pts}đ)</span>
         </div>
         <div class="vip-card rounded-2xl p-4 vip-cyan-glow relative overflow-hidden">
           <div class="absolute -right-2 -bottom-2 opacity-10 text-5xl text-cyan-400"><i class="fa-solid fa-shield"></i></div>
           <p class="text-[10px] font-bold uppercase tracking-wider text-cyan-400">Á Quân Toàn Mùa</p>
-          <p class="text-xl sm:text-2xl font-black text-cyan-gradient mt-1 truncate">${runnerUp.team} <span class="text-xs font-bold text-cyan-200/90">(${getHlvLabel(runnerUp.team, runnerUp.manager)})</span></p>
+          <p class="text-xl sm:text-2xl font-black text-cyan-gradient mt-1 truncate">${formatLeagueTeamName(runnerUp.team)} <span class="text-xs font-bold text-cyan-200/90">(${getHlvLabel(runnerUp.team, runnerUp.manager)})</span></p>
           <span class="text-[11px] text-cyan-300 font-mono-numbers">${runnerUp.total} điểm (${runnerUpGap})</span>
         </div>
         <div class="vip-card rounded-2xl p-4 vip-rose-glow relative overflow-hidden cursor-pointer" onclick="openHaoTamModal()">
@@ -817,7 +823,7 @@
               '<span class="standings-rank-mobile ' + (dispRank <= 2 ? 'is-top-rank' : '') + '" aria-hidden="true">' + rankBadge + '</span>' +
               '<img class="manager-row-avatar" src="./assets/league/' + portrait + '" alt="Ảnh ' + hlv + '" width="32" height="32" loading="lazy" decoding="async">' +
               '<span class="w-1.5 h-1.5 rounded-full shrink-0" aria-hidden="true" style="background-color:' + teamCol + '; box-shadow: 0 0 6px ' + teamCol + '"></span>' +
-              '<span class="manager-identity__labels"><span class="manager-identity__team ' + (isNinh ? 'text-blue-300' : 'text-white') + '">' + s.team + '</span><span class="manager-identity__coach">' + hlv + '</span>' + (identityNote ? '<span class="manager-identity__note">' + identityNote + '</span>' : '') + '</span>' +
+              '<span class="manager-identity__labels"><span class="manager-identity__team ' + (isNinh ? 'text-blue-300' : 'text-white') + '">' + formatLeagueTeamName(s.team) + '</span><span class="manager-identity__coach">' + hlv + '</span>' + (identityNote ? '<span class="manager-identity__note">' + identityNote + '</span>' : '') + '</span>' +
               '<span class="standings-total" aria-label="Tổng mùa ' + s.total + ' điểm"><span class="standings-total__label">TỔNG MÙA</span><span class="standings-total__value font-mono-numbers">' + s.total + '</span></span>' +
             '</div>' +
           '</td>' +
@@ -850,7 +856,7 @@
             <td class="p-1.5 text-left whitespace-nowrap">
               <div class="manager-identity manager-identity--compact">
                 <img class="manager-row-avatar" src="./assets/league/${portrait}" alt="Ảnh ${getHlvLabel(s.team, s.manager)}" width="28" height="28" loading="lazy" decoding="async">
-                <span><span class="block font-bold text-white leading-tight">${s.team}</span><span class="block text-[9px] text-slate-400 leading-tight">${getHlvLabel(s.team, s.manager)}</span></span>
+                <span><span class="block font-bold text-white leading-tight">${formatLeagueTeamName(s.team)}</span><span class="block text-[9px] text-slate-400 leading-tight">${getHlvLabel(s.team, s.manager)}</span></span>
               </div>
             </td>
             <td class="p-1.5">${chipBadge(cm.wc)}</td>
@@ -874,7 +880,7 @@
           <tr class="hover:bg-slate-800/30 transition">
             <td class="p-2.5 text-center font-bold text-slate-400 whitespace-nowrap">#${idx + 1}</td>
             <td class="p-2.5 whitespace-nowrap">
-              <div class="font-bold text-white">${s.team} <span class="text-[11px] font-semibold text-slate-400">(${getHlvLabel(s.team, s.manager)})</span></div>
+              <div class="font-bold text-white">${formatLeagueTeamName(s.team)} <span class="text-[11px] font-semibold text-slate-400">(${getHlvLabel(s.team, s.manager)})</span></div>
             </td>
             <td class="p-2.5 text-right font-mono-numbers text-slate-300 whitespace-nowrap">${s.gw_pts}</td>
             <td class="p-2.5 text-right font-mono-numbers font-black text-white whitespace-nowrap">${s.total}</td>
@@ -982,7 +988,7 @@
       if (spotlightTeam) {
         const idx = DATA?.league_124?.findIndex(x => x.team === spotlightTeam);
         const obj = idx >= 0 ? DATA.league_124[idx] : null;
-        lbl.textContent = obj ? `${obj.team} (${getHlvLabel(obj.team, obj.manager)} • #${idx + 1} • ${obj.total}đ)` : spotlightTeam;
+        lbl.textContent = obj ? `${formatLeagueTeamName(obj.team)} (${getHlvLabel(obj.team, obj.manager)} • #${idx + 1} • ${obj.total}đ)` : formatLeagueTeamName(spotlightTeam);
         banner.classList.remove('hidden');
       } else {
         banner.classList.add('hidden');
@@ -1076,7 +1082,7 @@
         const isVisible = chartVisibility[chartKey][team] !== false;
         const obj = DATA.league_124.find(x => x.team === team);
         const statTag = obj ? `#${idx + 1} • ${obj.total}đ` : '';
-        const display = `${team} (${getHlvLabel(team, obj?.manager)})`;
+        const display = `${formatLeagueTeamName(team)} (${getHlvLabel(team, obj?.manager)})`;
         const activeStyle = isVisible
           ? `background: rgba(15, 23, 42, 0.92); border-color: ${col}88; box-shadow: 0 0 12px -3px ${col}66;`
           : `background: rgba(9, 13, 22, 0.55); border-color: rgba(51, 65, 85, 0.45); opacity: 0.38;`;
@@ -1336,7 +1342,7 @@
       const sA = document.getElementById('sim-manager-a');
       const sB = document.getElementById('sim-manager-b');
       if (!sA || !sB || !DATA) return;
-      const opts = DATA.league_124.map(s => `<option value="${s.team}">${s.team} (${getHlvLabel(s.team, s.manager)})</option>`).join('');
+      const opts = DATA.league_124.map(s => `<option value="${s.team}">${formatLeagueTeamName(s.team)} (${getHlvLabel(s.team, s.manager)})</option>`).join('');
       sA.innerHTML = opts;
       sB.innerHTML = opts;
       if (DATA.league_124.length >= 2) {
@@ -1436,7 +1442,7 @@
           const sq = DATA.league_124_squads[s.team];
           if (sq) {
             const chipTag = sq.active_chip ? ` • ${sq.active_chip.toUpperCase()}` : '';
-            opts += `<option value="${s.team}">🛡️ ${s.team} (${getHlvLabel(s.team, s.manager)}) — GW10: ${sq.gw_pts}đ${chipTag}</option>`;
+            opts += `<option value="${s.team}">🛡️ ${formatLeagueTeamName(s.team)} (${getHlvLabel(s.team, s.manager)}) — GW10: ${sq.gw_pts}đ${chipTag}</option>`;
           }
         });
         if (hint) hint.innerHTML = 'Chọn đội bóng bất kỳ để soi 15 cầu thủ ra sân GW10, So Găng 1v1 và Meta Sở Hữu Nội Bộ';
