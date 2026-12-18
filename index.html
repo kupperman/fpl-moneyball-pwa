@@ -11,7 +11,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://kupperman.github.io/fpl-moneyball-pwa/">
   <meta property="og:title" content="⚡ 124 NAT FANTASY — ANALYTICS HUB">
-  <meta property="og:description" content="Dữ liệu đồng bộ tự động từ FPL API: 20 CLB Heatmap, So găng Radar xGI, Sa bàn 2D & Vinh danh Nhà Hảo Tâm Turn 1.">
+  <meta property="og:description" content="Dữ liệu đồng bộ tự động từ FPL API: 20 CLB Heatmap, So găng Radar xGI, Sa bàn 2D & Vinh danh Nhà Tài Trợ Kim Cương Chặng 1.">
   <meta property="og:image" content="https://kupperman.github.io/fpl-moneyball-pwa/assets/league/124-nat-fantasy-icon-512.png">
 
   <link rel="manifest" href="./manifest.json">
@@ -223,7 +223,7 @@
     .manager-identity__note { overflow: hidden; line-height: 1; }
     .standings-note { display: inline-block; max-width: 100%; padding: 2px 5px; overflow: hidden; border: 1px solid transparent; border-radius: 999px; background: transparent; font: inherit; font-size: 7px; font-weight: 800; line-height: 1.2; text-overflow: ellipsis; white-space: nowrap; }
     .standings-note--tie { color: #67e8f9; background: rgba(8, 145, 178, 0.1); border-color: rgba(34, 211, 238, 0.26); }
-    .standings-note--charity { color: #fda4af; background: rgba(244, 63, 94, 0.1); border-color: rgba(244, 63, 94, 0.28); cursor: pointer; }
+    .standings-note--charity { color: #fde68a; background: rgba(245, 158, 11, 0.1); border-color: rgba(245, 158, 11, 0.34); cursor: pointer; }
     .standings-note--ninh { color: #93c5fd; background: rgba(37, 99, 235, 0.1); border-color: rgba(59, 130, 246, 0.28); cursor: pointer; }
     .standings-rank-mobile { display: none; }
     .manager-showcase__coach-name { display: flex; width: min(100%, 72px); min-height: 15px; align-items: center; justify-content: center; padding: 2px 4px; overflow: hidden; border: 1px solid rgba(125, 211, 252, 0.2); border-radius: 999px; background: linear-gradient(135deg, rgba(8, 145, 178, 0.16), rgba(15, 23, 42, 0.58)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05); text-overflow: ellipsis; white-space: nowrap; font-size: 9px; line-height: 1; font-weight: 800; letter-spacing: 0.01em; color: #f8fafc; text-shadow: 0 0 8px rgba(34, 211, 238, 0.24); transition: color 180ms ease, border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease, text-shadow 180ms ease; }
@@ -1156,18 +1156,15 @@
 
   </main>
 
-  <!-- MODAL NHÀ HẢO TÂM -->
+  <!-- MODAL NHÀ TÀI TRỢ KIM CƯƠNG CHẶNG 1 -->
   <div id="haotam-modal" class="fixed inset-0 bg-black/85 z-50 hidden flex items-center justify-center p-4">
-    <div class="vip-card max-w-sm w-full rounded-3xl p-5 border border-rose-500/40 text-center space-y-3">
-      <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-rose-500 to-amber-500 mx-auto flex items-center justify-center text-2xl text-white shadow-lg">🎖️</div>
-      <h3 class="text-base font-black text-rose-300">VINH DANH NHÀ HẢO TÂM TURN 1</h3>
-      <p class="text-xs text-slate-300">Ban tổ chức giải 124+ | NÁT xin trân trọng cảm ơn hai nhà tài trợ kim cương cho bữa tiệc tổng kết Chặng 1:</p>
-      <div class="bg-slate-950/80 p-3 rounded-2xl border border-rose-500/30 text-xs font-bold text-white space-y-1">
-        <p>🥇 <b>FC Ngocdao (HLV Ngọc)</b>: <span class="text-rose-400">535 điểm (#6)</span></p>
-        <p>🥇 <b>FC XOẠC-UNITED (HLV Tệ)</b>: <span class="text-rose-400">535 điểm (#7)</span></p>
-      </div>
-      <p class="text-[11px] text-slate-400 italic">"Túi ơi hãy đợi đấy! Thay mặt 5 HLV còn lại, xin đa tạ tấm lòng hảo tâm của 2 sếp!"</p>
-      <button onclick="closeHaoTamModal()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-rose-600 to-amber-600 text-white font-bold text-xs">Xin Đa Tạ Hai Nhà Hảo Tâm 🙏</button>
+    <div class="vip-card max-w-sm w-full rounded-3xl p-5 border border-cyan-400/40 text-center space-y-3">
+      <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-cyan-500 to-amber-400 mx-auto flex items-center justify-center text-2xl text-white shadow-lg">💎</div>
+      <h3 class="text-base font-black text-cyan-200">NHÀ TÀI TRỢ KIM CƯƠNG · CHẶNG 1</h3>
+      <p id="haotam-modal-intro" class="text-xs text-slate-300">Các HLV đồng điểm thấp nhất Chặng 1 (GW1–GW10) được vinh danh như nhau:</p>
+      <div id="haotam-modal-sponsors" class="bg-slate-950/80 p-3 rounded-2xl border border-cyan-400/25 text-xs font-bold text-white space-y-1"></div>
+      <p class="text-[11px] text-slate-400 italic">"Cùng một mốc điểm, cùng một danh hiệu — BTC xin ghi nhận minh bạch!"</p>
+      <button id="haotam-modal-close" onclick="closeHaoTamModal()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-cyan-600 to-amber-500 text-slate-950 font-bold text-xs">Đa tạ các nhà tài trợ 💎</button>
     </div>
   </div>
 
@@ -1207,6 +1204,6 @@
   </div>
 
   <script>window.HUB_MODE = '124';</script>
-  <script src='app.js?v=39'></script>
+  <script src='app.js?v=40'></script>
 </body>
 </html>
