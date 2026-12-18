@@ -224,7 +224,8 @@
     .standings-note--charity { color: #fda4af; background: rgba(244, 63, 94, 0.1); border-color: rgba(244, 63, 94, 0.28); cursor: pointer; }
     .standings-note--ninh { color: #93c5fd; background: rgba(37, 99, 235, 0.1); border-color: rgba(59, 130, 246, 0.28); cursor: pointer; }
     .standings-rank-mobile { display: none; }
-    .manager-showcase__coach-name { width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 9px; line-height: 1.2; font-weight: 800; color: #f8fafc; }
+    .manager-showcase__coach-name { display: flex; width: min(100%, 72px); min-height: 15px; align-items: center; justify-content: center; padding: 2px 4px; overflow: hidden; border: 1px solid rgba(125, 211, 252, 0.2); border-radius: 999px; background: linear-gradient(135deg, rgba(8, 145, 178, 0.16), rgba(15, 23, 42, 0.58)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05); text-overflow: ellipsis; white-space: nowrap; font-size: 9px; line-height: 1; font-weight: 800; letter-spacing: 0.01em; color: #f8fafc; text-shadow: 0 0 8px rgba(34, 211, 238, 0.24); transition: color 180ms ease, border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease, text-shadow 180ms ease; }
+    .manager-showcase__person:hover .manager-showcase__coach-name { border-color: rgba(251, 191, 36, 0.55); background: linear-gradient(135deg, rgba(8, 145, 178, 0.2), rgba(120, 53, 15, 0.22)); box-shadow: 0 0 12px rgba(34, 211, 238, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.08); color: #fde68a; text-shadow: 0 0 9px rgba(251, 191, 36, 0.4); }
     .manager-identity { display: flex; min-width: 0; align-items: center; gap: 8px; white-space: nowrap; }
     .manager-identity > span:last-child { min-width: 0; }
     .manager-row-avatar { width: 38px; height: 38px; flex: 0 0 auto; object-fit: cover; object-position: center 35%; border-radius: 50%; border: 2px solid rgba(125, 211, 252, 0.72); padding: 1px; background: #07101f; box-shadow: 0 0 10px rgba(34, 211, 238, 0.14); }
@@ -352,7 +353,7 @@
       .manager-showcase__floodlight { width: 18px; height: 30px; opacity: 0.3; }
       .manager-showcase__trophy { width: 58px; }
       .manager-showcase__tagline { font-size: 7px; letter-spacing: 0.04em; white-space: normal; }
-      .manager-showcase__coach-name { font-size: clamp(6px, 1.9vw, 8px); }
+      .manager-showcase__coach-name { min-height: 12px; padding: 1px 3px; font-size: clamp(6px, 1.9vw, 8px); }
       .standings-table thead th { padding: 5px 2px; font-size: 8px; }
       .standings-table tbody td { padding: 7px 3px; font-size: 9px; }
       .standings-table .manager-identity { gap: 4px; }
