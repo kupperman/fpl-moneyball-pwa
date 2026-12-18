@@ -762,6 +762,7 @@
         '<tr>' +
           '<th scope="col" rowspan="2" class="px-2 py-2 text-center whitespace-nowrap">Hạng</th>' +
           '<th scope="col" rowspan="2" class="px-2 py-2 text-left whitespace-nowrap">Đội / HLV</th>' +
+          '<th scope="col" rowspan="2" class="px-2 py-2 text-right whitespace-nowrap">Tổng mùa</th>' +
           '<th scope="colgroup" colspan="2" class="standings-group-heading px-2 py-2 text-center">ĐIỂM THEO CHẶNG</th>' +
         '</tr>' +
         '<tr>' +
@@ -824,8 +825,10 @@
               '<img class="manager-row-avatar" src="./assets/league/' + portrait + '" alt="Ảnh ' + hlv + '" width="32" height="32" loading="lazy" decoding="async">' +
               '<span class="w-1.5 h-1.5 rounded-full shrink-0" aria-hidden="true" style="background-color:' + teamCol + '; box-shadow: 0 0 6px ' + teamCol + '"></span>' +
               '<span class="manager-identity__labels"><span class="manager-identity__team ' + (isNinh ? 'text-blue-300' : 'text-white') + '">' + formatLeagueTeamName(s.team) + '</span><span class="manager-identity__coach">' + hlv + '</span>' + (identityNote ? '<span class="manager-identity__note">' + identityNote + '</span>' : '') + '</span>' +
-              '<span class="standings-total" aria-label="Tổng mùa ' + s.total + ' điểm"><span class="standings-total__label">TỔNG MÙA</span><span class="standings-total__value font-mono-numbers">' + s.total + '</span></span>' +
             '</div>' +
+          '</td>' +
+          '<td data-column-label="Tổng mùa" class="standings-total-cell px-2 py-2">' +
+            '<span class="standings-total" aria-label="Tổng mùa ' + s.total + ' điểm"><span class="standings-total__label">TỔNG MÙA</span><span class="standings-total__value font-mono-numbers">' + s.total + '</span></span>' +
           '</td>' +
           '<td data-stage-label="CHẶNG 1 · GW1–10" class="standings-stage-cell standings-stage-cell--turn1' + (stage1Leader ? ' is-leader' : '') + ' px-2 py-2 text-right" title="Điểm Chặng 1">' +
             '<span class="standings-stage-mobile-label">Chặng 1 · GW1–10</span>' +
