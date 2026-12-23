@@ -213,12 +213,15 @@
       const leadersLine = top1Total === top2Total
         ? `🏆 ${hlvName(top1)} và ${hlvName(top2)} cùng ${top1Total}đ — bảng điểm hòa tới mức chiếc cúp xin vào phòng VAR!`
         : `🏆 ${hlvName(top1)} dẫn đầu ${top1Total}đ, ${hlvName(top2)} bám đuổi ${top2Total}đ — cúp vàng vừa trao đã nghe tiếng bước chân phía sau!`;
+      const chotChang = l.map(t => DATA.points_progression?.[t.team]?.[9]);
+      const pair = chotChang.every(Number.isFinite) ? l.filter((_, i) => chotChang[i] === Math.min(...chotChang)) : [];
       const turn1Benefactor = turn1Benefactors[0];
       const turn1BenefactorLine = turn1Benefactor
         ? `🎖️ Chặng 1: ${hlvName(turn1Benefactor)} nhận suất Nhà Hảo Tâm duy nhất ở mốc ${turn1Benefactor.turn1Score}đ — BTC trao một huy hiệu, khỏi cần VAR!`
         : '🎖️ Chặng 1: BTC đang chờ đủ dữ liệu GW10 để chốt danh hiệu Nhà Hảo Tâm.';
       return [
         leadersLine,
+        ...(pair.length === 2 ? [`⚔️ Tuyệt Đại Song Kiêu · ${pair.map(hlvName).join(' và ')} cùng ${Math.min(...chotChang)}đ Chặng 1. Giang hồ đua nước rút, hai cao thủ nhường nhau về trước!`] : []),
         `⚽ GW${currentGw}: ${hlvName(gwLeader)} nổ ${gwPoints(gwLeader?.team)}đ — điểm bay như pháo hoa, hàng xóm tưởng giao thừa!`,
         `🪑 Ghế sub ${hlvName(maxBench)} có mỏ vàng ${maxBench?.bench_wasted || 0}đ — deadline đóng cửa, giờ đào bằng… ánh mắt!`,
         `💸 ${hlvName(maxHit)} trừ ${maxHit?.total_hits || 0}đ phí hit — chuyến đi chợ chưa rõ lời, hóa đơn giao tận nhà!`,
@@ -789,10 +792,13 @@
       const subtitle = document.getElementById('standings-subtitle');
       const gw = Number(DATA.current_gw);
       if (subtitle) subtitle.textContent = 'Xếp theo tổng mùa · Điểm GW' + gw + ' đã trừ phí chuyển nhượng và đã tính vào tổng.';
-      function stageRank(scores, value) {
+      function stageRank(scores, value, firstStage = false) {
         const rank = 1 + scores.filter(n => n > value).length;
         const tied = scores.filter(n => n === value).length > 1;
         const last = rank > 1 && value === Math.min(...scores);
+        if (firstStage && last && scores.filter(n => n === value).length === 2) {
+          return '<span class="stage-place is-bottom" title="Cùng xếp cuối Chặng 1" aria-label="Tuyệt Đại Song Kiêu, cùng xếp cuối Chặng 1">⚔️ Tuyệt Đại Song Kiêu</span>';
+        }
         const label = last ? (tied ? 'Đồng cuối' : 'Cuối bảng') : (tied ? 'Đồng ' : '') + 'Hạng ' + rank;
         return '<span class="stage-place' + (last ? ' is-bottom' : '') + '">' + label + '</span>';
       }
@@ -880,7 +886,7 @@
           '<td data-stage-label="CHẶNG 1 · GW1–10" class="standings-stage-cell standings-stage-cell--turn1' + (stage1Leader ? ' is-leader' : '') + ' px-2 py-2 text-center" title="Điểm Chặng 1">' +
             '<span class="standings-stage-mobile-label">Chặng 1 · Chốt</span>' +
             '<span class="standings-stage-score font-mono-numbers">' + turn1Points + '</span>' +
-            stageRank(turn1Totals, turn1Points) +
+            stageRank(turn1Totals, turn1Points, true) +
           '</td>' +
           '<td data-stage-label="CHẶNG 2 · GW11–' + stage2End + '" class="standings-stage-cell standings-stage-cell--turn2' + (stage2Leader ? ' is-leader' : '') + ' px-2 py-2 text-center" title="Điểm Chặng 2">' +
             '<span class="standings-stage-mobile-label">Chặng 2 · GW' + stage2End + '</span>' +
