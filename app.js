@@ -787,19 +787,21 @@
 
       const stage2End = Math.min(Math.max(Number(DATA.current_gw) || 11, 11), 19);
       const subtitle = document.getElementById('standings-subtitle');
-      if (subtitle) subtitle.textContent = 'Tổng mùa = Chặng 1 + Chặng 2';
-
-      thead.innerHTML =
-        '<tr>' +
-          '<th scope="col" rowspan="2" class="px-2 py-2 text-center whitespace-nowrap">Hạng</th>' +
-          '<th scope="col" rowspan="2" class="px-2 py-2 text-left whitespace-nowrap">Đội / HLV</th>' +
-          '<th scope="col" rowspan="2" class="standings-total-heading px-2 py-2 text-center whitespace-nowrap">Tổng mùa</th>' +
-          '<th scope="colgroup" colspan="2" class="standings-group-heading px-2 py-2 text-center">ĐIỂM THEO CHẶNG</th>' +
-        '</tr>' +
-        '<tr>' +
-          '<th scope="col" class="standings-stage-heading px-2 py-2 text-center whitespace-nowrap"><span class="standings-stage-title text-amber-300">Chặng 1</span><span class="standings-stage-range">GW1–10</span></th>' +
-          '<th scope="col" class="standings-stage-heading px-2 py-2 text-center whitespace-nowrap"><span class="standings-stage-title text-cyan-300">Chặng 2</span><span class="standings-stage-range">GW11–' + stage2End + '</span></th>' +
-        '</tr>';
+      const gw = Number(DATA.current_gw);
+      if (subtitle) subtitle.textContent = 'Xếp theo tổng mùa · Điểm GW' + gw + ' đã trừ phí chuyển nhượng và đã tính vào tổng.';
+      function stageRank(scores, value) {
+        const rank = 1 + scores.filter(n => n > value).length;
+        const tied = scores.filter(n => n === value).length > 1;
+        const last = rank > 1 && value === Math.min(...scores);
+        const label = last ? (tied ? 'Đồng cuối' : 'Cuối bảng') : (tied ? 'Đồng ' : '') + 'Hạng ' + rank;
+        return '<span class="stage-place' + (last ? ' is-bottom' : '') + '">' + label + '</span>';
+      }
+      thead.innerHTML = '<tr>' +
+        '<th scope="col">Hạng</th><th scope="col" class="text-left">Đội / HLV</th>' +
+        '<th scope="col" class="standings-total-heading">Tổng mùa</th>' +
+        '<th scope="col" class="standings-stage-heading text-amber-300">Chặng 1<span class="standings-stage-range">GW1–10 · Đã chốt</span></th>' +
+        '<th scope="col" class="standings-stage-heading text-cyan-300">Chặng 2<span class="standings-stage-range">GW11–' + stage2End + (gw >= 19 ? ' · Đã chốt' : ' · Tạm tính') + '</span></th>' +
+        '<th scope="col" class="standings-stage-heading text-emerald-300">GW' + gw + '<span class="standings-stage-range">Thực cộng</span></th></tr>';
 
       const league = DATA.league_124;
       const lowestSeasonTotal = Math.min(...league.map(item => Number(item.total) || 0));
@@ -819,6 +821,9 @@
         const isNinh = s.team === 'Ninh SS';
         const turn1Points = Number(DATA.points_progression?.[s.team]?.[9]) || 0;
         const turn2Points = Number(s.turn2_pts) || 0;
+        const previous = gw === 1 ? 0 : DATA.points_progression?.[s.team]?.[gw - 2];
+        const delta = Number.isFinite(previous) ? s.total - previous : null;
+        const change = delta === null ? '—' : (delta > 0 ? '+' : '') + delta;
         const stage1Leader = turn1Points === turn1Leader;
         const stage2Leader = turn2Points === turn2Leader;
         const isDiamondSponsor = diamondSponsorTeams.has(s.team);
@@ -873,14 +878,18 @@
             '<span class="standings-total" aria-label="Tổng mùa ' + s.total + ' điểm"><span class="standings-total__value font-mono-numbers">' + s.total + '</span></span>' +
           '</td>' +
           '<td data-stage-label="CHẶNG 1 · GW1–10" class="standings-stage-cell standings-stage-cell--turn1' + (stage1Leader ? ' is-leader' : '') + ' px-2 py-2 text-center" title="Điểm Chặng 1">' +
-            '<span class="standings-stage-mobile-label">Chặng 1 · GW1–10</span>' +
+            '<span class="standings-stage-mobile-label">Chặng 1 · Chốt</span>' +
             '<span class="standings-stage-score font-mono-numbers">' + turn1Points + '</span>' +
-            '<span class="standings-stage-leader text-amber-300"' + (stage1Leader ? '' : ' aria-hidden="true"') + '>' + (stage1Leader ? 'DẪN ĐẦU' : '&nbsp;') + '</span>' +
+            stageRank(turn1Totals, turn1Points) +
           '</td>' +
           '<td data-stage-label="CHẶNG 2 · GW11–' + stage2End + '" class="standings-stage-cell standings-stage-cell--turn2' + (stage2Leader ? ' is-leader' : '') + ' px-2 py-2 text-center" title="Điểm Chặng 2">' +
-            '<span class="standings-stage-mobile-label">Chặng 2 · GW11–' + stage2End + '</span>' +
+            '<span class="standings-stage-mobile-label">Chặng 2 · GW' + stage2End + '</span>' +
             '<span class="standings-stage-score font-mono-numbers">' + turn2Points + '</span>' +
-            '<span class="standings-stage-leader text-cyan-300"' + (stage2Leader ? '' : ' aria-hidden="true"') + '>' + (stage2Leader ? 'DẪN ĐẦU' : '&nbsp;') + '</span>' +
+            stageRank(turn2Totals, turn2Points) +
+          '</td>' +
+          '<td class="standings-stage-cell text-center font-mono-numbers weekly-gain">' +
+            '<span class="standings-stage-mobile-label">GW' + gw + '</span>' +
+            '<strong class="' + (delta < 0 ? 'text-rose-300' : 'text-emerald-300') + '">' + change + '</strong>' +
           '</td>' +
         '</tr>';
       }).join('');
