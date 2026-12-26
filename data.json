@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-26 05:57 UTC",
-  "current_gw": 16,
-  "next_gw": 17,
-  "next_deadline": "2026-12-26T11:00:00Z",
+  "updated_at": "2026-12-26 13:10 UTC",
+  "current_gw": 17,
+  "next_gw": 18,
+  "next_deadline": "2026-12-29T18:00:00Z",
   "league_124_start_event": 11,
   "gw_headers": [
-    "GW17",
     "GW18",
     "GW19",
     "GW20",
-    "GW21"
+    "GW21",
+    "GW22"
   ],
   "league_124": [
     {
@@ -17,10 +17,10 @@
       "rank": 1,
       "team": "Bao Bui",
       "manager": "Bao Bui",
-      "gw_pts": 89,
-      "total": 936,
-      "league_total": 331,
-      "turn2_pts": 331,
+      "gw_pts": 8,
+      "total": 944,
+      "league_total": 339,
+      "turn2_pts": 339,
       "chips": [
         "WILDCARD(GW6)",
         "BBOOST(GW10)"
@@ -37,7 +37,7 @@
       "worst_gw_num": 5,
       "bench_wasted": 193,
       "total_hits": 4,
-      "team_value": 104.6,
+      "team_value": 104.4,
       "gap_leader": 0,
       "is_last": false
     },
@@ -46,10 +46,10 @@
       "rank": 2,
       "team": "SNAL",
       "manager": "paper man",
-      "gw_pts": 79,
-      "total": 926,
-      "league_total": 358,
-      "turn2_pts": 358,
+      "gw_pts": 8,
+      "total": 934,
+      "league_total": 366,
+      "turn2_pts": 366,
       "chips": [
         "WILDCARD(GW6)",
         "3XC(GW15)"
@@ -66,7 +66,7 @@
       "worst_gw_num": 3,
       "bench_wasted": 200,
       "total_hits": 4,
-      "team_value": 103.5,
+      "team_value": 103.6,
       "gap_leader": -10,
       "is_last": false
     },
@@ -75,7 +75,7 @@
       "rank": 3,
       "team": "Cận VIP",
       "manager": "Trung TíT",
-      "gw_pts": 95,
+      "gw_pts": 0,
       "total": 895,
       "league_total": 317,
       "turn2_pts": 317,
@@ -95,8 +95,8 @@
       "worst_gw_num": 5,
       "bench_wasted": 167,
       "total_hits": 12,
-      "team_value": 103.3,
-      "gap_leader": -41,
+      "team_value": 102.9,
+      "gap_leader": -49,
       "is_last": false
     },
     {
@@ -104,10 +104,10 @@
       "rank": 4,
       "team": "XOẠC-UNITED",
       "manager": "Cường Tệ",
-      "gw_pts": 94,
-      "total": 871,
-      "league_total": 336,
-      "turn2_pts": 336,
+      "gw_pts": 8,
+      "total": 879,
+      "league_total": 344,
+      "turn2_pts": 344,
       "chips": [
         "3XC(GW10)"
       ],
@@ -123,7 +123,7 @@
       "worst_gw_num": 5,
       "bench_wasted": 146,
       "total_hits": 4,
-      "team_value": 100.2,
+      "team_value": 100.3,
       "gap_leader": -65,
       "is_last": false
     },
@@ -132,7 +132,7 @@
       "rank": 5,
       "team": "Ninh SS",
       "manager": "Ninh Dang",
-      "gw_pts": 71,
+      "gw_pts": 0,
       "total": 867,
       "league_total": 313,
       "turn2_pts": 313,
@@ -151,8 +151,8 @@
       "worst_gw_num": 9,
       "bench_wasted": 120,
       "total_hits": 0,
-      "team_value": 101.2,
-      "gap_leader": -69,
+      "team_value": 101.5,
+      "gap_leader": -77,
       "is_last": false
     },
     {
@@ -160,10 +160,10 @@
       "rank": 6,
       "team": "Ngocdao",
       "manager": "Ngoc Dao",
-      "gw_pts": 89,
-      "total": 839,
-      "league_total": 304,
-      "turn2_pts": 304,
+      "gw_pts": 8,
+      "total": 847,
+      "league_total": 312,
+      "turn2_pts": 312,
       "chips": [
         "3XC(GW10)"
       ],
@@ -179,7 +179,7 @@
       "worst_gw_num": 5,
       "bench_wasted": 111,
       "total_hits": 4,
-      "team_value": 100.8,
+      "team_value": 100.9,
       "gap_leader": -97,
       "is_last": false
     },
@@ -188,10 +188,10 @@
       "rank": 7,
       "team": "FC K",
       "manager": "iKen Dang",
-      "gw_pts": 55,
-      "total": 814,
-      "league_total": 250,
-      "turn2_pts": 250,
+      "gw_pts": 1,
+      "total": 815,
+      "league_total": 251,
+      "turn2_pts": 251,
       "chips": [
         "3XC(GW9)",
         "BBOOST(GW10)"
@@ -208,15 +208,15 @@
       "worst_gw_num": 1,
       "bench_wasted": 74,
       "total_hits": 0,
-      "team_value": 99.7,
-      "gap_leader": -122,
+      "team_value": 99.2,
+      "gap_leader": -129,
       "is_last": true
     }
   ],
   "league_124_squads": {
     "SNAL": {
       "manager": "paper man",
-      "gw_pts": 79,
+      "gw_pts": 8,
       "active_chip": null,
       "starting": {
         "GKP": [
@@ -226,35 +226,35 @@
             "team": "BHA",
             "cost": 5.0,
             "pts": 90,
-            "gw_pts": 8,
-            "form": 6.2,
+            "gw_pts": 0,
+            "form": 5.2,
             "xgi_90": 0.01,
             "ict": 40.3,
-            "selected_by": 28.9,
+            "selected_by": 29.1,
             "pos": "GKP",
             "is_captain": false,
             "is_vc": false,
             "multiplier": 1,
-            "eff_gw_pts": 8
+            "eff_gw_pts": 0
           }
         ],
         "DEF": [
           {
-            "id": 330,
-            "name": "Bogle",
-            "team": "LEE",
-            "cost": 4.9,
-            "pts": 82,
-            "gw_pts": 7,
-            "form": 4.0,
-            "xgi_90": 0.3,
-            "ict": 73.5,
-            "selected_by": 12.3,
+            "id": 87,
+            "name": "Ajer",
+            "team": "BRE",
+            "cost": 4.7,
+            "pts": 68,
+            "gw_pts": 0,
+            "form": 3.3,
+            "xgi_90": 0.13,
+            "ict": 62.5,
+            "selected_by": 7.3,
             "pos": "DEF",
             "is_captain": false,
             "is_vc": false,
             "multiplier": 1,
-            "eff_gw_pts": 7
+            "eff_gw_pts": 0
           },
           {
             "id": 31,
@@ -262,8 +262,8 @@
             "team": "ARS",
             "cost": 4.5,
             "pts": 63,
-            "gw_pts": 1,
-            "form": 1.0,
+            "gw_pts": 0,
+            "form": 0.8,
             "xgi_90": 0.06,
             "ict": 37.8,
             "selected_by": 16.1,
@@ -271,7 +271,7 @@
             "is_captain": false,
             "is_vc": false,
             "multiplier": 1,
-            "eff_gw_pts": 1
+            "eff_gw_pts": 0
           },
           {
             "id": 115,
@@ -279,35 +279,35 @@
             "team": "BHA",
             "cost": 5.8,
             "pts": 105,
-            "gw_pts": 14,
-            "form": 5.8,
+            "gw_pts": 0,
+            "form": 4.8,
             "xgi_90": 0.49,
             "ict": 110.9,
-            "selected_by": 55.7,
+            "selected_by": 55.8,
             "pos": "DEF",
             "is_captain": false,
             "is_vc": false,
             "multiplier": 1,
-            "eff_gw_pts": 14
+            "eff_gw_pts": 0
           }
         ],
         "MID": [
           {
-            "id": 236,
-            "name": "Dewsbury-Hall",
-            "team": "EVE",
-            "cost": 6.7,
-            "pts": 73,
-            "gw_pts": 2,
-            "form": 4.2,
-            "xgi_90": 0.32,
-            "ict": 116.7,
-            "selected_by": 6.6,
+            "id": 366,
+            "name": "Wirtz",
+            "team": "LIV",
+            "cost": 8.1,
+            "pts": 88,
+            "gw_pts": 0,
+            "form": 4.7,
+            "xgi_90": 0.5,
+            "ict": 153.5,
+            "selected_by": 37.5,
             "pos": "MID",
             "is_captain": false,
             "is_vc": false,
             "multiplier": 1,
-            "eff_gw_pts": 2
+            "eff_gw_pts": 0
           },
           {
             "id": 453,
@@ -315,16 +315,16 @@
             "team": "NEW",
             "cost": 6.6,
             "pts": 98,
-            "gw_pts": 18,
-            "form": 9.4,
+            "gw_pts": 0,
+            "form": 7.8,
             "xgi_90": 0.46,
             "ict": 125.7,
-            "selected_by": 24.9,
+            "selected_by": 25.4,
             "pos": "MID",
             "is_captain": false,
             "is_vc": false,
             "multiplier": 1,
-            "eff_gw_pts": 18
+            "eff_gw_pts": 0
           },
           {
             "id": 15,
@@ -332,16 +332,16 @@
             "team": "ARS",
             "cost": 6.8,
             "pts": 77,
-            "gw_pts": 2,
-            "form": 4.4,
+            "gw_pts": 0,
+            "form": 3.7,
             "xgi_90": 0.52,
             "ict": 120.8,
-            "selected_by": 20.3,
+            "selected_by": 20.5,
             "pos": "MID",
             "is_captain": true,
             "is_vc": false,
             "multiplier": 2,
-            "eff_gw_pts": 4
+            "eff_gw_pts": 0
           },
           {
             "id": 124,
@@ -349,35 +349,52 @@
             "team": "BHA",
             "cost": 6.4,
             "pts": 100,
-            "gw_pts": 8,
-            "form": 5.2,
+            "gw_pts": 0,
+            "form": 4.3,
             "xgi_90": 0.56,
             "ict": 151.1,
-            "selected_by": 49.9,
+            "selected_by": 50.2,
             "pos": "MID",
             "is_captain": false,
             "is_vc": false,
             "multiplier": 1,
-            "eff_gw_pts": 8
+            "eff_gw_pts": 0
+          },
+          {
+            "id": 236,
+            "name": "Dewsbury-Hall",
+            "team": "EVE",
+            "cost": 6.7,
+            "pts": 73,
+            "gw_pts": 0,
+            "form": 3.5,
+            "xgi_90": 0.32,
+            "ict": 116.7,
+            "selected_by": 6.6,
+            "pos": "MID",
+            "is_captain": false,
+            "is_vc": false,
+            "multiplier": 1,
+            "eff_gw_pts": 0
           }
         ],
         "FWD": [
           {
-            "id": 79,
-            "name": "Evanilson",
-            "team": "BOU",
-            "cost": 6.7,
-            "pts": 82,
-            "gw_pts": 2,
-            "form": 3.0,
-            "xgi_90": 0.52,
-            "ict": 104.4,
-            "selected_by": 26.6,
+            "id": 166,
+            "name": "N.Jackson",
+            "team": "AVL",
+            "cost": 7.0,
+            "pts": 91,
+            "gw_pts": 8,
+            "form": 5.8,
+            "xgi_90": 0.63,
+            "ict": 106.1,
+            "selected_by": 29.0,
             "pos": "FWD",
             "is_captain": false,
             "is_vc": false,
             "multiplier": 1,
-            "eff_gw_pts": 2
+            "eff_gw_pts": 8
           },
           {
             "id": 411,
@@ -385,33 +402,16 @@
             "team": "MCI",
             "cost": 15.9,
             "pts": 114,
-            "gw_pts": 13,
-            "form": 8.4,
+            "gw_pts": 0,
+            "form": 7.0,
             "xgi_90": 0.87,
             "ict": 149.8,
-            "selected_by": 78.7,
+            "selected_by": 78.8,
             "pos": "FWD",
             "is_captain": false,
             "is_vc": true,
             "multiplier": 1,
-            "eff_gw_pts": 13
-          },
-          {
-            "id": 166,
-            "name": "N.Jackson",
-            "team": "AVL",
-            "cost": 7.0,
-            "pts": 83,
-            "gw_pts": 2,
-            "form": 5.4,
-            "xgi_90": 0.61,
-            "ict": 106.1,
-            "selected_by": 29.3,
-            "pos": "FWD",
-            "is_captain": false,
-            "is_vc": false,
-            "multiplier": 1,
-            "eff_gw_pts": 2
+            "eff_gw_pts": 0
           }
         ]
       },
@@ -423,10 +423,10 @@
           "cost": 4.7,
           "pts": 84,
           "gw_pts": 0,
-          "form": 5.0,
+          "form": 4.2,
           "xgi_90": 0.0,
           "ict": 54.6,
-          "selected_by": 14.8,
+          "selected_by": 14.9,
           "pos": "GKP",
           "is_captain": false,
           "is_vc": false,
@@ -434,21 +434,21 @@
           "eff_gw_pts": 0
         },
         {
-          "id": 366,
-          "name": "Wirtz",
-          "team": "LIV",
-          "cost": 8.1,
-          "pts": 88,
-          "gw_pts": 6,
-          "form": 5.6,
-          "xgi_90": 0.5,
-          "ict": 153.5,
-          "selected_by": 37.2,
-          "pos": "MID",
+          "id": 79,
+          "name": "Evanilson",
+          "team": "BOU",
+          "cost": 6.7,
+          "pts": 82,
+          "gw_pts": 0,
+          "form": 2.5,
+          "xgi_90": 0.52,
+          "ict": 104.4,
+          "selected_by": 26.0,
+          "pos": "FWD",
           "is_captain": false,
           "is_vc": false,
           "multiplier": 0,
-          "eff_gw_pts": 6
+          "eff_gw_pts": 0
         },
         {
           "id": 279,
@@ -456,39 +456,39 @@
           "team": "HUL",
           "cost": 4.2,
           "pts": 73,
-          "gw_pts": 1,
-          "form": 5.0,
+          "gw_pts": 0,
+          "form": 4.2,
           "xgi_90": 0.08,
           "ict": 43.0,
-          "selected_by": 12.1,
+          "selected_by": 12.2,
           "pos": "DEF",
           "is_captain": false,
           "is_vc": false,
           "multiplier": 0,
-          "eff_gw_pts": 1
+          "eff_gw_pts": 0
         },
         {
-          "id": 112,
-          "name": "Van Hecke",
-          "team": "TOT",
-          "cost": 5.2,
-          "pts": 75,
-          "gw_pts": 3,
-          "form": 2.4,
-          "xgi_90": 0.2,
-          "ict": 92.1,
-          "selected_by": 19.4,
+          "id": 330,
+          "name": "Bogle",
+          "team": "LEE",
+          "cost": 4.9,
+          "pts": 82,
+          "gw_pts": 0,
+          "form": 3.3,
+          "xgi_90": 0.29,
+          "ict": 73.5,
+          "selected_by": 12.4,
           "pos": "DEF",
           "is_captain": false,
           "is_vc": false,
           "multiplier": 0,
-          "eff_gw_pts": 3
+          "eff_gw_pts": 0
         }
       ]
     },
     "XOẠC-UNITED": {
       "manager": "Cường Tệ",
-      "gw_pts": 94,
+      "gw_pts": 8,
       "active_chip": null,
       "starting": {
         "GKP": [
@@ -498,52 +498,35 @@
             "team": "BHA",
             "cost": 5.0,
             "pts": 90,
-            "gw_pts": 8,
-            "form": 6.2,
+            "gw_pts": 0,
+            "form": 5.2,
             "xgi_90": 0.01,
             "ict": 40.3,
-            "selected_by": 28.9,
+            "selected_by": 29.1,
             "pos": "GKP",
             "is_captain": false,
             "is_vc": false,
             "multiplier": 1,
-            "eff_gw_pts": 8
+            "eff_gw_pts": 0
           }
         ],
         "DEF": [
           {
-            "id": 449,
-            "name": "Hall",
-            "team": "NEW",
-            "cost": 5.2,
-            "pts": 78,
-            "gw_pts": 7,
-            "form": 6.2,
-            "xgi_90": 0.14,
-            "ict": 81.2,
-            "selected_by": 17.6,
-            "pos": "DEF",
-            "is_captain": false,
-            "is_vc": false,
-            "multiplier": 1,
-            "eff_gw_pts": 7
-          },
-          {
-            "id": 31,
-            "name": "Konsa",
+            "id": 8,
+            "name": "Calafiori",
             "team": "ARS",
-            "cost": 4.5,
-            "pts": 63,
-            "gw_pts": 1,
-            "form": 1.0,
-            "xgi_90": 0.06,
-            "ict": 37.8,
-            "selected_by": 16.1,
+            "cost": 5.5,
+            "pts": 65,
+            "gw_pts": 0,
+            "form": 1.2,
+            "xgi_90": 0.21,
+            "ict": 50.9,
+            "selected_by": 37.1,
             "pos": "DEF",
             "is_captain": false,
             "is_vc": false,
             "multiplier": 1,
-            "eff_gw_pts": 1
+            "eff_gw_pts": 0
           },
           {
             "id": 115,
@@ -551,35 +534,52 @@
             "team": "BHA",
             "cost": 5.8,
             "pts": 105,
-            "gw_pts": 14,
-            "form": 5.8,
+            "gw_pts": 0,
+            "form": 4.8,
             "xgi_90": 0.49,
             "ict": 110.9,
-            "selected_by": 55.7,
+            "selected_by": 55.8,
             "pos": "DEF",
             "is_captain": false,
             "is_vc": false,
             "multiplier": 1,
-            "eff_gw_pts": 14
+            "eff_gw_pts": 0
+          },
+          {
+            "id": 31,
+            "name": "Konsa",
+            "team": "ARS",
+            "cost": 4.5,
+            "pts": 63,
+            "gw_pts": 0,
+            "form": 0.8,
+            "xgi_90": 0.06,
+            "ict": 37.8,
+            "selected_by": 16.1,
+            "pos": "DEF",
+            "is_captain": false,
+            "is_vc": false,
+            "multiplier": 1,
+            "eff_gw_pts": 0
           }
         ],
         "MID": [
           {
-            "id": 124,
-            "name": "Groß",
-            "team": "BHA",
-            "cost": 6.4,
-            "pts": 100,
-            "gw_pts": 8,
-            "form": 5.2,
-            "xgi_90": 0.56,
-            "ict": 151.1,
-            "selected_by": 49.9,
+            "id": 15,
+            "name": "Ødegaard",
+            "team": "ARS",
+            "cost": 6.8,
+            "pts": 77,
+            "gw_pts": 0,
+            "form": 3.7,
+            "xgi_90": 0.52,
+            "ict": 120.8,
+            "selected_by": 20.5,
             "pos": "MID",
             "is_captain": false,
             "is_vc": false,
             "multiplier": 1,
-            "eff_gw_pts": 8
+            "eff_gw_pts": 0
           },
           {
             "id": 366,
@@ -587,16 +587,16 @@
             "team": "LIV",
             "cost": 8.1,
             "pts": 88,
-            "gw_pts": 6,
-            "form": 5.6,
+            "gw_pts": 0,
+            "form": 4.7,
             "xgi_90": 0.5,
             "ict": 153.5,
-            "selected_by": 37.2,
+            "selected_by": 37.5,
             "pos": "MID",
             "is_captain": false,
             "is_vc": true,
             "multiplier": 1,
-            "eff_gw_pts": 6
+            "eff_gw_pts": 0
           },
           {
             "id": 453,
@@ -604,33 +604,50 @@
             "team": "NEW",
             "cost": 6.6,
             "pts": 98,
-            "gw_pts": 18,
-            "form": 9.4,
+            "gw_pts": 0,
+            "form": 7.8,
             "xgi_90": 0.46,
             "ict": 125.7,
-            "selected_by": 24.9,
+            "selected_by": 25.4,
             "pos": "MID",
             "is_captain": false,
             "is_vc": false,
             "multiplier": 1,
-            "eff_gw_pts": 18
+            "eff_gw_pts": 0
           },
           {
-            "id": 15,
-            "name": "Ødegaard",
-            "team": "ARS",
-            "cost": 6.8,
-            "pts": 77,
-            "gw_pts": 2,
-            "form": 4.4,
-            "xgi_90": 0.52,
-            "ict": 120.8,
-            "selected_by": 20.3,
+            "id": 124,
+            "name": "Groß",
+            "team": "BHA",
+            "cost": 6.4,
+            "pts": 100,
+            "gw_pts": 0,
+            "form": 4.3,
+            "xgi_90": 0.56,
+            "ict": 151.1,
+            "selected_by": 50.2,
             "pos": "MID",
             "is_captain": false,
             "is_vc": false,
             "multiplier": 1,
-            "eff_gw_pts": 2
+            "eff_gw_pts": 0
+          },
+          {
+            "id": 40,
+            "name": "Rogers",
+            "team": "CHE",
+            "cost": 8.0,
+            "pts": 76,
+            "gw_pts": 0,
+            "form": 3.2,
+            "xgi_90": 0.4,
+            "ict": 129.0,
+            "selected_by": 42.8,
+            "pos": "MID",
+            "is_captain": false,
+            "is_vc": false,
+            "multiplier": 1,
+            "eff_gw_pts": 0
           }
         ],
         "FWD": [
@@ -640,50 +657,33 @@
             "team": "MCI",
             "cost": 15.9,
             "pts": 114,
-            "gw_pts": 13,
-            "form": 8.4,
+            "gw_pts": 0,
+            "form": 7.0,
             "xgi_90": 0.87,
             "ict": 149.8,
-            "selected_by": 78.7,
+            "selected_by": 78.8,
             "pos": "FWD",
             "is_captain": true,
             "is_vc": false,
             "multiplier": 2,
-            "eff_gw_pts": 26
-          },
-          {
-            "id": 79,
-            "name": "Evanilson",
-            "team": "BOU",
-            "cost": 6.7,
-            "pts": 82,
-            "gw_pts": 2,
-            "form": 3.0,
-            "xgi_90": 0.52,
-            "ict": 104.4,
-            "selected_by": 26.6,
-            "pos": "FWD",
-            "is_captain": false,
-            "is_vc": false,
-            "multiplier": 1,
-            "eff_gw_pts": 2
+            "eff_gw_pts": 0
           },
           {
             "id": 166,
             "name": "N.Jackson",
             "team": "AVL",
             "cost": 7.0,
-            "pts": 83,
-            "gw_pts": 2,
-            "form": 5.4,
-            "xgi_90": 0.61,
+            "pts": 91,
+            "gw_pts": 8,
+            "form": 5.8,
+            "xgi_90": 0.63,
             "ict": 106.1,
-            "selected_by": 29.3,
+            "selected_by": 29.0,
             "pos": "FWD",
             "is_captain": false,
             "is_vc": false,
             "multiplier": 1,
-            "eff_gw_pts": 2
+            "eff_gw_pts": 8
           }
         ]
       },
@@ -694,8 +694,8 @@
           "team": "FUL",
           "cost": 4.5,
           "pts": 54,
-          "gw_pts": 7,
-          "form": 2.6,
+          "gw_pts": 0,
+          "form": 2.2,
           "xgi_90": 0.0,
           "ict": 40.0,
           "selected_by": 3.7,
@@ -703,581 +703,20 @@
           "is_captain": false,
           "is_vc": false,
           "multiplier": 0,
-          "eff_gw_pts": 7
-        },
-        {
-          "id": 40,
-          "name": "Rogers",
-          "team": "CHE",
-          "cost": 8.0,
-          "pts": 76,
-          "gw_pts": 2,
-          "form": 3.8,
-          "xgi_90": 0.4,
-          "ict": 129.0,
-          "selected_by": 42.7,
-          "pos": "MID",
-          "is_captain": false,
-          "is_vc": false,
-          "multiplier": 0,
-          "eff_gw_pts": 2
-        },
-        {
-          "id": 8,
-          "name": "Calafiori",
-          "team": "ARS",
-          "cost": 5.5,
-          "pts": 65,
-          "gw_pts": 0,
-          "form": 1.4,
-          "xgi_90": 0.21,
-          "ict": 50.9,
-          "selected_by": 37.0,
-          "pos": "DEF",
-          "is_captain": false,
-          "is_vc": false,
-          "multiplier": 0,
           "eff_gw_pts": 0
         },
         {
-          "id": 279,
-          "name": "Ajayi",
-          "team": "HUL",
-          "cost": 4.2,
-          "pts": 73,
-          "gw_pts": 1,
-          "form": 5.0,
-          "xgi_90": 0.08,
-          "ict": 43.0,
-          "selected_by": 12.1,
-          "pos": "DEF",
-          "is_captain": false,
-          "is_vc": false,
-          "multiplier": 0,
-          "eff_gw_pts": 1
-        }
-      ]
-    },
-    "Bao Bui": {
-      "manager": "Bao Bui",
-      "gw_pts": 89,
-      "active_chip": null,
-      "starting": {
-        "GKP": [
-          {
-            "id": 1,
-            "name": "Raya",
-            "team": "ARS",
-            "cost": 6.2,
-            "pts": 72,
-            "gw_pts": 2,
-            "form": 2.2,
-            "xgi_90": 0.0,
-            "ict": 32.8,
-            "selected_by": 42.8,
-            "pos": "GKP",
-            "is_captain": false,
-            "is_vc": false,
-            "multiplier": 1,
-            "eff_gw_pts": 2
-          }
-        ],
-        "DEF": [
-          {
-            "id": 60,
-            "name": "Hill",
-            "team": "BOU",
-            "cost": 6.0,
-            "pts": 82,
-            "gw_pts": 5,
-            "form": 5.2,
-            "xgi_90": 0.15,
-            "ict": 69.3,
-            "selected_by": 13.1,
-            "pos": "DEF",
-            "is_captain": false,
-            "is_vc": false,
-            "multiplier": 1,
-            "eff_gw_pts": 5
-          },
-          {
-            "id": 449,
-            "name": "Hall",
-            "team": "NEW",
-            "cost": 5.2,
-            "pts": 78,
-            "gw_pts": 7,
-            "form": 6.2,
-            "xgi_90": 0.14,
-            "ict": 81.2,
-            "selected_by": 17.6,
-            "pos": "DEF",
-            "is_captain": false,
-            "is_vc": false,
-            "multiplier": 1,
-            "eff_gw_pts": 7
-          },
-          {
-            "id": 115,
-            "name": "De Cuyper",
-            "team": "BHA",
-            "cost": 5.8,
-            "pts": 105,
-            "gw_pts": 14,
-            "form": 5.8,
-            "xgi_90": 0.49,
-            "ict": 110.9,
-            "selected_by": 55.7,
-            "pos": "DEF",
-            "is_captain": false,
-            "is_vc": false,
-            "multiplier": 1,
-            "eff_gw_pts": 14
-          }
-        ],
-        "MID": [
-          {
-            "id": 124,
-            "name": "Groß",
-            "team": "BHA",
-            "cost": 6.4,
-            "pts": 100,
-            "gw_pts": 8,
-            "form": 5.2,
-            "xgi_90": 0.56,
-            "ict": 151.1,
-            "selected_by": 49.9,
-            "pos": "MID",
-            "is_captain": false,
-            "is_vc": false,
-            "multiplier": 1,
-            "eff_gw_pts": 8
-          },
-          {
-            "id": 68,
-            "name": "Tavernier",
-            "team": "BOU",
-            "cost": 6.8,
-            "pts": 84,
-            "gw_pts": 3,
-            "form": 3.6,
-            "xgi_90": 0.56,
-            "ict": 125.0,
-            "selected_by": 31.9,
-            "pos": "MID",
-            "is_captain": false,
-            "is_vc": false,
-            "multiplier": 1,
-            "eff_gw_pts": 3
-          },
-          {
-            "id": 453,
-            "name": "Barnes",
-            "team": "NEW",
-            "cost": 6.6,
-            "pts": 98,
-            "gw_pts": 18,
-            "form": 9.4,
-            "xgi_90": 0.46,
-            "ict": 125.7,
-            "selected_by": 24.9,
-            "pos": "MID",
-            "is_captain": false,
-            "is_vc": true,
-            "multiplier": 1,
-            "eff_gw_pts": 18
-          },
-          {
-            "id": 15,
-            "name": "Ødegaard",
-            "team": "ARS",
-            "cost": 6.8,
-            "pts": 77,
-            "gw_pts": 2,
-            "form": 4.4,
-            "xgi_90": 0.52,
-            "ict": 120.8,
-            "selected_by": 20.3,
-            "pos": "MID",
-            "is_captain": false,
-            "is_vc": false,
-            "multiplier": 1,
-            "eff_gw_pts": 2
-          }
-        ],
-        "FWD": [
-          {
-            "id": 166,
-            "name": "N.Jackson",
-            "team": "AVL",
-            "cost": 7.0,
-            "pts": 83,
-            "gw_pts": 2,
-            "form": 5.4,
-            "xgi_90": 0.61,
-            "ict": 106.1,
-            "selected_by": 29.3,
-            "pos": "FWD",
-            "is_captain": false,
-            "is_vc": false,
-            "multiplier": 1,
-            "eff_gw_pts": 2
-          },
-          {
-            "id": 79,
-            "name": "Evanilson",
-            "team": "BOU",
-            "cost": 6.7,
-            "pts": 82,
-            "gw_pts": 2,
-            "form": 3.0,
-            "xgi_90": 0.52,
-            "ict": 104.4,
-            "selected_by": 26.6,
-            "pos": "FWD",
-            "is_captain": false,
-            "is_vc": false,
-            "multiplier": 1,
-            "eff_gw_pts": 2
-          },
-          {
-            "id": 411,
-            "name": "Haaland",
-            "team": "MCI",
-            "cost": 15.9,
-            "pts": 114,
-            "gw_pts": 13,
-            "form": 8.4,
-            "xgi_90": 0.87,
-            "ict": 149.8,
-            "selected_by": 78.7,
-            "pos": "FWD",
-            "is_captain": true,
-            "is_vc": false,
-            "multiplier": 2,
-            "eff_gw_pts": 26
-          }
-        ]
-      },
-      "bench": [
-        {
-          "id": 572,
-          "name": "Tzolakis",
-          "team": "HUL",
-          "cost": 4.7,
-          "pts": 84,
-          "gw_pts": 0,
-          "form": 5.0,
-          "xgi_90": 0.0,
-          "ict": 54.6,
-          "selected_by": 14.8,
-          "pos": "GKP",
-          "is_captain": false,
-          "is_vc": false,
-          "multiplier": 0,
-          "eff_gw_pts": 0
-        },
-        {
-          "id": 366,
-          "name": "Wirtz",
-          "team": "LIV",
-          "cost": 8.1,
-          "pts": 88,
-          "gw_pts": 6,
-          "form": 5.6,
-          "xgi_90": 0.5,
-          "ict": 153.5,
-          "selected_by": 37.2,
-          "pos": "MID",
-          "is_captain": false,
-          "is_vc": false,
-          "multiplier": 0,
-          "eff_gw_pts": 6
-        },
-        {
-          "id": 229,
-          "name": "Tarkowski",
-          "team": "EVE",
-          "cost": 6.1,
-          "pts": 58,
-          "gw_pts": 3,
-          "form": 1.2,
-          "xgi_90": 0.03,
-          "ict": 45.6,
-          "selected_by": 11.2,
-          "pos": "DEF",
-          "is_captain": false,
-          "is_vc": false,
-          "multiplier": 0,
-          "eff_gw_pts": 3
-        },
-        {
-          "id": 112,
-          "name": "Van Hecke",
-          "team": "TOT",
-          "cost": 5.2,
-          "pts": 75,
-          "gw_pts": 3,
-          "form": 2.4,
-          "xgi_90": 0.2,
-          "ict": 92.1,
-          "selected_by": 19.4,
-          "pos": "DEF",
-          "is_captain": false,
-          "is_vc": false,
-          "multiplier": 0,
-          "eff_gw_pts": 3
-        }
-      ]
-    },
-    "Cận VIP": {
-      "manager": "Trung TíT",
-      "gw_pts": 95,
-      "active_chip": null,
-      "starting": {
-        "GKP": [
-          {
-            "id": 109,
-            "name": "Verbruggen",
-            "team": "BHA",
-            "cost": 5.0,
-            "pts": 90,
-            "gw_pts": 8,
-            "form": 6.2,
-            "xgi_90": 0.01,
-            "ict": 40.3,
-            "selected_by": 28.9,
-            "pos": "GKP",
-            "is_captain": false,
-            "is_vc": false,
-            "multiplier": 1,
-            "eff_gw_pts": 8
-          }
-        ],
-        "DEF": [
-          {
-            "id": 650,
-            "name": "Affengruber",
-            "team": "FUL",
-            "cost": 4.3,
-            "pts": 44,
-            "gw_pts": 2,
-            "form": 1.6,
-            "xgi_90": 0.07,
-            "ict": 40.5,
-            "selected_by": 0.3,
-            "pos": "DEF",
-            "is_captain": false,
-            "is_vc": false,
-            "multiplier": 1,
-            "eff_gw_pts": 2
-          },
-          {
-            "id": 115,
-            "name": "De Cuyper",
-            "team": "BHA",
-            "cost": 5.8,
-            "pts": 105,
-            "gw_pts": 14,
-            "form": 5.8,
-            "xgi_90": 0.49,
-            "ict": 110.9,
-            "selected_by": 55.7,
-            "pos": "DEF",
-            "is_captain": false,
-            "is_vc": false,
-            "multiplier": 1,
-            "eff_gw_pts": 14
-          },
-          {
-            "id": 330,
-            "name": "Bogle",
-            "team": "LEE",
-            "cost": 4.9,
-            "pts": 82,
-            "gw_pts": 7,
-            "form": 4.0,
-            "xgi_90": 0.3,
-            "ict": 73.5,
-            "selected_by": 12.3,
-            "pos": "DEF",
-            "is_captain": false,
-            "is_vc": false,
-            "multiplier": 1,
-            "eff_gw_pts": 7
-          }
-        ],
-        "MID": [
-          {
-            "id": 40,
-            "name": "Rogers",
-            "team": "CHE",
-            "cost": 8.0,
-            "pts": 76,
-            "gw_pts": 2,
-            "form": 3.8,
-            "xgi_90": 0.4,
-            "ict": 129.0,
-            "selected_by": 42.7,
-            "pos": "MID",
-            "is_captain": false,
-            "is_vc": false,
-            "multiplier": 1,
-            "eff_gw_pts": 2
-          },
-          {
-            "id": 124,
-            "name": "Groß",
-            "team": "BHA",
-            "cost": 6.4,
-            "pts": 100,
-            "gw_pts": 8,
-            "form": 5.2,
-            "xgi_90": 0.56,
-            "ict": 151.1,
-            "selected_by": 49.9,
-            "pos": "MID",
-            "is_captain": false,
-            "is_vc": false,
-            "multiplier": 1,
-            "eff_gw_pts": 8
-          },
-          {
-            "id": 366,
-            "name": "Wirtz",
-            "team": "LIV",
-            "cost": 8.1,
-            "pts": 88,
-            "gw_pts": 6,
-            "form": 5.6,
-            "xgi_90": 0.5,
-            "ict": 153.5,
-            "selected_by": 37.2,
-            "pos": "MID",
-            "is_captain": false,
-            "is_vc": false,
-            "multiplier": 1,
-            "eff_gw_pts": 6
-          },
-          {
-            "id": 453,
-            "name": "Barnes",
-            "team": "NEW",
-            "cost": 6.6,
-            "pts": 98,
-            "gw_pts": 18,
-            "form": 9.4,
-            "xgi_90": 0.46,
-            "ict": 125.7,
-            "selected_by": 24.9,
-            "pos": "MID",
-            "is_captain": false,
-            "is_vc": false,
-            "multiplier": 1,
-            "eff_gw_pts": 18
-          }
-        ],
-        "FWD": [
-          {
-            "id": 411,
-            "name": "Haaland",
-            "team": "MCI",
-            "cost": 15.9,
-            "pts": 114,
-            "gw_pts": 13,
-            "form": 8.4,
-            "xgi_90": 0.87,
-            "ict": 149.8,
-            "selected_by": 78.7,
-            "pos": "FWD",
-            "is_captain": true,
-            "is_vc": false,
-            "multiplier": 2,
-            "eff_gw_pts": 26
-          },
-          {
-            "id": 79,
-            "name": "Evanilson",
-            "team": "BOU",
-            "cost": 6.7,
-            "pts": 82,
-            "gw_pts": 2,
-            "form": 3.0,
-            "xgi_90": 0.52,
-            "ict": 104.4,
-            "selected_by": 26.6,
-            "pos": "FWD",
-            "is_captain": false,
-            "is_vc": false,
-            "multiplier": 1,
-            "eff_gw_pts": 2
-          },
-          {
-            "id": 166,
-            "name": "N.Jackson",
-            "team": "AVL",
-            "cost": 7.0,
-            "pts": 83,
-            "gw_pts": 2,
-            "form": 5.4,
-            "xgi_90": 0.61,
-            "ict": 106.1,
-            "selected_by": 29.3,
-            "pos": "FWD",
-            "is_captain": false,
-            "is_vc": true,
-            "multiplier": 1,
-            "eff_gw_pts": 2
-          }
-        ]
-      },
-      "bench": [
-        {
-          "id": 496,
-          "name": "Kinsky",
-          "team": "TOT",
-          "cost": 4.5,
-          "pts": 61,
-          "gw_pts": 2,
-          "form": 2.8,
-          "xgi_90": 0.0,
-          "ict": 36.7,
-          "selected_by": 16.2,
-          "pos": "GKP",
-          "is_captain": false,
-          "is_vc": false,
-          "multiplier": 0,
-          "eff_gw_pts": 2
-        },
-        {
-          "id": 68,
-          "name": "Tavernier",
+          "id": 79,
+          "name": "Evanilson",
           "team": "BOU",
-          "cost": 6.8,
-          "pts": 84,
-          "gw_pts": 3,
-          "form": 3.6,
-          "xgi_90": 0.56,
-          "ict": 125.0,
-          "selected_by": 31.9,
-          "pos": "MID",
-          "is_captain": false,
-          "is_vc": false,
-          "multiplier": 0,
-          "eff_gw_pts": 3
-        },
-        {
-          "id": 8,
-          "name": "Calafiori",
-          "team": "ARS",
-          "cost": 5.5,
-          "pts": 65,
+          "cost": 6.7,
+          "pts": 82,
           "gw_pts": 0,
-          "form": 1.4,
-          "xgi_90": 0.21,
-          "ict": 50.9,
-          "selected_by": 37.0,
-          "pos": "DEF",
+          "form": 2.5,
+          "xgi_90": 0.52,
+          "ict": 104.4,
+          "selected_by": 26.0,
+          "pos": "FWD",
           "is_captain": false,
           "is_vc": false,
           "multiplier": 0,
@@ -1289,113 +728,164 @@
           "team": "NEW",
           "cost": 5.2,
           "pts": 78,
-          "gw_pts": 7,
-          "form": 6.2,
+          "gw_pts": 0,
+          "form": 5.2,
           "xgi_90": 0.14,
           "ict": 81.2,
-          "selected_by": 17.6,
+          "selected_by": 17.9,
           "pos": "DEF",
           "is_captain": false,
           "is_vc": false,
           "multiplier": 0,
-          "eff_gw_pts": 7
+          "eff_gw_pts": 0
+        },
+        {
+          "id": 279,
+          "name": "Ajayi",
+          "team": "HUL",
+          "cost": 4.2,
+          "pts": 73,
+          "gw_pts": 0,
+          "form": 4.2,
+          "xgi_90": 0.08,
+          "ict": 43.0,
+          "selected_by": 12.2,
+          "pos": "DEF",
+          "is_captain": false,
+          "is_vc": false,
+          "multiplier": 0,
+          "eff_gw_pts": 0
         }
       ]
     },
-    "Ninh SS": {
-      "manager": "Ninh Dang",
-      "gw_pts": 71,
+    "Bao Bui": {
+      "manager": "Bao Bui",
+      "gw_pts": 8,
       "active_chip": null,
       "starting": {
         "GKP": [
           {
-            "id": 109,
-            "name": "Verbruggen",
-            "team": "BHA",
-            "cost": 5.0,
-            "pts": 90,
-            "gw_pts": 8,
-            "form": 6.2,
-            "xgi_90": 0.01,
-            "ict": 40.3,
-            "selected_by": 28.9,
+            "id": 1,
+            "name": "Raya",
+            "team": "ARS",
+            "cost": 6.2,
+            "pts": 72,
+            "gw_pts": 0,
+            "form": 1.8,
+            "xgi_90": 0.0,
+            "ict": 32.8,
+            "selected_by": 42.8,
             "pos": "GKP",
             "is_captain": false,
             "is_vc": false,
             "multiplier": 1,
-            "eff_gw_pts": 8
+            "eff_gw_pts": 0
           }
         ],
         "DEF": [
           {
-            "id": 449,
-            "name": "Hall",
-            "team": "NEW",
+            "id": 112,
+            "name": "Van Hecke",
+            "team": "TOT",
             "cost": 5.2,
-            "pts": 78,
-            "gw_pts": 7,
-            "form": 6.2,
-            "xgi_90": 0.14,
-            "ict": 81.2,
-            "selected_by": 17.6,
+            "pts": 75,
+            "gw_pts": 0,
+            "form": 2.0,
+            "xgi_90": 0.2,
+            "ict": 92.1,
+            "selected_by": 19.5,
             "pos": "DEF",
             "is_captain": false,
             "is_vc": false,
             "multiplier": 1,
-            "eff_gw_pts": 7
+            "eff_gw_pts": 0
           },
           {
-            "id": 330,
-            "name": "Bogle",
-            "team": "LEE",
-            "cost": 4.9,
-            "pts": 82,
-            "gw_pts": 7,
-            "form": 4.0,
-            "xgi_90": 0.3,
-            "ict": 73.5,
-            "selected_by": 12.3,
+            "id": 229,
+            "name": "Tarkowski",
+            "team": "EVE",
+            "cost": 6.1,
+            "pts": 58,
+            "gw_pts": 0,
+            "form": 1.0,
+            "xgi_90": 0.03,
+            "ict": 45.6,
+            "selected_by": 11.0,
             "pos": "DEF",
             "is_captain": false,
             "is_vc": false,
             "multiplier": 1,
-            "eff_gw_pts": 7
+            "eff_gw_pts": 0
           },
           {
-            "id": 539,
-            "name": "O'Nien",
-            "team": "SUN",
-            "cost": 3.9,
-            "pts": 49,
-            "gw_pts": 1,
-            "form": 4.6,
-            "xgi_90": 0.16,
-            "ict": 38.4,
-            "selected_by": 3.1,
+            "id": 115,
+            "name": "De Cuyper",
+            "team": "BHA",
+            "cost": 5.8,
+            "pts": 105,
+            "gw_pts": 0,
+            "form": 4.8,
+            "xgi_90": 0.49,
+            "ict": 110.9,
+            "selected_by": 55.8,
             "pos": "DEF",
             "is_captain": false,
             "is_vc": false,
             "multiplier": 1,
-            "eff_gw_pts": 1
+            "eff_gw_pts": 0
           }
         ],
         "MID": [
           {
-            "id": 40,
-            "name": "Rogers",
-            "team": "CHE",
-            "cost": 8.0,
-            "pts": 76,
-            "gw_pts": 2,
-            "form": 3.8,
-            "xgi_90": 0.4,
-            "ict": 129.0,
-            "selected_by": 42.7,
+            "id": 124,
+            "name": "Groß",
+            "team": "BHA",
+            "cost": 6.4,
+            "pts": 100,
+            "gw_pts": 0,
+            "form": 4.3,
+            "xgi_90": 0.56,
+            "ict": 151.1,
+            "selected_by": 50.2,
             "pos": "MID",
             "is_captain": false,
             "is_vc": false,
             "multiplier": 1,
-            "eff_gw_pts": 2
+            "eff_gw_pts": 0
+          },
+          {
+            "id": 52,
+            "name": "Alysson",
+            "team": "AVL",
+            "cost": 5.1,
+            "pts": 73,
+            "gw_pts": 0,
+            "form": 7.0,
+            "xgi_90": 0.38,
+            "ict": 72.3,
+            "selected_by": 4.7,
+            "pos": "MID",
+            "is_captain": false,
+            "is_vc": false,
+            "multiplier": 1,
+            "eff_gw_pts": 0
+          },
+          {
+            "id": 453,
+            "name": "Barnes",
+            "team": "NEW",
+            "cost": 6.6,
+            "pts": 98,
+            "gw_pts": 0,
+            "form": 7.8,
+            "xgi_90": 0.46,
+            "ict": 125.7,
+            "selected_by": 25.4,
+            "pos": "MID",
+            "is_captain": false,
+            "is_vc": true,
+            "multiplier": 1,
+            "eff_gw_pts": 0
           },
           {
             "id": 15,
@@ -1403,81 +893,30 @@
             "team": "ARS",
             "cost": 6.8,
             "pts": 77,
-            "gw_pts": 2,
-            "form": 4.4,
+            "gw_pts": 0,
+            "form": 3.7,
             "xgi_90": 0.52,
             "ict": 120.8,
-            "selected_by": 20.3,
-            "pos": "MID",
-            "is_captain": false,
-            "is_vc": true,
-            "multiplier": 1,
-            "eff_gw_pts": 2
-          },
-          {
-            "id": 480,
-            "name": "Gibbs-White",
-            "team": "NFO",
-            "cost": 8.0,
-            "pts": 69,
-            "gw_pts": 2,
-            "form": 5.6,
-            "xgi_90": 0.59,
-            "ict": 128.6,
-            "selected_by": 14.3,
+            "selected_by": 20.5,
             "pos": "MID",
             "is_captain": false,
             "is_vc": false,
             "multiplier": 1,
-            "eff_gw_pts": 2
-          },
-          {
-            "id": 366,
-            "name": "Wirtz",
-            "team": "LIV",
-            "cost": 8.1,
-            "pts": 88,
-            "gw_pts": 6,
-            "form": 5.6,
-            "xgi_90": 0.5,
-            "ict": 153.5,
-            "selected_by": 37.2,
-            "pos": "MID",
-            "is_captain": false,
-            "is_vc": false,
-            "multiplier": 1,
-            "eff_gw_pts": 6
+            "eff_gw_pts": 0
           }
         ],
         "FWD": [
           {
-            "id": 79,
-            "name": "Evanilson",
-            "team": "BOU",
-            "cost": 6.7,
-            "pts": 82,
-            "gw_pts": 2,
-            "form": 3.0,
-            "xgi_90": 0.52,
-            "ict": 104.4,
-            "selected_by": 26.6,
-            "pos": "FWD",
-            "is_captain": false,
-            "is_vc": false,
-            "multiplier": 1,
-            "eff_gw_pts": 2
-          },
-          {
-            "id": 26,
-            "name": "Havertz",
-            "team": "ARS",
-            "cost": 7.5,
-            "pts": 65,
+            "id": 166,
+            "name": "N.Jackson",
+            "team": "AVL",
+            "cost": 7.0,
+            "pts": 91,
             "gw_pts": 8,
-            "form": 5.0,
-            "xgi_90": 0.45,
-            "ict": 77.0,
-            "selected_by": 7.5,
+            "form": 5.8,
+            "xgi_90": 0.63,
+            "ict": 106.1,
+            "selected_by": 29.0,
             "pos": "FWD",
             "is_captain": false,
             "is_vc": false,
@@ -1485,21 +924,38 @@
             "eff_gw_pts": 8
           },
           {
+            "id": 26,
+            "name": "Havertz",
+            "team": "ARS",
+            "cost": 7.5,
+            "pts": 65,
+            "gw_pts": 0,
+            "form": 4.2,
+            "xgi_90": 0.45,
+            "ict": 77.0,
+            "selected_by": 7.4,
+            "pos": "FWD",
+            "is_captain": false,
+            "is_vc": false,
+            "multiplier": 1,
+            "eff_gw_pts": 0
+          },
+          {
             "id": 411,
             "name": "Haaland",
             "team": "MCI",
             "cost": 15.9,
             "pts": 114,
-            "gw_pts": 13,
-            "form": 8.4,
+            "gw_pts": 0,
+            "form": 7.0,
             "xgi_90": 0.87,
             "ict": 149.8,
-            "selected_by": 78.7,
+            "selected_by": 78.8,
             "pos": "FWD",
             "is_captain": true,
             "is_vc": false,
             "multiplier": 2,
-            "eff_gw_pts": 26
+            "eff_gw_pts": 0
           }
         ]
       },
@@ -1511,10 +967,10 @@
           "cost": 4.7,
           "pts": 84,
           "gw_pts": 0,
-          "form": 5.0,
+          "form": 4.2,
           "xgi_90": 0.0,
           "ict": 54.6,
-          "selected_by": 14.8,
+          "selected_by": 14.9,
           "pos": "GKP",
           "is_captain": false,
           "is_vc": false,
@@ -1522,33 +978,577 @@
           "eff_gw_pts": 0
         },
         {
-          "id": 127,
-          "name": "Gomez",
-          "team": "BHA",
-          "cost": 5.1,
-          "pts": 89,
-          "gw_pts": 16,
-          "form": 7.0,
-          "xgi_90": 0.39,
-          "ict": 127.0,
-          "selected_by": 6.7,
+          "id": 366,
+          "name": "Wirtz",
+          "team": "LIV",
+          "cost": 8.1,
+          "pts": 88,
+          "gw_pts": 0,
+          "form": 4.7,
+          "xgi_90": 0.5,
+          "ict": 153.5,
+          "selected_by": 37.5,
           "pos": "MID",
           "is_captain": false,
           "is_vc": false,
           "multiplier": 0,
-          "eff_gw_pts": 16
+          "eff_gw_pts": 0
         },
         {
-          "id": 8,
-          "name": "Calafiori",
-          "team": "ARS",
-          "cost": 5.5,
-          "pts": 65,
+          "id": 449,
+          "name": "Hall",
+          "team": "NEW",
+          "cost": 5.2,
+          "pts": 78,
           "gw_pts": 0,
-          "form": 1.4,
-          "xgi_90": 0.21,
-          "ict": 50.9,
-          "selected_by": 37.0,
+          "form": 5.2,
+          "xgi_90": 0.14,
+          "ict": 81.2,
+          "selected_by": 17.9,
+          "pos": "DEF",
+          "is_captain": false,
+          "is_vc": false,
+          "multiplier": 0,
+          "eff_gw_pts": 0
+        },
+        {
+          "id": 60,
+          "name": "Hill",
+          "team": "BOU",
+          "cost": 6.0,
+          "pts": 82,
+          "gw_pts": 0,
+          "form": 4.3,
+          "xgi_90": 0.15,
+          "ict": 69.3,
+          "selected_by": 13.3,
+          "pos": "DEF",
+          "is_captain": false,
+          "is_vc": false,
+          "multiplier": 0,
+          "eff_gw_pts": 0
+        }
+      ]
+    },
+    "Cận VIP": {
+      "manager": "Trung TíT",
+      "gw_pts": 0,
+      "active_chip": null,
+      "starting": {
+        "GKP": [
+          {
+            "id": 109,
+            "name": "Verbruggen",
+            "team": "BHA",
+            "cost": 5.0,
+            "pts": 90,
+            "gw_pts": 0,
+            "form": 5.2,
+            "xgi_90": 0.01,
+            "ict": 40.3,
+            "selected_by": 29.1,
+            "pos": "GKP",
+            "is_captain": false,
+            "is_vc": false,
+            "multiplier": 1,
+            "eff_gw_pts": 0
+          }
+        ],
+        "DEF": [
+          {
+            "id": 8,
+            "name": "Calafiori",
+            "team": "ARS",
+            "cost": 5.5,
+            "pts": 65,
+            "gw_pts": 0,
+            "form": 1.2,
+            "xgi_90": 0.21,
+            "ict": 50.9,
+            "selected_by": 37.1,
+            "pos": "DEF",
+            "is_captain": false,
+            "is_vc": false,
+            "multiplier": 1,
+            "eff_gw_pts": 0
+          },
+          {
+            "id": 115,
+            "name": "De Cuyper",
+            "team": "BHA",
+            "cost": 5.8,
+            "pts": 105,
+            "gw_pts": 0,
+            "form": 4.8,
+            "xgi_90": 0.49,
+            "ict": 110.9,
+            "selected_by": 55.8,
+            "pos": "DEF",
+            "is_captain": false,
+            "is_vc": false,
+            "multiplier": 1,
+            "eff_gw_pts": 0
+          },
+          {
+            "id": 330,
+            "name": "Bogle",
+            "team": "LEE",
+            "cost": 4.9,
+            "pts": 82,
+            "gw_pts": 0,
+            "form": 3.3,
+            "xgi_90": 0.29,
+            "ict": 73.5,
+            "selected_by": 12.4,
+            "pos": "DEF",
+            "is_captain": false,
+            "is_vc": false,
+            "multiplier": 1,
+            "eff_gw_pts": 0
+          }
+        ],
+        "MID": [
+          {
+            "id": 124,
+            "name": "Groß",
+            "team": "BHA",
+            "cost": 6.4,
+            "pts": 100,
+            "gw_pts": 0,
+            "form": 4.3,
+            "xgi_90": 0.56,
+            "ict": 151.1,
+            "selected_by": 50.2,
+            "pos": "MID",
+            "is_captain": false,
+            "is_vc": false,
+            "multiplier": 1,
+            "eff_gw_pts": 0
+          },
+          {
+            "id": 453,
+            "name": "Barnes",
+            "team": "NEW",
+            "cost": 6.6,
+            "pts": 98,
+            "gw_pts": 0,
+            "form": 7.8,
+            "xgi_90": 0.46,
+            "ict": 125.7,
+            "selected_by": 25.4,
+            "pos": "MID",
+            "is_captain": false,
+            "is_vc": false,
+            "multiplier": 1,
+            "eff_gw_pts": 0
+          },
+          {
+            "id": 366,
+            "name": "Wirtz",
+            "team": "LIV",
+            "cost": 8.1,
+            "pts": 88,
+            "gw_pts": 0,
+            "form": 4.7,
+            "xgi_90": 0.5,
+            "ict": 153.5,
+            "selected_by": 37.5,
+            "pos": "MID",
+            "is_captain": false,
+            "is_vc": false,
+            "multiplier": 1,
+            "eff_gw_pts": 0
+          },
+          {
+            "id": 95,
+            "name": "O.Dango",
+            "team": "BRE",
+            "cost": 6.4,
+            "pts": 68,
+            "gw_pts": 0,
+            "form": 6.5,
+            "xgi_90": 0.41,
+            "ict": 70.8,
+            "selected_by": 6.2,
+            "pos": "MID",
+            "is_captain": false,
+            "is_vc": true,
+            "multiplier": 1,
+            "eff_gw_pts": 0
+          },
+          {
+            "id": 40,
+            "name": "Rogers",
+            "team": "CHE",
+            "cost": 8.0,
+            "pts": 76,
+            "gw_pts": 0,
+            "form": 3.2,
+            "xgi_90": 0.4,
+            "ict": 129.0,
+            "selected_by": 42.8,
+            "pos": "MID",
+            "is_captain": false,
+            "is_vc": false,
+            "multiplier": 1,
+            "eff_gw_pts": 0
+          }
+        ],
+        "FWD": [
+          {
+            "id": 165,
+            "name": "João Pedro",
+            "team": "CHE",
+            "cost": 7.5,
+            "pts": 48,
+            "gw_pts": 0,
+            "form": 0.2,
+            "xgi_90": 0.56,
+            "ict": 54.7,
+            "selected_by": 28.2,
+            "pos": "FWD",
+            "is_captain": false,
+            "is_vc": false,
+            "multiplier": 1,
+            "eff_gw_pts": 0
+          },
+          {
+            "id": 411,
+            "name": "Haaland",
+            "team": "MCI",
+            "cost": 15.9,
+            "pts": 114,
+            "gw_pts": 0,
+            "form": 7.0,
+            "xgi_90": 0.87,
+            "ict": 149.8,
+            "selected_by": 78.8,
+            "pos": "FWD",
+            "is_captain": true,
+            "is_vc": false,
+            "multiplier": 2,
+            "eff_gw_pts": 0
+          }
+        ]
+      },
+      "bench": [
+        {
+          "id": 496,
+          "name": "Kinsky",
+          "team": "TOT",
+          "cost": 4.5,
+          "pts": 61,
+          "gw_pts": 0,
+          "form": 2.3,
+          "xgi_90": 0.0,
+          "ict": 36.7,
+          "selected_by": 16.4,
+          "pos": "GKP",
+          "is_captain": false,
+          "is_vc": false,
+          "multiplier": 0,
+          "eff_gw_pts": 0
+        },
+        {
+          "id": 166,
+          "name": "N.Jackson",
+          "team": "AVL",
+          "cost": 7.0,
+          "pts": 91,
+          "gw_pts": 8,
+          "form": 5.8,
+          "xgi_90": 0.63,
+          "ict": 106.1,
+          "selected_by": 29.0,
+          "pos": "FWD",
+          "is_captain": false,
+          "is_vc": false,
+          "multiplier": 0,
+          "eff_gw_pts": 8
+        },
+        {
+          "id": 449,
+          "name": "Hall",
+          "team": "NEW",
+          "cost": 5.2,
+          "pts": 78,
+          "gw_pts": 0,
+          "form": 5.2,
+          "xgi_90": 0.14,
+          "ict": 81.2,
+          "selected_by": 17.9,
+          "pos": "DEF",
+          "is_captain": false,
+          "is_vc": false,
+          "multiplier": 0,
+          "eff_gw_pts": 0
+        },
+        {
+          "id": 650,
+          "name": "Affengruber",
+          "team": "FUL",
+          "cost": 4.3,
+          "pts": 44,
+          "gw_pts": 0,
+          "form": 1.3,
+          "xgi_90": 0.07,
+          "ict": 40.5,
+          "selected_by": 0.3,
+          "pos": "DEF",
+          "is_captain": false,
+          "is_vc": false,
+          "multiplier": 0,
+          "eff_gw_pts": 0
+        }
+      ]
+    },
+    "Ninh SS": {
+      "manager": "Ninh Dang",
+      "gw_pts": 0,
+      "active_chip": null,
+      "starting": {
+        "GKP": [
+          {
+            "id": 109,
+            "name": "Verbruggen",
+            "team": "BHA",
+            "cost": 5.0,
+            "pts": 90,
+            "gw_pts": 0,
+            "form": 5.2,
+            "xgi_90": 0.01,
+            "ict": 40.3,
+            "selected_by": 29.1,
+            "pos": "GKP",
+            "is_captain": false,
+            "is_vc": false,
+            "multiplier": 1,
+            "eff_gw_pts": 0
+          }
+        ],
+        "DEF": [
+          {
+            "id": 8,
+            "name": "Calafiori",
+            "team": "ARS",
+            "cost": 5.5,
+            "pts": 65,
+            "gw_pts": 0,
+            "form": 1.2,
+            "xgi_90": 0.21,
+            "ict": 50.9,
+            "selected_by": 37.1,
+            "pos": "DEF",
+            "is_captain": false,
+            "is_vc": false,
+            "multiplier": 1,
+            "eff_gw_pts": 0
+          },
+          {
+            "id": 330,
+            "name": "Bogle",
+            "team": "LEE",
+            "cost": 4.9,
+            "pts": 82,
+            "gw_pts": 0,
+            "form": 3.3,
+            "xgi_90": 0.29,
+            "ict": 73.5,
+            "selected_by": 12.4,
+            "pos": "DEF",
+            "is_captain": false,
+            "is_vc": false,
+            "multiplier": 1,
+            "eff_gw_pts": 0
+          },
+          {
+            "id": 539,
+            "name": "O'Nien",
+            "team": "SUN",
+            "cost": 3.9,
+            "pts": 49,
+            "gw_pts": 0,
+            "form": 3.8,
+            "xgi_90": 0.16,
+            "ict": 38.4,
+            "selected_by": 3.0,
+            "pos": "DEF",
+            "is_captain": false,
+            "is_vc": false,
+            "multiplier": 1,
+            "eff_gw_pts": 0
+          }
+        ],
+        "MID": [
+          {
+            "id": 40,
+            "name": "Rogers",
+            "team": "CHE",
+            "cost": 8.0,
+            "pts": 76,
+            "gw_pts": 0,
+            "form": 3.2,
+            "xgi_90": 0.4,
+            "ict": 129.0,
+            "selected_by": 42.8,
+            "pos": "MID",
+            "is_captain": false,
+            "is_vc": false,
+            "multiplier": 1,
+            "eff_gw_pts": 0
+          },
+          {
+            "id": 15,
+            "name": "Ødegaard",
+            "team": "ARS",
+            "cost": 6.8,
+            "pts": 77,
+            "gw_pts": 0,
+            "form": 3.7,
+            "xgi_90": 0.52,
+            "ict": 120.8,
+            "selected_by": 20.5,
+            "pos": "MID",
+            "is_captain": false,
+            "is_vc": true,
+            "multiplier": 1,
+            "eff_gw_pts": 0
+          },
+          {
+            "id": 127,
+            "name": "Gomez",
+            "team": "BHA",
+            "cost": 5.1,
+            "pts": 89,
+            "gw_pts": 0,
+            "form": 5.8,
+            "xgi_90": 0.39,
+            "ict": 127.0,
+            "selected_by": 6.7,
+            "pos": "MID",
+            "is_captain": false,
+            "is_vc": false,
+            "multiplier": 1,
+            "eff_gw_pts": 0
+          },
+          {
+            "id": 366,
+            "name": "Wirtz",
+            "team": "LIV",
+            "cost": 8.1,
+            "pts": 88,
+            "gw_pts": 0,
+            "form": 4.7,
+            "xgi_90": 0.5,
+            "ict": 153.5,
+            "selected_by": 37.5,
+            "pos": "MID",
+            "is_captain": false,
+            "is_vc": false,
+            "multiplier": 1,
+            "eff_gw_pts": 0
+          }
+        ],
+        "FWD": [
+          {
+            "id": 26,
+            "name": "Havertz",
+            "team": "ARS",
+            "cost": 7.5,
+            "pts": 65,
+            "gw_pts": 0,
+            "form": 4.2,
+            "xgi_90": 0.45,
+            "ict": 77.0,
+            "selected_by": 7.4,
+            "pos": "FWD",
+            "is_captain": false,
+            "is_vc": false,
+            "multiplier": 1,
+            "eff_gw_pts": 0
+          },
+          {
+            "id": 79,
+            "name": "Evanilson",
+            "team": "BOU",
+            "cost": 6.7,
+            "pts": 82,
+            "gw_pts": 0,
+            "form": 2.5,
+            "xgi_90": 0.52,
+            "ict": 104.4,
+            "selected_by": 26.0,
+            "pos": "FWD",
+            "is_captain": false,
+            "is_vc": false,
+            "multiplier": 1,
+            "eff_gw_pts": 0
+          },
+          {
+            "id": 411,
+            "name": "Haaland",
+            "team": "MCI",
+            "cost": 15.9,
+            "pts": 114,
+            "gw_pts": 0,
+            "form": 7.0,
+            "xgi_90": 0.87,
+            "ict": 149.8,
+            "selected_by": 78.8,
+            "pos": "FWD",
+            "is_captain": true,
+            "is_vc": false,
+            "multiplier": 2,
+            "eff_gw_pts": 0
+          }
+        ]
+      },
+      "bench": [
+        {
+          "id": 572,
+          "name": "Tzolakis",
+          "team": "HUL",
+          "cost": 4.7,
+          "pts": 84,
+          "gw_pts": 0,
+          "form": 4.2,
+          "xgi_90": 0.0,
+          "ict": 54.6,
+          "selected_by": 14.9,
+          "pos": "GKP",
+          "is_captain": false,
+          "is_vc": false,
+          "multiplier": 0,
+          "eff_gw_pts": 0
+        },
+        {
+          "id": 480,
+          "name": "Gibbs-White",
+          "team": "NFO",
+          "cost": 8.0,
+          "pts": 69,
+          "gw_pts": 0,
+          "form": 4.7,
+          "xgi_90": 0.59,
+          "ict": 128.6,
+          "selected_by": 14.3,
+          "pos": "MID",
+          "is_captain": false,
+          "is_vc": false,
+          "multiplier": 0,
+          "eff_gw_pts": 0
+        },
+        {
+          "id": 449,
+          "name": "Hall",
+          "team": "NEW",
+          "cost": 5.2,
+          "pts": 78,
+          "gw_pts": 0,
+          "form": 5.2,
+          "xgi_90": 0.14,
+          "ict": 81.2,
+          "selected_by": 17.9,
           "pos": "DEF",
           "is_captain": false,
           "is_vc": false,
@@ -1561,22 +1561,22 @@
           "team": "TOT",
           "cost": 5.2,
           "pts": 75,
-          "gw_pts": 3,
-          "form": 2.4,
+          "gw_pts": 0,
+          "form": 2.0,
           "xgi_90": 0.2,
           "ict": 92.1,
-          "selected_by": 19.4,
+          "selected_by": 19.5,
           "pos": "DEF",
           "is_captain": false,
           "is_vc": false,
           "multiplier": 0,
-          "eff_gw_pts": 3
+          "eff_gw_pts": 0
         }
       ]
     },
     "Ngocdao": {
       "manager": "Ngoc Dao",
-      "gw_pts": 89,
+      "gw_pts": 8,
       "active_chip": null,
       "starting": {
         "GKP": [
@@ -1586,16 +1586,16 @@
             "team": "BHA",
             "cost": 5.0,
             "pts": 90,
-            "gw_pts": 8,
-            "form": 6.2,
+            "gw_pts": 0,
+            "form": 5.2,
             "xgi_90": 0.01,
             "ict": 40.3,
-            "selected_by": 28.9,
+            "selected_by": 29.1,
             "pos": "GKP",
             "is_captain": false,
             "is_vc": false,
             "multiplier": 1,
-            "eff_gw_pts": 8
+            "eff_gw_pts": 0
           }
         ],
         "DEF": [
@@ -1605,16 +1605,16 @@
             "team": "ARS",
             "cost": 8.3,
             "pts": 85,
-            "gw_pts": 3,
-            "form": 3.6,
+            "gw_pts": 0,
+            "form": 3.0,
             "xgi_90": 0.15,
             "ict": 72.4,
-            "selected_by": 31.3,
+            "selected_by": 31.1,
             "pos": "DEF",
             "is_captain": false,
             "is_vc": false,
             "multiplier": 1,
-            "eff_gw_pts": 3
+            "eff_gw_pts": 0
           },
           {
             "id": 388,
@@ -1622,8 +1622,8 @@
             "team": "MCI",
             "cost": 5.8,
             "pts": 55,
-            "gw_pts": 2,
-            "form": 3.2,
+            "gw_pts": 0,
+            "form": 2.7,
             "xgi_90": 0.13,
             "ict": 49.8,
             "selected_by": 11.1,
@@ -1631,7 +1631,7 @@
             "is_captain": false,
             "is_vc": false,
             "multiplier": 1,
-            "eff_gw_pts": 2
+            "eff_gw_pts": 0
           },
           {
             "id": 115,
@@ -1639,16 +1639,16 @@
             "team": "BHA",
             "cost": 5.8,
             "pts": 105,
-            "gw_pts": 14,
-            "form": 5.8,
+            "gw_pts": 0,
+            "form": 4.8,
             "xgi_90": 0.49,
             "ict": 110.9,
-            "selected_by": 55.7,
+            "selected_by": 55.8,
             "pos": "DEF",
             "is_captain": false,
             "is_vc": false,
             "multiplier": 1,
-            "eff_gw_pts": 14
+            "eff_gw_pts": 0
           },
           {
             "id": 60,
@@ -1656,16 +1656,16 @@
             "team": "BOU",
             "cost": 6.0,
             "pts": 82,
-            "gw_pts": 5,
-            "form": 5.2,
+            "gw_pts": 0,
+            "form": 4.3,
             "xgi_90": 0.15,
             "ict": 69.3,
-            "selected_by": 13.1,
+            "selected_by": 13.3,
             "pos": "DEF",
             "is_captain": false,
             "is_vc": true,
             "multiplier": 1,
-            "eff_gw_pts": 5
+            "eff_gw_pts": 0
           }
         ],
         "MID": [
@@ -1675,33 +1675,33 @@
             "team": "MCI",
             "cost": 6.8,
             "pts": 54,
-            "gw_pts": 6,
-            "form": 6.0,
+            "gw_pts": 0,
+            "form": 5.0,
             "xgi_90": 0.44,
             "ict": 81.0,
-            "selected_by": 4.1,
+            "selected_by": 4.0,
             "pos": "MID",
             "is_captain": false,
             "is_vc": false,
             "multiplier": 1,
-            "eff_gw_pts": 6
+            "eff_gw_pts": 0
           },
           {
-            "id": 68,
-            "name": "Tavernier",
-            "team": "BOU",
-            "cost": 6.8,
-            "pts": 84,
-            "gw_pts": 3,
-            "form": 3.6,
-            "xgi_90": 0.56,
-            "ict": 125.0,
-            "selected_by": 31.9,
+            "id": 52,
+            "name": "Alysson",
+            "team": "AVL",
+            "cost": 5.1,
+            "pts": 73,
+            "gw_pts": 0,
+            "form": 7.0,
+            "xgi_90": 0.38,
+            "ict": 72.3,
+            "selected_by": 4.7,
             "pos": "MID",
             "is_captain": false,
             "is_vc": false,
             "multiplier": 1,
-            "eff_gw_pts": 3
+            "eff_gw_pts": 0
           },
           {
             "id": 453,
@@ -1709,16 +1709,16 @@
             "team": "NEW",
             "cost": 6.6,
             "pts": 98,
-            "gw_pts": 18,
-            "form": 9.4,
+            "gw_pts": 0,
+            "form": 7.8,
             "xgi_90": 0.46,
             "ict": 125.7,
-            "selected_by": 24.9,
+            "selected_by": 25.4,
             "pos": "MID",
             "is_captain": false,
             "is_vc": false,
             "multiplier": 1,
-            "eff_gw_pts": 18
+            "eff_gw_pts": 0
           }
         ],
         "FWD": [
@@ -1728,8 +1728,8 @@
             "team": "FUL",
             "cost": 5.3,
             "pts": 44,
-            "gw_pts": 2,
-            "form": 4.6,
+            "gw_pts": 0,
+            "form": 3.8,
             "xgi_90": 0.49,
             "ict": 49.7,
             "selected_by": 1.0,
@@ -1737,24 +1737,24 @@
             "is_captain": false,
             "is_vc": false,
             "multiplier": 1,
-            "eff_gw_pts": 2
+            "eff_gw_pts": 0
           },
           {
             "id": 166,
             "name": "N.Jackson",
             "team": "AVL",
             "cost": 7.0,
-            "pts": 83,
-            "gw_pts": 2,
-            "form": 5.4,
-            "xgi_90": 0.61,
+            "pts": 91,
+            "gw_pts": 8,
+            "form": 5.8,
+            "xgi_90": 0.63,
             "ict": 106.1,
-            "selected_by": 29.3,
+            "selected_by": 29.0,
             "pos": "FWD",
             "is_captain": false,
             "is_vc": false,
             "multiplier": 1,
-            "eff_gw_pts": 2
+            "eff_gw_pts": 8
           },
           {
             "id": 411,
@@ -1762,16 +1762,16 @@
             "team": "MCI",
             "cost": 15.9,
             "pts": 114,
-            "gw_pts": 13,
-            "form": 8.4,
+            "gw_pts": 0,
+            "form": 7.0,
             "xgi_90": 0.87,
             "ict": 149.8,
-            "selected_by": 78.7,
+            "selected_by": 78.8,
             "pos": "FWD",
             "is_captain": true,
             "is_vc": false,
             "multiplier": 2,
-            "eff_gw_pts": 26
+            "eff_gw_pts": 0
           }
         ]
       },
@@ -1782,8 +1782,8 @@
           "team": "ARS",
           "cost": 6.2,
           "pts": 72,
-          "gw_pts": 2,
-          "form": 2.2,
+          "gw_pts": 0,
+          "form": 1.8,
           "xgi_90": 0.0,
           "ict": 32.8,
           "selected_by": 42.8,
@@ -1791,7 +1791,7 @@
           "is_captain": false,
           "is_vc": false,
           "multiplier": 0,
-          "eff_gw_pts": 2
+          "eff_gw_pts": 0
         },
         {
           "id": 286,
@@ -1799,8 +1799,8 @@
           "team": "HUL",
           "cost": 5.0,
           "pts": 70,
-          "gw_pts": 2,
-          "form": 3.0,
+          "gw_pts": 0,
+          "form": 2.5,
           "xgi_90": 0.41,
           "ict": 87.0,
           "selected_by": 6.3,
@@ -1808,19 +1808,19 @@
           "is_captain": false,
           "is_vc": false,
           "multiplier": 0,
-          "eff_gw_pts": 2
+          "eff_gw_pts": 0
         },
         {
-          "id": 101,
-          "name": "Henderson",
-          "team": "CHE",
-          "cost": 4.9,
-          "pts": 32,
+          "id": 68,
+          "name": "Tavernier",
+          "team": "BOU",
+          "cost": 6.8,
+          "pts": 84,
           "gw_pts": 0,
-          "form": 0.6,
-          "xgi_90": 0.15,
-          "ict": 35.7,
-          "selected_by": 0.8,
+          "form": 3.0,
+          "xgi_90": 0.56,
+          "ict": 125.0,
+          "selected_by": 31.5,
           "pos": "MID",
           "is_captain": false,
           "is_vc": false,
@@ -1833,22 +1833,22 @@
           "team": "TOT",
           "cost": 5.2,
           "pts": 75,
-          "gw_pts": 3,
-          "form": 2.4,
+          "gw_pts": 0,
+          "form": 2.0,
           "xgi_90": 0.2,
           "ict": 92.1,
-          "selected_by": 19.4,
+          "selected_by": 19.5,
           "pos": "DEF",
           "is_captain": false,
           "is_vc": false,
           "multiplier": 0,
-          "eff_gw_pts": 3
+          "eff_gw_pts": 0
         }
       ]
     },
     "FC K": {
       "manager": "iKen Dang",
-      "gw_pts": 55,
+      "gw_pts": 1,
       "active_chip": null,
       "starting": {
         "GKP": [
@@ -1858,8 +1858,8 @@
             "team": "ARS",
             "cost": 6.2,
             "pts": 72,
-            "gw_pts": 2,
-            "form": 2.2,
+            "gw_pts": 0,
+            "form": 1.8,
             "xgi_90": 0.0,
             "ict": 32.8,
             "selected_by": 42.8,
@@ -1867,7 +1867,7 @@
             "is_captain": false,
             "is_vc": false,
             "multiplier": 1,
-            "eff_gw_pts": 2
+            "eff_gw_pts": 0
           }
         ],
         "DEF": [
@@ -1877,8 +1877,8 @@
             "team": "TOT",
             "cost": 5.0,
             "pts": 44,
-            "gw_pts": 3,
-            "form": 2.6,
+            "gw_pts": 0,
+            "form": 2.2,
             "xgi_90": 0.08,
             "ict": 43.3,
             "selected_by": 3.6,
@@ -1886,7 +1886,7 @@
             "is_captain": false,
             "is_vc": false,
             "multiplier": 1,
-            "eff_gw_pts": 3
+            "eff_gw_pts": 0
           },
           {
             "id": 31,
@@ -1894,8 +1894,8 @@
             "team": "ARS",
             "cost": 4.5,
             "pts": 63,
-            "gw_pts": 1,
-            "form": 1.0,
+            "gw_pts": 0,
+            "form": 0.8,
             "xgi_90": 0.06,
             "ict": 37.8,
             "selected_by": 16.1,
@@ -1903,24 +1903,24 @@
             "is_captain": false,
             "is_vc": false,
             "multiplier": 1,
-            "eff_gw_pts": 1
+            "eff_gw_pts": 0
           },
           {
-            "id": 502,
-            "name": "Robertson",
-            "team": "TOT",
-            "cost": 4.3,
-            "pts": 59,
-            "gw_pts": 2,
-            "form": 4.0,
-            "xgi_90": 0.24,
-            "ict": 72.3,
-            "selected_by": 3.1,
+            "id": 8,
+            "name": "Calafiori",
+            "team": "ARS",
+            "cost": 5.5,
+            "pts": 65,
+            "gw_pts": 0,
+            "form": 1.2,
+            "xgi_90": 0.21,
+            "ict": 50.9,
+            "selected_by": 37.1,
             "pos": "DEF",
             "is_captain": false,
             "is_vc": false,
             "multiplier": 1,
-            "eff_gw_pts": 2
+            "eff_gw_pts": 0
           }
         ],
         "MID": [
@@ -1930,8 +1930,8 @@
             "team": "NFO",
             "cost": 8.0,
             "pts": 69,
-            "gw_pts": 2,
-            "form": 5.6,
+            "gw_pts": 0,
+            "form": 4.7,
             "xgi_90": 0.59,
             "ict": 128.6,
             "selected_by": 14.3,
@@ -1939,7 +1939,7 @@
             "is_captain": false,
             "is_vc": false,
             "multiplier": 1,
-            "eff_gw_pts": 2
+            "eff_gw_pts": 0
           },
           {
             "id": 366,
@@ -1947,16 +1947,16 @@
             "team": "LIV",
             "cost": 8.1,
             "pts": 88,
-            "gw_pts": 6,
-            "form": 5.6,
+            "gw_pts": 0,
+            "form": 4.7,
             "xgi_90": 0.5,
             "ict": 153.5,
-            "selected_by": 37.2,
+            "selected_by": 37.5,
             "pos": "MID",
             "is_captain": false,
             "is_vc": false,
             "multiplier": 1,
-            "eff_gw_pts": 6
+            "eff_gw_pts": 0
           },
           {
             "id": 453,
@@ -1964,52 +1964,69 @@
             "team": "NEW",
             "cost": 6.6,
             "pts": 98,
-            "gw_pts": 18,
-            "form": 9.4,
+            "gw_pts": 0,
+            "form": 7.8,
             "xgi_90": 0.46,
             "ict": 125.7,
-            "selected_by": 24.9,
+            "selected_by": 25.4,
             "pos": "MID",
             "is_captain": false,
             "is_vc": false,
             "multiplier": 1,
-            "eff_gw_pts": 18
+            "eff_gw_pts": 0
           },
           {
             "id": 45,
             "name": "McGinn",
             "team": "AVL",
             "cost": 5.3,
-            "pts": 58,
-            "gw_pts": 2,
-            "form": 2.6,
-            "xgi_90": 0.43,
+            "pts": 59,
+            "gw_pts": 1,
+            "form": 2.3,
+            "xgi_90": 0.42,
             "ict": 100.0,
             "selected_by": 3.2,
             "pos": "MID",
             "is_captain": false,
             "is_vc": false,
             "multiplier": 1,
-            "eff_gw_pts": 2
+            "eff_gw_pts": 1
           }
         ],
         "FWD": [
+          {
+            "id": 379,
+            "name": "Isak",
+            "team": "LIV",
+            "cost": 9.2,
+            "pts": 76,
+            "gw_pts": 0,
+            "form": 1.7,
+            "xgi_90": 0.65,
+            "ict": 102.7,
+            "selected_by": 21.3,
+            "pos": "FWD",
+            "is_captain": false,
+            "is_vc": false,
+            "multiplier": 1,
+            "eff_gw_pts": 0
+          },
           {
             "id": 411,
             "name": "Haaland",
             "team": "MCI",
             "cost": 15.9,
             "pts": 114,
-            "gw_pts": 13,
-            "form": 8.4,
+            "gw_pts": 0,
+            "form": 7.0,
             "xgi_90": 0.87,
             "ict": 149.8,
-            "selected_by": 78.7,
+            "selected_by": 78.8,
             "pos": "FWD",
-            "is_captain": false,
-            "is_vc": true,
-            "multiplier": 1,
-            "eff_gw_pts": 13
+            "is_captain": true,
+            "is_vc": false,
+            "multiplier": 2,
+            "eff_gw_pts": 0
           },
           {
             "id": 79,
@@ -2017,33 +2034,16 @@
             "team": "BOU",
             "cost": 6.7,
             "pts": 82,
-            "gw_pts": 2,
-            "form": 3.0,
+            "gw_pts": 0,
+            "form": 2.5,
             "xgi_90": 0.52,
             "ict": 104.4,
-            "selected_by": 26.6,
-            "pos": "FWD",
-            "is_captain": true,
-            "is_vc": false,
-            "multiplier": 2,
-            "eff_gw_pts": 4
-          },
-          {
-            "id": 379,
-            "name": "Isak",
-            "team": "LIV",
-            "cost": 9.2,
-            "pts": 76,
-            "gw_pts": 2,
-            "form": 2.0,
-            "xgi_90": 0.65,
-            "ict": 102.7,
-            "selected_by": 21.6,
+            "selected_by": 26.0,
             "pos": "FWD",
             "is_captain": false,
-            "is_vc": false,
+            "is_vc": true,
             "multiplier": 1,
-            "eff_gw_pts": 2
+            "eff_gw_pts": 0
           }
         ]
       },
@@ -2058,7 +2058,7 @@
           "form": 0.0,
           "xgi_90": 0.0,
           "ict": 0.0,
-          "selected_by": 3.0,
+          "selected_by": 2.9,
           "pos": "GKP",
           "is_captain": false,
           "is_vc": false,
@@ -2071,28 +2071,28 @@
           "team": "BRE",
           "cost": 5.7,
           "pts": 57,
-          "gw_pts": 1,
-          "form": 2.0,
+          "gw_pts": 0,
+          "form": 1.7,
           "xgi_90": 0.41,
           "ict": 58.2,
-          "selected_by": 6.3,
+          "selected_by": 6.2,
           "pos": "MID",
           "is_captain": false,
           "is_vc": false,
           "multiplier": 0,
-          "eff_gw_pts": 1
+          "eff_gw_pts": 0
         },
         {
-          "id": 8,
-          "name": "Calafiori",
-          "team": "ARS",
-          "cost": 5.5,
-          "pts": 65,
+          "id": 502,
+          "name": "Robertson",
+          "team": "TOT",
+          "cost": 4.3,
+          "pts": 59,
           "gw_pts": 0,
-          "form": 1.4,
-          "xgi_90": 0.21,
-          "ict": 50.9,
-          "selected_by": 37.0,
+          "form": 3.3,
+          "xgi_90": 0.24,
+          "ict": 72.3,
+          "selected_by": 3.1,
           "pos": "DEF",
           "is_captain": false,
           "is_vc": false,
@@ -2143,7 +2143,7 @@
     "richest": {
       "team": "Bao Bui",
       "manager": "Bao Bui",
-      "val": "£104.6m"
+      "val": "£104.4m"
     }
   },
   "rank_progression": {
@@ -2163,6 +2163,7 @@
       1,
       1,
       2,
+      1,
       1
     ],
     "SNAL": [
@@ -2181,6 +2182,7 @@
       2,
       2,
       1,
+      2,
       2
     ],
     "Cận VIP": [
@@ -2196,6 +2198,7 @@
       2,
       2,
       2,
+      3,
       3,
       3,
       3,
@@ -2217,6 +2220,7 @@
       6,
       7,
       5,
+      4,
       4
     ],
     "Ninh SS": [
@@ -2235,6 +2239,7 @@
       4,
       4,
       4,
+      5,
       5
     ],
     "Ngocdao": [
@@ -2253,6 +2258,7 @@
       7,
       6,
       7,
+      6,
       6
     ],
     "FC K": [
@@ -2271,6 +2277,7 @@
       5,
       5,
       6,
+      7,
       7
     ]
   },
@@ -2291,7 +2298,8 @@
       735,
       771,
       847,
-      936
+      936,
+      944
     ],
     "SNAL": [
       66,
@@ -2309,7 +2317,8 @@
       727,
       769,
       847,
-      926
+      926,
+      934
     ],
     "Cận VIP": [
       60,
@@ -2327,6 +2336,7 @@
       725,
       758,
       800,
+      895,
       895
     ],
     "XOẠC-UNITED": [
@@ -2345,7 +2355,8 @@
       650,
       694,
       777,
-      871
+      871,
+      879
     ],
     "Ninh SS": [
       49,
@@ -2363,6 +2374,7 @@
       698,
       739,
       796,
+      867,
       867
     ],
     "Ngocdao": [
@@ -2381,7 +2393,8 @@
       644,
       701,
       750,
-      839
+      839,
+      847
     ],
     "FC K": [
       30,
@@ -2399,7 +2412,8 @@
       687,
       722,
       759,
-      814
+      814,
+      815
     ]
   },
   "gw_points_progression": {
@@ -2419,7 +2433,8 @@
       46,
       36,
       76,
-      89
+      89,
+      8
     ],
     "SNAL": [
       66,
@@ -2437,7 +2452,8 @@
       69,
       42,
       78,
-      79
+      79,
+      8
     ],
     "Cận VIP": [
       60,
@@ -2455,7 +2471,8 @@
       61,
       33,
       42,
-      95
+      95,
+      0
     ],
     "XOẠC-UNITED": [
       42,
@@ -2473,7 +2490,8 @@
       55,
       44,
       83,
-      94
+      94,
+      8
     ],
     "Ninh SS": [
       49,
@@ -2491,7 +2509,8 @@
       56,
       41,
       57,
-      71
+      71,
+      0
     ],
     "Ngocdao": [
       38,
@@ -2509,7 +2528,8 @@
       40,
       57,
       49,
-      89
+      89,
+      8
     ],
     "FC K": [
       30,
@@ -2527,52 +2547,19 @@
       41,
       35,
       37,
-      55
+      55,
+      1
     ]
   },
   "fixtures": [
     {
-      "id": 6,
-      "team": "Chelsea",
-      "short": "CHE",
-      "avg": 2.2,
-      "avg_label": "2.2 (Cực Mềm)",
-      "strat": "Ngôi sao: Rogers (76đ), Neto (73đ)",
-      "matches": [
-        {
-          "opp": "COV (A)",
-          "diff": 2
-        },
-        {
-          "opp": "IPS (A)",
-          "diff": 2
-        },
-        {
-          "opp": "NEW (H)",
-          "diff": 3
-        },
-        {
-          "opp": "CRY (A)",
-          "diff": 2
-        },
-        {
-          "opp": "SUN (H)",
-          "diff": 2
-        }
-      ]
-    },
-    {
       "id": 1,
       "team": "Arsenal",
       "short": "ARS",
-      "avg": 2.4,
-      "avg_label": "2.4 (Rất Mềm)",
+      "avg": 2.6,
+      "avg_label": "2.6 (Khá Mềm)",
       "strat": "Ngôi sao: Gabriel (85đ), Ødegaard (77đ)",
       "matches": [
-        {
-          "opp": "CRY (A)",
-          "diff": 2
-        },
         {
           "opp": "FUL (A)",
           "diff": 2
@@ -2588,6 +2575,40 @@
         {
           "opp": "HUL (A)",
           "diff": 3
+        },
+        {
+          "opp": "NEW (H)",
+          "diff": 3
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "team": "Chelsea",
+      "short": "CHE",
+      "avg": 2.6,
+      "avg_label": "2.6 (Khá Mềm)",
+      "strat": "Ngôi sao: Rogers (76đ), Neto (73đ)",
+      "matches": [
+        {
+          "opp": "IPS (A)",
+          "diff": 2
+        },
+        {
+          "opp": "NEW (H)",
+          "diff": 3
+        },
+        {
+          "opp": "CRY (A)",
+          "diff": 2
+        },
+        {
+          "opp": "SUN (H)",
+          "diff": 2
+        },
+        {
+          "opp": "LEE (A)",
+          "diff": 4
         }
       ]
     },
@@ -2599,10 +2620,6 @@
       "avg_label": "2.6 (Khá Mềm)",
       "strat": "Ngôi sao: Wirtz (88đ), Isak (76đ)",
       "matches": [
-        {
-          "opp": "HUL (A)",
-          "diff": 3
-        },
         {
           "opp": "AVL (A)",
           "diff": 3
@@ -2617,6 +2634,40 @@
         },
         {
           "opp": "CRY (H)",
+          "diff": 2
+        },
+        {
+          "opp": "MUN (A)",
+          "diff": 3
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "team": "Aston Villa",
+      "short": "AVL",
+      "avg": 2.8,
+      "avg_label": "2.8 (Khá Mềm)",
+      "strat": "Ngôi sao: N.Jackson (91đ), Manzambi (81đ)",
+      "matches": [
+        {
+          "opp": "LIV (H)",
+          "diff": 4
+        },
+        {
+          "opp": "BOU (A)",
+          "diff": 3
+        },
+        {
+          "opp": "EVE (A)",
+          "diff": 3
+        },
+        {
+          "opp": "MUN (H)",
+          "diff": 2
+        },
+        {
+          "opp": "FUL (A)",
           "diff": 2
         }
       ]
@@ -2630,10 +2681,6 @@
       "strat": "Ngôi sao: Tavernier (84đ), Hill (82đ)",
       "matches": [
         {
-          "opp": "TOT (A)",
-          "diff": 3
-        },
-        {
           "opp": "CRY (A)",
           "diff": 2
         },
@@ -2648,126 +2695,10 @@
         {
           "opp": "IPS (H)",
           "diff": 2
-        }
-      ]
-    },
-    {
-      "id": 5,
-      "team": "Brighton",
-      "short": "BHA",
-      "avg": 2.8,
-      "avg_label": "2.8 (Khá Mềm)",
-      "strat": "Ngôi sao: De Cuyper (105đ), Groß (100đ)",
-      "matches": [
-        {
-          "opp": "FUL (A)",
-          "diff": 2
         },
         {
-          "opp": "TOT (A)",
+          "opp": "NFO (A)",
           "diff": 3
-        },
-        {
-          "opp": "MUN (H)",
-          "diff": 2
-        },
-        {
-          "opp": "BOU (H)",
-          "diff": 3
-        },
-        {
-          "opp": "BRE (A)",
-          "diff": 4
-        }
-      ]
-    },
-    {
-      "id": 16,
-      "team": "Man Utd",
-      "short": "MUN",
-      "avg": 2.8,
-      "avg_label": "2.8 (Khá Mềm)",
-      "strat": "Ngôi sao: B.Fernandes (86đ), Cunha (63đ)",
-      "matches": [
-        {
-          "opp": "NFO (H)",
-          "diff": 2
-        },
-        {
-          "opp": "SUN (H)",
-          "diff": 2
-        },
-        {
-          "opp": "BHA (A)",
-          "diff": 4
-        },
-        {
-          "opp": "NEW (H)",
-          "diff": 3
-        },
-        {
-          "opp": "AVL (A)",
-          "diff": 3
-        }
-      ]
-    },
-    {
-      "id": 2,
-      "team": "Aston Villa",
-      "short": "AVL",
-      "avg": 3.0,
-      "avg_label": "3.0 (Cân Não)",
-      "strat": "Ngôi sao: N.Jackson (83đ), Manzambi (75đ)",
-      "matches": [
-        {
-          "opp": "LEE (H)",
-          "diff": 3
-        },
-        {
-          "opp": "LIV (H)",
-          "diff": 4
-        },
-        {
-          "opp": "BOU (A)",
-          "diff": 3
-        },
-        {
-          "opp": "EVE (A)",
-          "diff": 3
-        },
-        {
-          "opp": "MUN (H)",
-          "diff": 2
-        }
-      ]
-    },
-    {
-      "id": 4,
-      "team": "Brentford",
-      "short": "BRE",
-      "avg": 3.0,
-      "avg_label": "3.0 (Cân Não)",
-      "strat": "Ngôi sao: Lewis-Potter (73đ), Ajer (68đ)",
-      "matches": [
-        {
-          "opp": "IPS (A)",
-          "diff": 2
-        },
-        {
-          "opp": "COV (A)",
-          "diff": 2
-        },
-        {
-          "opp": "CRY (H)",
-          "diff": 2
-        },
-        {
-          "opp": "ARS (A)",
-          "diff": 5
-        },
-        {
-          "opp": "BHA (H)",
-          "diff": 4
         }
       ]
     },
@@ -2779,10 +2710,6 @@
       "avg_label": "3.0 (Cân Não)",
       "strat": "Ngôi sao: Rudoni (73đ), Thomas (50đ)",
       "matches": [
-        {
-          "opp": "CHE (H)",
-          "diff": 3
-        },
         {
           "opp": "BRE (H)",
           "diff": 3
@@ -2798,215 +2725,9 @@
         {
           "opp": "EVE (H)",
           "diff": 3
-        }
-      ]
-    },
-    {
-      "id": 9,
-      "team": "Everton",
-      "short": "EVE",
-      "avg": 3.0,
-      "avg_label": "3.0 (Cân Não)",
-      "strat": "Ngôi sao: Barry (76đ), Dewsbury-Hall (73đ)",
-      "matches": [
-        {
-          "opp": "SUN (H)",
-          "diff": 2
         },
         {
-          "opp": "MCI (H)",
-          "diff": 4
-        },
-        {
-          "opp": "LEE (A)",
-          "diff": 4
-        },
-        {
-          "opp": "AVL (H)",
-          "diff": 3
-        },
-        {
-          "opp": "COV (A)",
-          "diff": 2
-        }
-      ]
-    },
-    {
-      "id": 15,
-      "team": "Man City",
-      "short": "MCI",
-      "avg": 3.0,
-      "avg_label": "3.0 (Cân Não)",
-      "strat": "Ngôi sao: Haaland (114đ), Gvardiol (66đ)",
-      "matches": [
-        {
-          "opp": "NEW (A)",
-          "diff": 3
-        },
-        {
-          "opp": "EVE (A)",
-          "diff": 3
-        },
-        {
-          "opp": "TOT (H)",
-          "diff": 3
-        },
-        {
-          "opp": "LEE (A)",
-          "diff": 4
-        },
-        {
-          "opp": "NFO (H)",
-          "diff": 2
-        }
-      ]
-    },
-    {
-      "id": 17,
-      "team": "Newcastle",
-      "short": "NEW",
-      "avg": 3.0,
-      "avg_label": "3.0 (Cân Não)",
-      "strat": "Ngôi sao: Barnes (98đ), Hall (78đ)",
-      "matches": [
-        {
-          "opp": "MCI (H)",
-          "diff": 4
-        },
-        {
-          "opp": "NFO (H)",
-          "diff": 2
-        },
-        {
-          "opp": "CHE (A)",
-          "diff": 4
-        },
-        {
-          "opp": "MUN (A)",
-          "diff": 3
-        },
-        {
-          "opp": "FUL (H)",
-          "diff": 2
-        }
-      ]
-    },
-    {
-      "id": 12,
-      "team": "Ipswich Town",
-      "short": "IPS",
-      "avg": 3.2,
-      "avg_label": "3.2 (Xương Xẩu)",
-      "strat": "Ngôi sao: Enciso (53đ), Emersonn (45đ)",
-      "matches": [
-        {
-          "opp": "BRE (H)",
-          "diff": 3
-        },
-        {
-          "opp": "CHE (H)",
-          "diff": 3
-        },
-        {
-          "opp": "ARS (A)",
-          "diff": 5
-        },
-        {
-          "opp": "COV (H)",
-          "diff": 2
-        },
-        {
-          "opp": "BOU (A)",
-          "diff": 3
-        }
-      ]
-    },
-    {
-      "id": 13,
-      "team": "Leeds",
-      "short": "LEE",
-      "avg": 3.2,
-      "avg_label": "3.2 (Xương Xẩu)",
-      "strat": "Ngôi sao: Muharemović (85đ), Calvert-Lewin (83đ)",
-      "matches": [
-        {
-          "opp": "AVL (A)",
-          "diff": 3
-        },
-        {
-          "opp": "HUL (A)",
-          "diff": 3
-        },
-        {
-          "opp": "EVE (H)",
-          "diff": 3
-        },
-        {
-          "opp": "MCI (H)",
-          "diff": 4
-        },
-        {
-          "opp": "TOT (A)",
-          "diff": 3
-        }
-      ]
-    },
-    {
-      "id": 18,
-      "team": "Nott'm Forest",
-      "short": "NFO",
-      "avg": 3.2,
-      "avg_label": "3.2 (Xương Xẩu)",
-      "strat": "Ngôi sao: Gibbs-White (69đ), Delap (55đ)",
-      "matches": [
-        {
-          "opp": "MUN (A)",
-          "diff": 3
-        },
-        {
-          "opp": "NEW (A)",
-          "diff": 3
-        },
-        {
-          "opp": "FUL (H)",
-          "diff": 2
-        },
-        {
-          "opp": "HUL (H)",
-          "diff": 3
-        },
-        {
-          "opp": "MCI (A)",
-          "diff": 5
-        }
-      ]
-    },
-    {
-      "id": 10,
-      "team": "Fulham",
-      "short": "FUL",
-      "avg": 3.4,
-      "avg_label": "3.4 (Xương Xẩu)",
-      "strat": "Ngôi sao: Leno (54đ), Iwobi (51đ)",
-      "matches": [
-        {
-          "opp": "BHA (H)",
-          "diff": 4
-        },
-        {
-          "opp": "ARS (H)",
-          "diff": 4
-        },
-        {
-          "opp": "NFO (A)",
-          "diff": 3
-        },
-        {
-          "opp": "TOT (H)",
-          "diff": 3
-        },
-        {
-          "opp": "NEW (A)",
+          "opp": "SUN (A)",
           "diff": 3
         }
       ]
@@ -3015,14 +2736,10 @@
       "id": 11,
       "team": "Hull City",
       "short": "HUL",
-      "avg": 3.4,
-      "avg_label": "3.4 (Xương Xẩu)",
+      "avg": 3.0,
+      "avg_label": "3.0 (Cân Não)",
       "strat": "Ngôi sao: Tzolakis (84đ), Ajayi (73đ)",
       "matches": [
-        {
-          "opp": "LIV (H)",
-          "diff": 4
-        },
         {
           "opp": "LEE (H)",
           "diff": 3
@@ -3038,6 +2755,310 @@
         {
           "opp": "ARS (H)",
           "diff": 4
+        },
+        {
+          "opp": "IPS (A)",
+          "diff": 2
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "team": "Brentford",
+      "short": "BRE",
+      "avg": 3.2,
+      "avg_label": "3.2 (Xương Xẩu)",
+      "strat": "Ngôi sao: Lewis-Potter (73đ), Ajer (68đ)",
+      "matches": [
+        {
+          "opp": "COV (A)",
+          "diff": 2
+        },
+        {
+          "opp": "CRY (H)",
+          "diff": 2
+        },
+        {
+          "opp": "ARS (A)",
+          "diff": 5
+        },
+        {
+          "opp": "BHA (H)",
+          "diff": 4
+        },
+        {
+          "opp": "EVE (A)",
+          "diff": 3
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "team": "Brighton",
+      "short": "BHA",
+      "avg": 3.2,
+      "avg_label": "3.2 (Xương Xẩu)",
+      "strat": "Ngôi sao: De Cuyper (105đ), Groß (100đ)",
+      "matches": [
+        {
+          "opp": "TOT (A)",
+          "diff": 3
+        },
+        {
+          "opp": "MUN (H)",
+          "diff": 2
+        },
+        {
+          "opp": "BOU (H)",
+          "diff": 3
+        },
+        {
+          "opp": "BRE (A)",
+          "diff": 4
+        },
+        {
+          "opp": "MCI (H)",
+          "diff": 4
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "team": "Everton",
+      "short": "EVE",
+      "avg": 3.2,
+      "avg_label": "3.2 (Xương Xẩu)",
+      "strat": "Ngôi sao: Barry (76đ), Dewsbury-Hall (73đ)",
+      "matches": [
+        {
+          "opp": "MCI (H)",
+          "diff": 4
+        },
+        {
+          "opp": "LEE (A)",
+          "diff": 4
+        },
+        {
+          "opp": "AVL (H)",
+          "diff": 3
+        },
+        {
+          "opp": "COV (A)",
+          "diff": 2
+        },
+        {
+          "opp": "BRE (H)",
+          "diff": 3
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "team": "Fulham",
+      "short": "FUL",
+      "avg": 3.2,
+      "avg_label": "3.2 (Xương Xẩu)",
+      "strat": "Ngôi sao: Leno (54đ), Iwobi (51đ)",
+      "matches": [
+        {
+          "opp": "ARS (H)",
+          "diff": 4
+        },
+        {
+          "opp": "NFO (A)",
+          "diff": 3
+        },
+        {
+          "opp": "TOT (H)",
+          "diff": 3
+        },
+        {
+          "opp": "NEW (A)",
+          "diff": 3
+        },
+        {
+          "opp": "AVL (H)",
+          "diff": 3
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "team": "Ipswich Town",
+      "short": "IPS",
+      "avg": 3.2,
+      "avg_label": "3.2 (Xương Xẩu)",
+      "strat": "Ngôi sao: Enciso (53đ), Emersonn (45đ)",
+      "matches": [
+        {
+          "opp": "CHE (H)",
+          "diff": 3
+        },
+        {
+          "opp": "ARS (A)",
+          "diff": 5
+        },
+        {
+          "opp": "COV (H)",
+          "diff": 2
+        },
+        {
+          "opp": "BOU (A)",
+          "diff": 3
+        },
+        {
+          "opp": "HUL (H)",
+          "diff": 3
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "team": "Leeds",
+      "short": "LEE",
+      "avg": 3.2,
+      "avg_label": "3.2 (Xương Xẩu)",
+      "strat": "Ngôi sao: Muharemović (85đ), Calvert-Lewin (84đ)",
+      "matches": [
+        {
+          "opp": "HUL (A)",
+          "diff": 3
+        },
+        {
+          "opp": "EVE (H)",
+          "diff": 3
+        },
+        {
+          "opp": "MCI (H)",
+          "diff": 4
+        },
+        {
+          "opp": "TOT (A)",
+          "diff": 3
+        },
+        {
+          "opp": "CHE (H)",
+          "diff": 3
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "team": "Man City",
+      "short": "MCI",
+      "avg": 3.2,
+      "avg_label": "3.2 (Xương Xẩu)",
+      "strat": "Ngôi sao: Haaland (114đ), Gvardiol (66đ)",
+      "matches": [
+        {
+          "opp": "EVE (A)",
+          "diff": 3
+        },
+        {
+          "opp": "TOT (H)",
+          "diff": 3
+        },
+        {
+          "opp": "LEE (A)",
+          "diff": 4
+        },
+        {
+          "opp": "NFO (H)",
+          "diff": 2
+        },
+        {
+          "opp": "BHA (A)",
+          "diff": 4
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "team": "Man Utd",
+      "short": "MUN",
+      "avg": 3.2,
+      "avg_label": "3.2 (Xương Xẩu)",
+      "strat": "Ngôi sao: B.Fernandes (86đ), Cunha (63đ)",
+      "matches": [
+        {
+          "opp": "SUN (H)",
+          "diff": 2
+        },
+        {
+          "opp": "BHA (A)",
+          "diff": 4
+        },
+        {
+          "opp": "NEW (H)",
+          "diff": 3
+        },
+        {
+          "opp": "AVL (A)",
+          "diff": 3
+        },
+        {
+          "opp": "LIV (H)",
+          "diff": 4
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "team": "Newcastle",
+      "short": "NEW",
+      "avg": 3.2,
+      "avg_label": "3.2 (Xương Xẩu)",
+      "strat": "Ngôi sao: Barnes (98đ), Hall (78đ)",
+      "matches": [
+        {
+          "opp": "NFO (H)",
+          "diff": 2
+        },
+        {
+          "opp": "CHE (A)",
+          "diff": 4
+        },
+        {
+          "opp": "MUN (A)",
+          "diff": 3
+        },
+        {
+          "opp": "FUL (H)",
+          "diff": 2
+        },
+        {
+          "opp": "ARS (A)",
+          "diff": 5
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "team": "Nott'm Forest",
+      "short": "NFO",
+      "avg": 3.2,
+      "avg_label": "3.2 (Xương Xẩu)",
+      "strat": "Ngôi sao: Gibbs-White (69đ), Delap (55đ)",
+      "matches": [
+        {
+          "opp": "NEW (A)",
+          "diff": 3
+        },
+        {
+          "opp": "FUL (H)",
+          "diff": 2
+        },
+        {
+          "opp": "HUL (H)",
+          "diff": 3
+        },
+        {
+          "opp": "MCI (A)",
+          "diff": 5
+        },
+        {
+          "opp": "BOU (H)",
+          "diff": 3
         }
       ]
     },
@@ -3045,14 +3066,10 @@
       "id": 19,
       "team": "Spurs",
       "short": "TOT",
-      "avg": 3.4,
-      "avg_label": "3.4 (Xương Xẩu)",
+      "avg": 3.2,
+      "avg_label": "3.2 (Xương Xẩu)",
       "strat": "Ngôi sao: Van Hecke (75đ), Kinsky (61đ)",
       "matches": [
-        {
-          "opp": "BOU (H)",
-          "diff": 3
-        },
         {
           "opp": "BHA (H)",
           "diff": 4
@@ -3068,6 +3085,10 @@
         {
           "opp": "LEE (H)",
           "diff": 3
+        },
+        {
+          "opp": "CRY (A)",
+          "diff": 2
         }
       ]
     },
@@ -3075,14 +3096,10 @@
       "id": 20,
       "team": "Sunderland",
       "short": "SUN",
-      "avg": 3.4,
-      "avg_label": "3.4 (Xương Xẩu)",
+      "avg": 3.2,
+      "avg_label": "3.2 (Xương Xẩu)",
       "strat": "Ngôi sao: Hume (62đ), Mukiele (60đ)",
       "matches": [
-        {
-          "opp": "EVE (A)",
-          "diff": 3
-        },
         {
           "opp": "MUN (A)",
           "diff": 3
@@ -3098,6 +3115,10 @@
         {
           "opp": "CHE (A)",
           "diff": 4
+        },
+        {
+          "opp": "COV (H)",
+          "diff": 2
         }
       ]
     },
@@ -3105,14 +3126,10 @@
       "id": 8,
       "team": "Crystal Palace",
       "short": "CRY",
-      "avg": 3.6,
-      "avg_label": "3.6 (Xương Xẩu)",
+      "avg": 3.4,
+      "avg_label": "3.4 (Xương Xẩu)",
       "strat": "Ngôi sao: Yeremy (63đ), Kamada (52đ)",
       "matches": [
-        {
-          "opp": "ARS (H)",
-          "diff": 4
-        },
         {
           "opp": "BOU (H)",
           "diff": 3
@@ -3128,6 +3145,10 @@
         {
           "opp": "LIV (A)",
           "diff": 4
+        },
+        {
+          "opp": "TOT (H)",
+          "diff": 3
         }
       ]
     }
@@ -3140,20 +3161,20 @@
       "pos": "FWD",
       "cost": 15.9,
       "pts": 114,
-      "form": 8.4,
+      "form": 7.0,
       "xgi_90": 0.87,
       "xg_90": 0.8,
       "xa_90": 0.07,
       "defcon_90": 3.78,
       "avg_minutes_per_start": 89.3,
-      "official_xp_next": 8.4,
+      "official_xp_next": 7.0,
       "chance_next": 100,
       "status": "a",
-      "next_opp": "NEW (A)",
+      "next_opp": "EVE (A)",
       "fixture_difficulty": 3,
       "ict": 149.8,
       "value": 7.17,
-      "selected_by": 78.7,
+      "selected_by": 78.8,
       "news": "",
       "tag": "👑 Vua Điểm Số"
     },
@@ -3164,20 +3185,20 @@
       "pos": "DEF",
       "cost": 5.8,
       "pts": 105,
-      "form": 5.8,
+      "form": 4.8,
       "xgi_90": 0.49,
       "xg_90": 0.28,
       "xa_90": 0.22,
       "defcon_90": 3.42,
       "avg_minutes_per_start": 82.1,
-      "official_xp_next": 5.8,
+      "official_xp_next": 4.8,
       "chance_next": null,
       "status": "a",
-      "next_opp": "FUL (A)",
-      "fixture_difficulty": 2,
+      "next_opp": "TOT (A)",
+      "fixture_difficulty": 3,
       "ict": 110.9,
       "value": 18.1,
-      "selected_by": 55.7,
+      "selected_by": 55.8,
       "news": "",
       "tag": "👑 Vua Điểm Số"
     },
@@ -3188,20 +3209,20 @@
       "pos": "MID",
       "cost": 6.4,
       "pts": 100,
-      "form": 5.2,
+      "form": 4.3,
       "xgi_90": 0.56,
       "xg_90": 0.29,
       "xa_90": 0.27,
       "defcon_90": 6.34,
       "avg_minutes_per_start": 88.8,
-      "official_xp_next": 5.2,
+      "official_xp_next": 4.3,
       "chance_next": null,
       "status": "a",
-      "next_opp": "FUL (A)",
-      "fixture_difficulty": 2,
+      "next_opp": "TOT (A)",
+      "fixture_difficulty": 3,
       "ict": 151.1,
       "value": 15.62,
-      "selected_by": 49.9,
+      "selected_by": 50.2,
       "news": "",
       "tag": "👑 Vua Điểm Số"
     },
@@ -3212,20 +3233,20 @@
       "pos": "MID",
       "cost": 6.6,
       "pts": 98,
-      "form": 9.4,
+      "form": 7.8,
       "xgi_90": 0.46,
       "xg_90": 0.33,
       "xa_90": 0.12,
       "defcon_90": 5.8,
       "avg_minutes_per_start": 88.2,
-      "official_xp_next": 9.4,
+      "official_xp_next": 7.8,
       "chance_next": null,
       "status": "a",
-      "next_opp": "MCI (H)",
-      "fixture_difficulty": 4,
+      "next_opp": "NFO (H)",
+      "fixture_difficulty": 2,
       "ict": 125.7,
       "value": 14.85,
-      "selected_by": 24.9,
+      "selected_by": 25.4,
       "news": "",
       "tag": "👑 Vua Điểm Số"
     },
@@ -3236,20 +3257,44 @@
       "pos": "DEF",
       "cost": 5.6,
       "pts": 95,
-      "form": 5.0,
+      "form": 4.2,
       "xgi_90": 0.13,
       "xg_90": 0.1,
       "xa_90": 0.03,
       "defcon_90": 9.2,
       "avg_minutes_per_start": 86.2,
-      "official_xp_next": 5.0,
+      "official_xp_next": 4.2,
       "chance_next": 100,
       "status": "a",
-      "next_opp": "FUL (A)",
-      "fixture_difficulty": 2,
+      "next_opp": "TOT (A)",
+      "fixture_difficulty": 3,
       "ict": 59.8,
       "value": 16.96,
       "selected_by": 15.0,
+      "news": "",
+      "tag": "👑 Vua Điểm Số"
+    },
+    {
+      "id": 166,
+      "name": "N.Jackson",
+      "team": "AVL",
+      "pos": "FWD",
+      "cost": 7.0,
+      "pts": 91,
+      "form": 5.8,
+      "xgi_90": 0.63,
+      "xg_90": 0.53,
+      "xa_90": 0.1,
+      "defcon_90": 3.09,
+      "avg_minutes_per_start": 76.4,
+      "official_xp_next": 5.8,
+      "chance_next": null,
+      "status": "a",
+      "next_opp": "LIV (H)",
+      "fixture_difficulty": 4,
+      "ict": 106.1,
+      "value": 13.0,
+      "selected_by": 29.0,
       "news": "",
       "tag": "👑 Vua Điểm Số"
     },
@@ -3260,20 +3305,20 @@
       "pos": "GKP",
       "cost": 5.0,
       "pts": 90,
-      "form": 6.2,
+      "form": 5.2,
       "xgi_90": 0.01,
       "xg_90": 0.0,
       "xa_90": 0.01,
       "defcon_90": 0.0,
       "avg_minutes_per_start": 90.0,
-      "official_xp_next": 6.2,
+      "official_xp_next": 5.2,
       "chance_next": null,
       "status": "a",
-      "next_opp": "FUL (A)",
-      "fixture_difficulty": 2,
+      "next_opp": "TOT (A)",
+      "fixture_difficulty": 3,
       "ict": 40.3,
       "value": 18.0,
-      "selected_by": 28.9,
+      "selected_by": 29.1,
       "news": "",
       "tag": "👑 Vua Điểm Số"
     },
@@ -3284,17 +3329,17 @@
       "pos": "MID",
       "cost": 5.1,
       "pts": 89,
-      "form": 7.0,
+      "form": 5.8,
       "xgi_90": 0.39,
       "xg_90": 0.22,
       "xa_90": 0.16,
       "defcon_90": 9.84,
       "avg_minutes_per_start": 84.0,
-      "official_xp_next": 7.0,
+      "official_xp_next": 5.8,
       "chance_next": null,
       "status": "a",
-      "next_opp": "FUL (A)",
-      "fixture_difficulty": 2,
+      "next_opp": "TOT (A)",
+      "fixture_difficulty": 3,
       "ict": 127.0,
       "value": 17.45,
       "selected_by": 6.7,
@@ -3308,20 +3353,20 @@
       "pos": "MID",
       "cost": 8.1,
       "pts": 88,
-      "form": 5.6,
+      "form": 4.7,
       "xgi_90": 0.5,
       "xg_90": 0.24,
       "xa_90": 0.26,
       "defcon_90": 7.7,
       "avg_minutes_per_start": 82.6,
-      "official_xp_next": 5.6,
+      "official_xp_next": 4.7,
       "chance_next": 100,
       "status": "a",
-      "next_opp": "HUL (A)",
+      "next_opp": "AVL (A)",
       "fixture_difficulty": 3,
       "ict": 153.5,
       "value": 10.86,
-      "selected_by": 37.2,
+      "selected_by": 37.5,
       "news": "",
       "tag": "👑 Vua Điểm Số"
     },
@@ -3332,20 +3377,20 @@
       "pos": "MID",
       "cost": 11.7,
       "pts": 86,
-      "form": 7.8,
+      "form": 6.5,
       "xgi_90": 0.71,
       "xg_90": 0.42,
       "xa_90": 0.29,
       "defcon_90": 6.53,
       "avg_minutes_per_start": 90.0,
-      "official_xp_next": 7.8,
+      "official_xp_next": 6.5,
       "chance_next": 100,
       "status": "a",
-      "next_opp": "NFO (H)",
+      "next_opp": "SUN (H)",
       "fixture_difficulty": 2,
       "ict": 170.4,
       "value": 7.35,
-      "selected_by": 21.3,
+      "selected_by": 20.9,
       "news": "",
       "tag": "👑 Vua Điểm Số"
     },
@@ -3356,20 +3401,20 @@
       "pos": "DEF",
       "cost": 8.3,
       "pts": 85,
-      "form": 3.6,
+      "form": 3.0,
       "xgi_90": 0.15,
       "xg_90": 0.13,
       "xa_90": 0.02,
       "defcon_90": 8.38,
       "avg_minutes_per_start": 90.0,
-      "official_xp_next": 3.6,
+      "official_xp_next": 3.0,
       "chance_next": null,
       "status": "a",
-      "next_opp": "CRY (A)",
+      "next_opp": "FUL (A)",
       "fixture_difficulty": 2,
       "ict": 72.4,
       "value": 10.24,
-      "selected_by": 31.3,
+      "selected_by": 31.1,
       "news": "",
       "tag": "👑 Vua Điểm Số"
     },
@@ -3380,20 +3425,20 @@
       "pos": "DEF",
       "cost": 5.5,
       "pts": 85,
-      "form": 5.4,
+      "form": 4.5,
       "xgi_90": 0.1,
       "xg_90": 0.07,
-      "xa_90": 0.03,
-      "defcon_90": 10.62,
-      "avg_minutes_per_start": 90.0,
-      "official_xp_next": 5.4,
+      "xa_90": 0.02,
+      "defcon_90": 10.42,
+      "avg_minutes_per_start": 86.9,
+      "official_xp_next": 4.5,
       "chance_next": null,
       "status": "a",
-      "next_opp": "AVL (A)",
+      "next_opp": "HUL (A)",
       "fixture_difficulty": 3,
       "ict": 69.0,
       "value": 15.45,
-      "selected_by": 15.7,
+      "selected_by": 16.0,
       "news": "",
       "tag": "👑 Vua Điểm Số"
     },
@@ -3404,20 +3449,20 @@
       "pos": "MID",
       "cost": 6.8,
       "pts": 84,
-      "form": 3.6,
+      "form": 3.0,
       "xgi_90": 0.56,
       "xg_90": 0.35,
       "xa_90": 0.21,
       "defcon_90": 7.35,
       "avg_minutes_per_start": 84.9,
-      "official_xp_next": 3.6,
+      "official_xp_next": 3.0,
       "chance_next": null,
       "status": "a",
-      "next_opp": "TOT (A)",
-      "fixture_difficulty": 3,
+      "next_opp": "CRY (A)",
+      "fixture_difficulty": 2,
       "ict": 125.0,
       "value": 12.35,
-      "selected_by": 31.9,
+      "selected_by": 31.5,
       "news": "",
       "tag": "👑 Vua Điểm Số"
     },
@@ -3428,44 +3473,20 @@
       "pos": "GKP",
       "cost": 4.7,
       "pts": 84,
-      "form": 5.0,
+      "form": 4.2,
       "xgi_90": 0.0,
       "xg_90": 0.0,
       "xa_90": 0.0,
       "defcon_90": 0.0,
       "avg_minutes_per_start": 90.0,
-      "official_xp_next": 5.0,
-      "chance_next": null,
-      "status": "a",
-      "next_opp": "LIV (H)",
-      "fixture_difficulty": 4,
-      "ict": 54.6,
-      "value": 17.87,
-      "selected_by": 14.8,
-      "news": "",
-      "tag": "👑 Vua Điểm Số"
-    },
-    {
-      "id": 166,
-      "name": "N.Jackson",
-      "team": "AVL",
-      "pos": "FWD",
-      "cost": 7.0,
-      "pts": 83,
-      "form": 5.4,
-      "xgi_90": 0.61,
-      "xg_90": 0.5,
-      "xa_90": 0.11,
-      "defcon_90": 3.04,
-      "avg_minutes_per_start": 79.0,
-      "official_xp_next": 5.4,
+      "official_xp_next": 4.2,
       "chance_next": null,
       "status": "a",
       "next_opp": "LEE (H)",
       "fixture_difficulty": 3,
-      "ict": 106.1,
-      "value": 11.86,
-      "selected_by": 29.3,
+      "ict": 54.6,
+      "value": 17.87,
+      "selected_by": 14.9,
       "news": "",
       "tag": "👑 Vua Điểm Số"
     },
@@ -3475,21 +3496,21 @@
       "team": "LEE",
       "pos": "FWD",
       "cost": 6.5,
-      "pts": 83,
-      "form": 7.0,
-      "xgi_90": 0.7,
-      "xg_90": 0.66,
+      "pts": 84,
+      "form": 6.0,
+      "xgi_90": 0.69,
+      "xg_90": 0.64,
       "xa_90": 0.05,
-      "defcon_90": 3.43,
-      "avg_minutes_per_start": 86.8,
-      "official_xp_next": 7.0,
+      "defcon_90": 3.35,
+      "avg_minutes_per_start": 83.9,
+      "official_xp_next": 6.0,
       "chance_next": 100,
       "status": "a",
-      "next_opp": "AVL (A)",
+      "next_opp": "HUL (A)",
       "fixture_difficulty": 3,
       "ict": 109.3,
-      "value": 12.77,
-      "selected_by": 29.9,
+      "value": 12.92,
+      "selected_by": 30.5,
       "news": "",
       "tag": "👑 Vua Điểm Số"
     },
@@ -3500,20 +3521,20 @@
       "pos": "GKP",
       "cost": 5.2,
       "pts": 83,
-      "form": 5.4,
+      "form": 4.5,
       "xgi_90": 0.0,
       "xg_90": 0.0,
       "xa_90": 0.0,
       "defcon_90": 0.0,
-      "avg_minutes_per_start": 90.0,
-      "official_xp_next": 5.4,
+      "avg_minutes_per_start": 86.9,
+      "official_xp_next": 4.5,
       "chance_next": null,
       "status": "a",
-      "next_opp": "AVL (A)",
+      "next_opp": "HUL (A)",
       "fixture_difficulty": 3,
       "ict": 39.6,
       "value": 15.96,
-      "selected_by": 11.3,
+      "selected_by": 11.4,
       "news": "",
       "tag": "👑 Vua Điểm Số"
     },
@@ -3524,20 +3545,20 @@
       "pos": "DEF",
       "cost": 6.0,
       "pts": 82,
-      "form": 5.2,
+      "form": 4.3,
       "xgi_90": 0.15,
       "xg_90": 0.06,
       "xa_90": 0.08,
       "defcon_90": 11.75,
       "avg_minutes_per_start": 90.0,
-      "official_xp_next": 5.2,
+      "official_xp_next": 4.3,
       "chance_next": null,
       "status": "a",
-      "next_opp": "TOT (A)",
-      "fixture_difficulty": 3,
+      "next_opp": "CRY (A)",
+      "fixture_difficulty": 2,
       "ict": 69.3,
       "value": 13.67,
-      "selected_by": 13.1,
+      "selected_by": 13.3,
       "news": "",
       "tag": "👑 Vua Điểm Số"
     },
@@ -3548,20 +3569,20 @@
       "pos": "FWD",
       "cost": 6.7,
       "pts": 82,
-      "form": 3.0,
+      "form": 2.5,
       "xgi_90": 0.52,
       "xg_90": 0.42,
       "xa_90": 0.1,
       "defcon_90": 5.68,
       "avg_minutes_per_start": 82.1,
-      "official_xp_next": 3.0,
+      "official_xp_next": 2.5,
       "chance_next": null,
       "status": "a",
-      "next_opp": "TOT (A)",
-      "fixture_difficulty": 3,
+      "next_opp": "CRY (A)",
+      "fixture_difficulty": 2,
       "ict": 104.4,
       "value": 12.24,
-      "selected_by": 26.6,
+      "selected_by": 26.0,
       "news": "",
       "tag": "👑 Vua Điểm Số"
     },
@@ -3572,20 +3593,44 @@
       "pos": "DEF",
       "cost": 4.9,
       "pts": 82,
-      "form": 4.0,
-      "xgi_90": 0.3,
-      "xg_90": 0.2,
+      "form": 3.3,
+      "xgi_90": 0.29,
+      "xg_90": 0.19,
       "xa_90": 0.1,
-      "defcon_90": 3.8,
-      "avg_minutes_per_start": 83.7,
-      "official_xp_next": 4.0,
+      "defcon_90": 3.97,
+      "avg_minutes_per_start": 80.8,
+      "official_xp_next": 3.3,
       "chance_next": 100,
       "status": "a",
-      "next_opp": "AVL (A)",
+      "next_opp": "HUL (A)",
       "fixture_difficulty": 3,
       "ict": 73.5,
       "value": 16.73,
-      "selected_by": 12.3,
+      "selected_by": 12.4,
+      "news": "",
+      "tag": "👑 Vua Điểm Số"
+    },
+    {
+      "id": 53,
+      "name": "Manzambi",
+      "team": "AVL",
+      "pos": "MID",
+      "cost": 6.2,
+      "pts": 81,
+      "form": 6.7,
+      "xgi_90": 0.51,
+      "xg_90": 0.27,
+      "xa_90": 0.24,
+      "defcon_90": 8.33,
+      "avg_minutes_per_start": 69.8,
+      "official_xp_next": 6.7,
+      "chance_next": 100,
+      "status": "a",
+      "next_opp": "LIV (H)",
+      "fixture_difficulty": 4,
+      "ict": 86.7,
+      "value": 13.06,
+      "selected_by": 9.1,
       "news": "",
       "tag": "👑 Vua Điểm Số"
     },
@@ -3596,20 +3641,20 @@
       "pos": "DEF",
       "cost": 5.2,
       "pts": 78,
-      "form": 6.2,
+      "form": 5.2,
       "xgi_90": 0.14,
       "xg_90": 0.05,
       "xa_90": 0.09,
       "defcon_90": 8.76,
       "avg_minutes_per_start": 89.9,
-      "official_xp_next": 6.2,
+      "official_xp_next": 5.2,
       "chance_next": 100,
       "status": "a",
-      "next_opp": "MCI (H)",
-      "fixture_difficulty": 4,
+      "next_opp": "NFO (H)",
+      "fixture_difficulty": 2,
       "ict": 81.2,
       "value": 15.0,
-      "selected_by": 17.6,
+      "selected_by": 17.9,
       "news": "",
       "tag": "👑 Vua Điểm Số"
     },
@@ -3620,20 +3665,20 @@
       "pos": "MID",
       "cost": 6.8,
       "pts": 77,
-      "form": 4.4,
+      "form": 3.7,
       "xgi_90": 0.52,
       "xg_90": 0.26,
       "xa_90": 0.26,
       "defcon_90": 4.59,
       "avg_minutes_per_start": 80.8,
-      "official_xp_next": 4.4,
+      "official_xp_next": 3.7,
       "chance_next": null,
       "status": "a",
-      "next_opp": "CRY (A)",
+      "next_opp": "FUL (A)",
       "fixture_difficulty": 2,
       "ict": 120.8,
       "value": 11.32,
-      "selected_by": 20.3,
+      "selected_by": 20.5,
       "news": "",
       "tag": "👑 Vua Điểm Số"
     },
@@ -3644,20 +3689,20 @@
       "pos": "MID",
       "cost": 8.0,
       "pts": 76,
-      "form": 3.8,
+      "form": 3.2,
       "xgi_90": 0.4,
       "xg_90": 0.25,
       "xa_90": 0.14,
       "defcon_90": 6.65,
       "avg_minutes_per_start": 88.8,
-      "official_xp_next": 3.8,
+      "official_xp_next": 3.2,
       "chance_next": null,
       "status": "a",
-      "next_opp": "COV (A)",
+      "next_opp": "IPS (A)",
       "fixture_difficulty": 2,
       "ict": 129.0,
       "value": 9.5,
-      "selected_by": 42.7,
+      "selected_by": 42.8,
       "news": "",
       "tag": "👑 Vua Điểm Số"
     },
@@ -3668,20 +3713,20 @@
       "pos": "FWD",
       "cost": 5.7,
       "pts": 76,
-      "form": 3.8,
+      "form": 3.2,
       "xgi_90": 0.67,
       "xg_90": 0.63,
       "xa_90": 0.03,
       "defcon_90": 3.04,
       "avg_minutes_per_start": 83.2,
-      "official_xp_next": 3.8,
+      "official_xp_next": 3.2,
       "chance_next": null,
       "status": "a",
-      "next_opp": "SUN (H)",
-      "fixture_difficulty": 2,
+      "next_opp": "MCI (H)",
+      "fixture_difficulty": 4,
       "ict": 106.9,
       "value": 13.33,
-      "selected_by": 11.7,
+      "selected_by": 11.6,
       "news": "",
       "tag": "👑 Vua Điểm Số"
     },
@@ -3692,44 +3737,20 @@
       "pos": "FWD",
       "cost": 9.2,
       "pts": 76,
-      "form": 2.0,
+      "form": 1.7,
       "xgi_90": 0.65,
       "xg_90": 0.6,
       "xa_90": 0.05,
       "defcon_90": 2.42,
       "avg_minutes_per_start": 81.9,
-      "official_xp_next": 2.0,
+      "official_xp_next": 1.7,
       "chance_next": 100,
       "status": "a",
-      "next_opp": "HUL (A)",
+      "next_opp": "AVL (A)",
       "fixture_difficulty": 3,
       "ict": 102.7,
       "value": 8.26,
-      "selected_by": 21.6,
-      "news": "",
-      "tag": "👑 Vua Điểm Số"
-    },
-    {
-      "id": 53,
-      "name": "Manzambi",
-      "team": "AVL",
-      "pos": "MID",
-      "cost": 6.2,
-      "pts": 75,
-      "form": 6.8,
-      "xgi_90": 0.5,
-      "xg_90": 0.28,
-      "xa_90": 0.22,
-      "defcon_90": 8.47,
-      "avg_minutes_per_start": 72.6,
-      "official_xp_next": 6.8,
-      "chance_next": 100,
-      "status": "a",
-      "next_opp": "LEE (H)",
-      "fixture_difficulty": 3,
-      "ict": 86.7,
-      "value": 12.1,
-      "selected_by": 8.9,
+      "selected_by": 21.3,
       "news": "",
       "tag": "👑 Vua Điểm Số"
     },
@@ -3740,20 +3761,20 @@
       "pos": "DEF",
       "cost": 5.2,
       "pts": 75,
-      "form": 2.4,
+      "form": 2.0,
       "xgi_90": 0.2,
       "xg_90": 0.14,
       "xa_90": 0.07,
       "defcon_90": 8.21,
       "avg_minutes_per_start": 87.0,
-      "official_xp_next": 2.4,
+      "official_xp_next": 2.0,
       "chance_next": 100,
       "status": "a",
-      "next_opp": "BOU (H)",
-      "fixture_difficulty": 3,
+      "next_opp": "BHA (H)",
+      "fixture_difficulty": 4,
       "ict": 92.1,
       "value": 14.42,
-      "selected_by": 19.4,
+      "selected_by": 19.5,
       "news": "",
       "tag": "👑 Vua Điểm Số"
     },
@@ -3764,20 +3785,20 @@
       "pos": "DEF",
       "cost": 5.3,
       "pts": 74,
-      "form": 5.2,
+      "form": 4.3,
       "xgi_90": 0.22,
       "xg_90": 0.18,
       "xa_90": 0.05,
       "defcon_90": 10.81,
       "avg_minutes_per_start": 90.0,
-      "official_xp_next": 5.2,
+      "official_xp_next": 4.3,
       "chance_next": null,
       "status": "a",
-      "next_opp": "TOT (A)",
-      "fixture_difficulty": 3,
+      "next_opp": "CRY (A)",
+      "fixture_difficulty": 2,
       "ict": 77.8,
       "value": 13.96,
-      "selected_by": 7.6,
+      "selected_by": 7.8,
       "news": "",
       "tag": "👑 Vua Điểm Số"
     },
@@ -3788,16 +3809,16 @@
       "pos": "DEF",
       "cost": 4.6,
       "pts": 74,
-      "form": 3.8,
+      "form": 3.2,
       "xgi_90": 0.15,
-      "xg_90": 0.06,
-      "xa_90": 0.1,
-      "defcon_90": 7.36,
-      "avg_minutes_per_start": 83.2,
-      "official_xp_next": 3.8,
+      "xg_90": 0.05,
+      "xa_90": 0.09,
+      "defcon_90": 7.23,
+      "avg_minutes_per_start": 80.5,
+      "official_xp_next": 3.2,
       "chance_next": 100,
       "status": "a",
-      "next_opp": "AVL (A)",
+      "next_opp": "HUL (A)",
       "fixture_difficulty": 3,
       "ict": 57.3,
       "value": 16.09,
@@ -3812,21 +3833,21 @@
       "pos": "MID",
       "cost": 5.1,
       "pts": 73,
-      "form": 8.4,
+      "form": 7.0,
       "xgi_90": 0.38,
       "xg_90": 0.35,
       "xa_90": 0.03,
       "defcon_90": 6.24,
       "avg_minutes_per_start": 82.9,
-      "official_xp_next": 8.4,
-      "chance_next": 100,
-      "status": "a",
-      "next_opp": "LEE (H)",
-      "fixture_difficulty": 3,
+      "official_xp_next": 5.2,
+      "chance_next": 75,
+      "status": "d",
+      "next_opp": "LIV (H)",
+      "fixture_difficulty": 4,
       "ict": 72.3,
       "value": 14.31,
-      "selected_by": 4.6,
-      "news": "",
+      "selected_by": 4.7,
+      "news": "Unspecified injury - 75% chance of playing",
       "tag": "👑 Vua Điểm Số"
     },
     {
@@ -3836,16 +3857,16 @@
       "pos": "MID",
       "cost": 5.7,
       "pts": 73,
-      "form": 3.6,
+      "form": 3.0,
       "xgi_90": 0.36,
       "xg_90": 0.22,
       "xa_90": 0.14,
       "defcon_90": 8.36,
       "avg_minutes_per_start": 76.1,
-      "official_xp_next": 3.6,
+      "official_xp_next": 3.0,
       "chance_next": null,
       "status": "a",
-      "next_opp": "IPS (A)",
+      "next_opp": "COV (A)",
       "fixture_difficulty": 2,
       "ict": 91.3,
       "value": 12.81,
@@ -3860,16 +3881,16 @@
       "pos": "MID",
       "cost": 6.6,
       "pts": 73,
-      "form": 6.2,
+      "form": 5.2,
       "xgi_90": 0.38,
       "xg_90": 0.17,
       "xa_90": 0.21,
       "defcon_90": 6.57,
       "avg_minutes_per_start": 86.1,
-      "official_xp_next": 6.2,
+      "official_xp_next": 5.2,
       "chance_next": null,
       "status": "a",
-      "next_opp": "COV (A)",
+      "next_opp": "IPS (A)",
       "fixture_difficulty": 2,
       "ict": 111.3,
       "value": 11.06,
@@ -3884,20 +3905,20 @@
       "pos": "MID",
       "cost": 5.1,
       "pts": 73,
-      "form": 4.8,
+      "form": 4.0,
       "xgi_90": 0.47,
       "xg_90": 0.26,
       "xa_90": 0.21,
       "defcon_90": 7.78,
       "avg_minutes_per_start": 81.0,
-      "official_xp_next": 3.6,
+      "official_xp_next": 3.0,
       "chance_next": 75,
       "status": "d",
-      "next_opp": "CHE (H)",
+      "next_opp": "BRE (H)",
       "fixture_difficulty": 3,
       "ict": 113.5,
       "value": 14.31,
-      "selected_by": 3.6,
+      "selected_by": 3.5,
       "news": "Shoulder injury - 75% chance of playing",
       "tag": "👑 Vua Điểm Số"
     },
@@ -3908,17 +3929,17 @@
       "pos": "MID",
       "cost": 6.7,
       "pts": 73,
-      "form": 4.2,
+      "form": 3.5,
       "xgi_90": 0.32,
       "xg_90": 0.21,
       "xa_90": 0.11,
       "defcon_90": 8.04,
       "avg_minutes_per_start": 88.2,
-      "official_xp_next": 4.2,
+      "official_xp_next": 3.5,
       "chance_next": null,
       "status": "a",
-      "next_opp": "SUN (H)",
-      "fixture_difficulty": 2,
+      "next_opp": "MCI (H)",
+      "fixture_difficulty": 4,
       "ict": 116.7,
       "value": 10.9,
       "selected_by": 6.6,
@@ -3932,20 +3953,20 @@
       "pos": "DEF",
       "cost": 4.2,
       "pts": 73,
-      "form": 5.0,
+      "form": 4.2,
       "xgi_90": 0.08,
       "xg_90": 0.07,
       "xa_90": 0.01,
       "defcon_90": 8.22,
       "avg_minutes_per_start": 86.9,
-      "official_xp_next": 5.0,
+      "official_xp_next": 4.2,
       "chance_next": 100,
       "status": "a",
-      "next_opp": "LIV (H)",
-      "fixture_difficulty": 4,
+      "next_opp": "LEE (H)",
+      "fixture_difficulty": 3,
       "ict": 43.0,
       "value": 17.38,
-      "selected_by": 12.1,
+      "selected_by": 12.2,
       "news": "",
       "tag": "👑 Vua Điểm Số"
     },
@@ -3956,7 +3977,7 @@
       "pos": "FWD",
       "cost": 5.5,
       "pts": 73,
-      "form": 4.4,
+      "form": 3.7,
       "xgi_90": 0.42,
       "xg_90": 0.39,
       "xa_90": 0.03,
@@ -3965,11 +3986,11 @@
       "official_xp_next": 0.0,
       "chance_next": 0,
       "status": "i",
-      "next_opp": "LIV (H)",
-      "fixture_difficulty": 4,
+      "next_opp": "LEE (H)",
+      "fixture_difficulty": 3,
       "ict": 84.9,
       "value": 13.27,
-      "selected_by": 2.2,
+      "selected_by": 2.1,
       "news": "Thigh injury - Unknown return date",
       "tag": "👑 Vua Điểm Số"
     }
@@ -3977,25 +3998,25 @@
   "watchdog": {
     "rising": [
       {
+        "name": "Manzambi",
+        "team": "AVL",
+        "cost": 6.2,
+        "net_transfers": "+5,791",
+        "pts": 81
+      },
+      {
         "name": "João Pedro",
         "team": "CHE",
         "cost": 7.5,
-        "net_transfers": "+532,192",
+        "net_transfers": "+5,551",
         "pts": 48
       },
       {
-        "name": "Calvert-Lewin",
-        "team": "LEE",
-        "cost": 6.5,
-        "net_transfers": "+504,371",
-        "pts": 83
-      },
-      {
-        "name": "Thiago",
-        "team": "BRE",
-        "cost": 7.9,
-        "net_transfers": "+387,243",
-        "pts": 46
+        "name": "N.Jackson",
+        "team": "AVL",
+        "cost": 7.0,
+        "net_transfers": "+5,363",
+        "pts": 91
       }
     ],
     "falling": [
@@ -4003,21 +4024,21 @@
         "name": "Evanilson",
         "team": "BOU",
         "cost": 6.7,
-        "net_transfers": "-706,256",
+        "net_transfers": "-4,924",
         "pts": 82
       },
       {
         "name": "Tavernier",
         "team": "BOU",
         "cost": 6.8,
-        "net_transfers": "-582,005",
+        "net_transfers": "-3,418",
         "pts": 84
       },
       {
         "name": "Isak",
         "team": "LIV",
         "cost": 9.2,
-        "net_transfers": "-359,974",
+        "net_transfers": "-2,943",
         "pts": 76
       }
     ]
@@ -4029,11 +4050,11 @@
       "team": "BHA",
       "cost": 5.0,
       "pts": 90,
-      "gw_pts": 8,
-      "form": 6.2,
+      "gw_pts": 0,
+      "form": 5.2,
       "xgi_90": 0.01,
       "ict": 40.3,
-      "selected_by": 28.9
+      "selected_by": 29.1
     },
     "defs": [
       {
@@ -4042,11 +4063,11 @@
         "team": "BHA",
         "cost": 5.8,
         "pts": 105,
-        "gw_pts": 14,
-        "form": 5.8,
+        "gw_pts": 0,
+        "form": 4.8,
         "xgi_90": 0.49,
         "ict": 110.9,
-        "selected_by": 55.7
+        "selected_by": 55.8
       },
       {
         "id": 504,
@@ -4054,8 +4075,8 @@
         "team": "BHA",
         "cost": 5.6,
         "pts": 95,
-        "gw_pts": 6,
-        "form": 5.0,
+        "gw_pts": 0,
+        "form": 4.2,
         "xgi_90": 0.13,
         "ict": 59.8,
         "selected_by": 15.0
@@ -4066,11 +4087,11 @@
         "team": "ARS",
         "cost": 8.3,
         "pts": 85,
-        "gw_pts": 3,
-        "form": 3.6,
+        "gw_pts": 0,
+        "form": 3.0,
         "xgi_90": 0.15,
         "ict": 72.4,
-        "selected_by": 31.3
+        "selected_by": 31.1
       }
     ],
     "mids": [
@@ -4080,11 +4101,11 @@
         "team": "BHA",
         "cost": 6.4,
         "pts": 100,
-        "gw_pts": 8,
-        "form": 5.2,
+        "gw_pts": 0,
+        "form": 4.3,
         "xgi_90": 0.56,
         "ict": 151.1,
-        "selected_by": 49.9
+        "selected_by": 50.2
       },
       {
         "id": 453,
@@ -4092,11 +4113,11 @@
         "team": "NEW",
         "cost": 6.6,
         "pts": 98,
-        "gw_pts": 18,
-        "form": 9.4,
+        "gw_pts": 0,
+        "form": 7.8,
         "xgi_90": 0.46,
         "ict": 125.7,
-        "selected_by": 24.9
+        "selected_by": 25.4
       },
       {
         "id": 127,
@@ -4104,8 +4125,8 @@
         "team": "BHA",
         "cost": 5.1,
         "pts": 89,
-        "gw_pts": 16,
-        "form": 7.0,
+        "gw_pts": 0,
+        "form": 5.8,
         "xgi_90": 0.39,
         "ict": 127.0,
         "selected_by": 6.7
@@ -4116,11 +4137,11 @@
         "team": "LIV",
         "cost": 8.1,
         "pts": 88,
-        "gw_pts": 6,
-        "form": 5.6,
+        "gw_pts": 0,
+        "form": 4.7,
         "xgi_90": 0.5,
         "ict": 153.5,
-        "selected_by": 37.2
+        "selected_by": 37.5
       }
     ],
     "fwds": [
@@ -4130,35 +4151,35 @@
         "team": "MCI",
         "cost": 15.9,
         "pts": 114,
-        "gw_pts": 13,
-        "form": 8.4,
+        "gw_pts": 0,
+        "form": 7.0,
         "xgi_90": 0.87,
         "ict": 149.8,
-        "selected_by": 78.7
+        "selected_by": 78.8
       },
       {
         "id": 166,
         "name": "N.Jackson",
         "team": "AVL",
         "cost": 7.0,
-        "pts": 83,
-        "gw_pts": 2,
-        "form": 5.4,
-        "xgi_90": 0.61,
+        "pts": 91,
+        "gw_pts": 8,
+        "form": 5.8,
+        "xgi_90": 0.63,
         "ict": 106.1,
-        "selected_by": 29.3
+        "selected_by": 29.0
       },
       {
         "id": 346,
         "name": "Calvert-Lewin",
         "team": "LEE",
         "cost": 6.5,
-        "pts": 83,
-        "gw_pts": 11,
-        "form": 7.0,
-        "xgi_90": 0.7,
+        "pts": 84,
+        "gw_pts": 1,
+        "form": 6.0,
+        "xgi_90": 0.69,
         "ict": 109.3,
-        "selected_by": 29.9
+        "selected_by": 30.5
       }
     ],
     "bench": [
@@ -4170,10 +4191,10 @@
         "cost": 4.7,
         "pts": 84,
         "gw_pts": 0,
-        "form": 5.0,
+        "form": 4.2,
         "xgi_90": 0.0,
         "ict": 54.6,
-        "selected_by": 14.8
+        "selected_by": 14.9
       },
       {
         "pos": "DEF",
@@ -4182,11 +4203,11 @@
         "team": "LEE",
         "cost": 5.5,
         "pts": 85,
-        "gw_pts": 6,
-        "form": 5.4,
+        "gw_pts": 0,
+        "form": 4.5,
         "xgi_90": 0.1,
         "ict": 69.0,
-        "selected_by": 15.7
+        "selected_by": 16.0
       },
       {
         "pos": "DEF",
@@ -4195,11 +4216,11 @@
         "team": "BOU",
         "cost": 6.0,
         "pts": 82,
-        "gw_pts": 5,
-        "form": 5.2,
+        "gw_pts": 0,
+        "form": 4.3,
         "xgi_90": 0.15,
         "ict": 69.3,
-        "selected_by": 13.1
+        "selected_by": 13.3
       },
       {
         "pos": "FWD",
@@ -4208,14 +4229,14 @@
         "team": "BOU",
         "cost": 6.7,
         "pts": 82,
-        "gw_pts": 2,
-        "form": 3.0,
+        "gw_pts": 0,
+        "form": 2.5,
         "xgi_90": 0.52,
         "ict": 104.4,
-        "selected_by": 26.6
+        "selected_by": 26.0
       }
     ],
-    "total_pts": 1030
+    "total_pts": 1039
   },
   "captaincy": [
     {
@@ -4225,20 +4246,20 @@
       "pos": "MID",
       "cost": 6.6,
       "pts": 98,
-      "form": 9.4,
+      "form": 7.8,
       "xgi_90": 0.46,
       "xg_90": 0.33,
       "xa_90": 0.12,
       "defcon_90": 5.8,
       "avg_minutes_per_start": 88.2,
-      "official_xp_next": 9.4,
+      "official_xp_next": 7.8,
       "chance_next": null,
       "status": "a",
-      "next_opp": "MCI (H)",
-      "fixture_difficulty": 4,
+      "next_opp": "NFO (H)",
+      "fixture_difficulty": 2,
       "ict": 125.7,
       "value": 14.85,
-      "selected_by": 24.9,
+      "selected_by": 25.4,
       "news": "",
       "tag": "👑 Vua Điểm Số"
     },
@@ -4249,44 +4270,44 @@
       "pos": "FWD",
       "cost": 15.9,
       "pts": 114,
-      "form": 8.4,
+      "form": 7.0,
       "xgi_90": 0.87,
       "xg_90": 0.8,
       "xa_90": 0.07,
       "defcon_90": 3.78,
       "avg_minutes_per_start": 89.3,
-      "official_xp_next": 8.4,
+      "official_xp_next": 7.0,
       "chance_next": 100,
       "status": "a",
-      "next_opp": "NEW (A)",
+      "next_opp": "EVE (A)",
       "fixture_difficulty": 3,
       "ict": 149.8,
       "value": 7.17,
-      "selected_by": 78.7,
+      "selected_by": 78.8,
       "news": "",
       "tag": "👑 Vua Điểm Số"
     },
     {
-      "id": 52,
-      "name": "Alysson",
+      "id": 53,
+      "name": "Manzambi",
       "team": "AVL",
       "pos": "MID",
-      "cost": 5.1,
-      "pts": 73,
-      "form": 8.4,
-      "xgi_90": 0.38,
-      "xg_90": 0.35,
-      "xa_90": 0.03,
-      "defcon_90": 6.24,
-      "avg_minutes_per_start": 82.9,
-      "official_xp_next": 8.4,
+      "cost": 6.2,
+      "pts": 81,
+      "form": 6.7,
+      "xgi_90": 0.51,
+      "xg_90": 0.27,
+      "xa_90": 0.24,
+      "defcon_90": 8.33,
+      "avg_minutes_per_start": 69.8,
+      "official_xp_next": 6.7,
       "chance_next": 100,
       "status": "a",
-      "next_opp": "LEE (H)",
-      "fixture_difficulty": 3,
-      "ict": 72.3,
-      "value": 14.31,
-      "selected_by": 4.6,
+      "next_opp": "LIV (H)",
+      "fixture_difficulty": 4,
+      "ict": 86.7,
+      "value": 13.06,
+      "selected_by": 9.1,
       "news": "",
       "tag": "👑 Vua Điểm Số"
     },
@@ -4297,20 +4318,20 @@
       "pos": "MID",
       "cost": 11.7,
       "pts": 86,
-      "form": 7.8,
+      "form": 6.5,
       "xgi_90": 0.71,
       "xg_90": 0.42,
       "xa_90": 0.29,
       "defcon_90": 6.53,
       "avg_minutes_per_start": 90.0,
-      "official_xp_next": 7.8,
+      "official_xp_next": 6.5,
       "chance_next": 100,
       "status": "a",
-      "next_opp": "NFO (H)",
+      "next_opp": "SUN (H)",
       "fixture_difficulty": 2,
       "ict": 170.4,
       "value": 7.35,
-      "selected_by": 21.3,
+      "selected_by": 20.9,
       "news": "",
       "tag": "👑 Vua Điểm Số"
     }
@@ -4320,8 +4341,8 @@
     "algorithm": "AES-256-GCM",
     "kdf": "PBKDF2-SHA256",
     "iterations": 600000,
-    "salt": "jwPu5O58MGxJB9vXQWBYnQ==",
-    "nonce": "2t2prhPLEweRWUat",
-    "ciphertext": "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"
+    "salt": "yP4JiY++mFYpChgu1LMh3g==",
+    "nonce": "ijrlE+kvyOyFp6Fe",
+    "ciphertext": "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"
   }
 }
