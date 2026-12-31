@@ -783,6 +783,22 @@
       `;
     }
 
+    let standingsSortMode = 'turn2';
+
+    function setStandingsSort(mode) {
+      if (!['turn2', 'total', 'turn1'].includes(mode)) return;
+      standingsSortMode = mode;
+      ['turn2', 'total', 'turn1'].forEach(m => {
+        const btn = document.getElementById('sort-btn-' + m);
+        if (!btn) return;
+        const active = m === mode;
+        btn.className = active
+          ? 'px-2.5 py-1 rounded-lg bg-cyan-500/20 text-cyan-300 border border-cyan-400/40 transition'
+          : 'px-2.5 py-1 rounded-lg text-slate-400 hover:text-white border border-transparent transition';
+      });
+      renderLeague124();
+    }
+
     function renderLeague124() {
       const thead = document.getElementById('league-124-thead');
       const tbody = document.getElementById('league-124-tbody');
@@ -791,7 +807,15 @@
       const stage2End = Math.min(Math.max(Number(DATA.current_gw) || 11, 11), 19);
       const subtitle = document.getElementById('standings-subtitle');
       const gw = Number(DATA.current_gw);
-      if (subtitle) subtitle.textContent = 'Xếp theo tổng mùa · Điểm GW' + gw + ' đã trừ phí chuyển nhượng và đã tính vào tổng.';
+      const simTitle = document.getElementById('sim-title-gw');
+      if (simTitle) {
+        const nextGw = Number(DATA.next_gw) || (gw + 1);
+        simTitle.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles text-cyan-400"></i> GIẢ LẬP KÈO ĐỐI ĐẦU GW' + nextGw;
+      }
+      const sortDesc = standingsSortMode === 'turn2'
+        ? 'Xếp theo Chặng 2 (GW11–' + stage2End + ')'
+        : (standingsSortMode === 'turn1' ? 'Xếp theo Chặng 1 (GW1–10)' : 'Xếp theo tổng mùa');
+      if (subtitle) subtitle.textContent = sortDesc + ' · Điểm GW' + gw + ' đã trừ phí chuyển nhượng và đã tính vào tổng.';
       function stageRank(scores, value, firstStage = false) {
         const rank = 1 + scores.filter(n => n > value).length;
         const tied = scores.filter(n => n === value).length > 1;
@@ -809,7 +833,17 @@
         '<th scope="col" class="standings-stage-heading text-cyan-300">Chặng 2<span class="standings-stage-range">GW11–' + stage2End + (gw >= 19 ? ' · Đã chốt' : ' · Tạm tính') + '</span></th>' +
         '<th scope="col" class="standings-stage-heading text-emerald-300">GW' + gw + '<span class="standings-stage-range">Thực cộng</span></th></tr>';
 
-      const league = DATA.league_124;
+      const rawLeague = DATA.league_124;
+      const getT1 = (item) => Number(DATA.points_progression?.[item.team]?.[9]) || 0;
+      const league = [...rawLeague].sort((a, b) => {
+        if (standingsSortMode === 'turn2') {
+          return (Number(b.turn2_pts) || 0) - (Number(a.turn2_pts) || 0) || (Number(b.total) || 0) - (Number(a.total) || 0);
+        }
+        if (standingsSortMode === 'turn1') {
+          return getT1(b) - getT1(a) || (Number(b.total) || 0) - (Number(a.total) || 0);
+        }
+        return (Number(b.total) || 0) - (Number(a.total) || 0) || (Number(b.turn2_pts) || 0) - (Number(a.turn2_pts) || 0);
+      });
       const lowestSeasonTotal = Math.min(...league.map(item => Number(item.total) || 0));
       const turn1Totals = league.map(item => Number(DATA.points_progression?.[item.team]?.[9]) || 0);
       const turn2Totals = league.map(item => Number(item.turn2_pts) || 0);

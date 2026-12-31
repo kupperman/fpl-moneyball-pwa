@@ -560,6 +560,11 @@
                 </h2>
                 <p class="text-[11px] text-slate-400" id="standings-subtitle">Tổng mùa = Chặng 1 + Chặng 2</p>
               </div>
+              <div class="inline-flex items-center rounded-xl bg-slate-950/90 border border-slate-800 p-0.5 text-[10px] font-extrabold shrink-0" role="group" aria-label="Chế độ sắp xếp bảng xếp hạng">
+                <button type="button" id="sort-btn-turn2" onclick="setStandingsSort('turn2')" class="px-2.5 py-1 rounded-lg bg-cyan-500/20 text-cyan-300 border border-cyan-400/40 transition">Chặng 2</button>
+                <button type="button" id="sort-btn-total" onclick="setStandingsSort('total')" class="px-2.5 py-1 rounded-lg text-slate-400 hover:text-white border border-transparent transition">Tổng mùa</button>
+                <button type="button" id="sort-btn-turn1" onclick="setStandingsSort('turn1')" class="px-2.5 py-1 rounded-lg text-slate-400 hover:text-white border border-transparent transition">Chặng 1</button>
+              </div>
             </div>
 
             <div class="w-full overflow-x-hidden">
@@ -606,8 +611,8 @@
           <!-- ĐẤU TRƯỜNG GIẢ LẬP KÈO & CHIP GW11 -->
           <div class="vip-card rounded-2xl p-4 border border-indigo-500/30 space-y-2.5">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-extrabold text-indigo-300 flex items-center gap-1.5">
-                <i class="fa-solid fa-wand-magic-sparkles text-cyan-400"></i> GIẢ LẬP KÈO ĐỐI ĐẦU GW11
+              <span class="text-xs font-extrabold text-indigo-300 flex items-center gap-1.5" id="sim-title-gw">
+                <i class="fa-solid fa-wand-magic-sparkles text-cyan-400"></i> GIẢ LẬP KÈO ĐỐI ĐẦU
               </span>
               <select id="sim-mode" onchange="runWhatIfSim()" class="bg-slate-950 border border-slate-700 text-[10px] font-bold text-cyan-300 rounded-lg px-2 py-1">
                 <option value="turn2" selected>Chặng 2 (Reset 0đ)</option>
@@ -1223,6 +1228,6 @@
   </div>
 
   <script>window.HUB_MODE = '124';</script>
-  <script src='app.js?v=45'></script>
+  <script src='app.js?v=46'></script>
 </body>
 </html>
